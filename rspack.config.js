@@ -1,11 +1,10 @@
 const { rspack } = require("@rspack/core");
 const Path = require("path");
-const Fs = require("fs");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 const PrettifyWebpackPlugin = require("pirulug-prettify-webpack-plugin");
 const DeleteEmptyFilesPlugin = require("pirulug-delete-empty-files-webpack-plugin");
 const PluginsManager = require("./scripts/plugins-manager");
 const JsonManager = require("./scripts/json-manager");
+const PugPagesPlugin = require("./scripts/pug-plugin");
 const pkg = require("./package.json");
 
 const repoUrl = (
@@ -21,27 +20,7 @@ const banner = [
 ].join("\n");
 
 // PUG
-const PAGES_DIR = `${Path.resolve(__dirname, "src")}/view/pages`;
-
-// Cargar datos JSON para las plantillas PUG
-const jsonData = JsonManager.loadData();
-
-function getFiles(dir, allFiles) {
-  const files = Fs.readdirSync(dir);
-  allFiles = allFiles || [];
-  files.forEach(function (file) {
-    if (Fs.statSync(dir + "/" + file).isDirectory()) {
-      allFiles = getFiles(dir + "/" + file, allFiles);
-    } else if (file.endsWith(".pug")) {
-      allFiles.push(
-        Path.relative(PAGES_DIR, Path.join(dir, file)).replace(/\\/g, "/")
-      );
-    }
-  });
-  return allFiles;
-}
-
-const PAGES = getFiles(PAGES_DIR);
+const PAGES_DIR = Path.resolve(__dirname, "src/view/pages");
 
 module.exports = (env = {}, argv = {}) => {
   const isProduction =
@@ -103,32 +82,11 @@ module.exports = (env = {}, argv = {}) => {
           { from: "src/img", to: "assets/img" },
         ],
       }),
-      // Cargar paginas de .pug
-      ...PAGES.map((page) => {
-        const parts = page.split("/");
-        const baseUrl = parts.length > 1 ? "../".repeat(parts.length - 1) : "./";
-
-        return new HtmlWebpackPlugin({
-          template: `${PAGES_DIR}/${page}`,
-          filename: `./${page.replace(/\.pug/, ".html")}`,
-          templateParameters: {
-            baseUrl: baseUrl,
-            assets: baseUrl + "assets/",
-            ...jsonData,
-          },
-
-          minify: {
-            collapseWhitespace: false,
-            keepClosingSlash: false,
-            removeComments: false,
-            removeRedundantAttributes: false,
-            removeScriptTypeAttributes: false,
-            removeStyleLinkTypeAttributes: false,
-            useShortDoctype: false,
-            preventAttributesEscaping: false,
-          },
-          inject: false,
-        });
+      // Compilar paginas .pug localmente
+      new PugPagesPlugin({
+        pagesDir: PAGES_DIR,
+        pretty: true,
+        sharedLocals: () => JsonManager.loadData(),
       }),
 
       // Beautify
@@ -225,12 +183,12 @@ module.exports = (env = {}, argv = {}) => {
             filename: "assets/img/[name][ext]",
           },
         },
-        // Pug
+        // Pug (loader local)
         {
           test: /\.pug$/,
           use: [
             {
-              loader: "pirulug-pug-loader",
+              loader: Path.resolve(__dirname, "scripts/pug-loader.js"),
               options: {
                 pretty: true,
               },
