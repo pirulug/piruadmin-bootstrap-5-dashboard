@@ -1,0 +1,216 @@
+block config
+
+-
+  function hCheckActive(item, currentUrl) {
+    if (!item) return false;
+    if (item.path && item.path !== "#" && item.path === currentUrl) return true;
+    if (item.link && item.link !== "#" && item.link === currentUrl) return true;
+    if (item.items && Array.isArray(item.items)) {
+      return item.items.some(function(child) {
+        return hCheckActive(child, currentUrl);
+      });
+    }
+    return false;
+  }
+
+  // Group menu.json items cleanly for top horizontal navigation
+  var rawMenu = Array.isArray(menu) ? menu : [];
+  var dashboardItems = rawMenu.filter(function(item) {
+    return !item.header && !item.items && item.link && item.link.indexOf("dashboard") === 0;
+  });
+  var dropdownGroups = rawMenu.filter(function(item) {
+    return !item.header && item.items && item.items.length && item.path !== "multilevel";
+  });
+
+header.header-horizontal
+  //- Top bar (Brand, Search, Actions)
+  nav.navtop.navtop-horizontal
+    .container-xxl.d-flex.align-items-center.justify-content-between.gap-2
+      .d-flex.align-items-center.gap-2
+        button.nav-horizontal-toggler.d-lg-none(
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#horizontalNavbar"
+          aria-controls="horizontalNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        )
+          i.bi.bi-list.fs-4
+
+        a.nav-horizontal-brand(href=baseUrl + "index.html")
+          span.fw-bold #{siteName}
+
+      form.d-none.d-md-inline-block.ms-3
+        .input-group.input-group-navbar
+          input.form-control(type="text" placeholder="Search..." aria-label="Search")
+          button.btn(type="button" aria-label="Search")
+            i.bi.bi-search
+
+      ul.navbar-nav.navbar-align.ms-auto
+        li.nav-item.d-none.d-md-block
+          a#fullscreen-btn.nav-icon(href="#" title="Full Screen" aria-label="Full Screen")
+            i.bi.bi-fullscreen
+
+        li.nav-item.dropdown
+          a#bd-theme.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)")
+            span#bd-theme-icon.theme-icon-active
+            span#bd-theme-text.visually-hidden Toggle theme
+          ul.dropdown-menu.dropdown-menu-end(aria-labelledby="bd-theme-text")
+            li
+              button.dropdown-item.d-flex.align-items-center(type="button" data-bs-theme-value="light" aria-pressed="false")
+                span.theme-icon-active.opacity-50.me-2(data-icon="sun")
+                | Light
+                span.pr-check.ms-auto.d-none
+            li
+              button.dropdown-item.d-flex.align-items-center(type="button" data-bs-theme-value="dark" aria-pressed="false")
+                span.theme-icon-active.opacity-50.me-2(data-icon="moon")
+                | Dark
+                span.pr-check.ms-auto.d-none
+            li
+              button.dropdown-item.d-flex.align-items-center(type="button" data-bs-theme-value="auto" aria-pressed="true")
+                span.theme-icon-active.opacity-50.me-2(data-icon="auto")
+                | Auto
+                span.pr-check.ms-auto.d-none
+
+        li.nav-item.dropdown
+          a#alertsDropdown.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" data-bs-toggle="dropdown" aria-label="Notifications")
+            i.bi.bi-bell
+            span.indicator 4
+          .dropdown-menu.dropdown-menu-lg.dropdown-menu-end.py-0(aria-labelledby="alertsDropdown")
+            .dropdown-menu-header 4 New Notifications
+            .list-group
+              a.list-group-item(href="#")
+                .row.g-0.align-items-center
+                  .col-2
+                    i.bi.bi-exclamation-circle.text-danger
+                  .col-10
+                    div Update completed
+                    .text-muted.small.mt-1 Restart server 12 to complete the update.
+                    .text-muted.small.mt-1 30m ago
+              a.list-group-item(href="#")
+                .row.g-0.align-items-center
+                  .col-2
+                    i.bi.bi-bell.text-warning
+                  .col-10
+                    div New release deployed
+                    .text-muted.small.mt-1 Horizontal layout is now live in v2.6.
+                    .text-muted.small.mt-1 2h ago
+            .dropdown-menu-footer
+              a.text-muted(href="#") Show all notifications
+
+        li.nav-item.dropdown
+          a#messagesDropdown.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" data-bs-toggle="dropdown" aria-label="Messages")
+            i.bi.bi-chat-left-text
+          .dropdown-menu.dropdown-menu-lg.dropdown-menu-end.py-0(aria-labelledby="messagesDropdown")
+            .dropdown-menu-header
+              .position-relative 2 New Messages
+            .list-group
+              a.list-group-item(href="#")
+                .row.g-0.align-items-center
+                  .col-2
+                    img.avatar.img-fluid.rounded-circle(src=assets + "img/demos/avatar-2.jpg" alt="Vanessa Tucker")
+                  .col-10.ps-2
+                    div Vanessa Tucker
+                    .text-muted.small.mt-1 Ready to review the new horizontal navigation.
+                    .text-muted.small.mt-1 15m ago
+              a.list-group-item(href="#")
+                .row.g-0.align-items-center
+                  .col-2
+                    img.avatar.img-fluid.rounded-circle(src=assets + "img/demos/avatar-3.jpg" alt="William Harris")
+                  .col-10.ps-2
+                    div William Harris
+                    .text-muted.small.mt-1 All 6 plugins are working great!
+                    .text-muted.small.mt-1 2h ago
+            .dropdown-menu-footer
+              a.text-muted(href="#") Show all messages
+
+        li.nav-item.nav-item-user.dropdown
+          a#user-profile.nav-link.dropdown-toggle(href="#" data-bs-toggle="dropdown")
+            img.avatar(src=assets + "img/demos/avatar-1.jpg" alt="Pirulug")
+            span.d-none.d-md-inline-block Pirulug
+          .dropdown-menu.dropdown-menu-end
+            a.dropdown-item(href=baseUrl + "account/profile.html")
+              i.bi.bi-person.me-1
+              | Profile
+            a.dropdown-item(href=baseUrl + "dashboard.html")
+              i.bi.bi-layout-sidebar.me-1
+              | Vertical Layout
+            .dropdown-divider
+            a.dropdown-item(href=baseUrl + "account/settings.html")
+              i.bi.bi-gear.me-1
+              | Settings &amp; Privacy
+            .dropdown-divider
+            a.dropdown-item(href=baseUrl + "auth/sign-in.html")
+              i.bi.bi-box-arrow-right.me-1
+              | Log out
+
+  //- Horizontal Navigation Menu Bar
+  nav.navbar.navbar-expand-lg.navmenu-horizontal
+    .container-xxl
+      #horizontalNavbar.collapse.navbar-collapse
+        ul.navbar-nav.w-100.flex-wrap
+          //- Dashboards dropdown
+          - var isDashActive = dashboardItems.some(function(d) { return hCheckActive(d, pageUrl); })
+          li.nav-item.dropdown
+            a.nav-link.dropdown-toggle(
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              class=(isDashActive ? "active" : "")
+            )
+              i.bi.bi-sliders.me-2
+              span Dashboards
+            ul.dropdown-menu
+              each dItem in dashboardItems
+                li
+                  a.dropdown-item.d-flex.align-items-center.justify-content-between(
+                    href=baseUrl + dItem.link + ".html"
+                    class=(pageUrl === dItem.path || pageUrl === dItem.link ? "active" : "")
+                  )
+                    span
+                      if dItem.icon
+                        i.me-2(class="bi bi-" + dItem.icon)
+                      = dItem.title
+                    if dItem.badge
+                      span.badge.rounded-pill.ms-2(class="bg-" + (dItem.badgeColor || "primary"))= dItem.badge
+
+          //- Dynamic dropdown groups from menu.json
+          each group in dropdownGroups
+            - var isGroupActive = hCheckActive(group, pageUrl)
+            li.nav-item.dropdown
+              a.nav-link.dropdown-toggle(
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                class=(isGroupActive ? "active" : "")
+              )
+                if group.icon
+                  i.me-2(class="bi bi-" + group.icon)
+                span= group.title
+              ul.dropdown-menu.navmenu-dropdown-scroll
+                each child in group.items
+                  if child.items && child.items.length
+                    li
+                      h6.dropdown-header= child.title
+                    each sub in child.items
+                      li
+                        a.dropdown-item.d-flex.align-items-center.justify-content-between(
+                          href=sub.link === "#" ? "#" : baseUrl + sub.link + ".html"
+                          class=(pageUrl === sub.path || pageUrl === sub.link ? "active" : "")
+                        )
+                          span= sub.title
+                          if sub.badge
+                            span.badge.rounded-pill.ms-2(class="bg-" + (sub.badgeColor || "primary"))= sub.badge
+                    li
+                      hr.dropdown-divider
+                  else
+                    li
+                      a.dropdown-item.d-flex.align-items-center.justify-content-between(
+                        href=child.link === "#" ? "#" : baseUrl + child.link + ".html"
+                        class=(pageUrl === child.path || pageUrl === child.link ? "active" : "")
+                      )
+                        span= child.title
+                        if child.badge
+                          span.badge.rounded-pill.ms-2(class="bg-" + (child.badgeColor || "primary"))= child.badge

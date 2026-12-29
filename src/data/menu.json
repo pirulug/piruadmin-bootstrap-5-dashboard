@@ -6,6 +6,14 @@
     "link": "dashboard"
   },
   {
+    "title": "Horizontal",
+    "path": "dashboard-horizontal",
+    "icon": "layout-three-columns",
+    "link": "dashboard-horizontal",
+    "badge": "New",
+    "badgeColor": "primary"
+  },
+  {
     "title": "E-Commerce",
     "path": "dashboard-ecomerse",
     "icon": "cart3",

@@ -1,0 +1,103 @@
+//- dashboard-horizontal.pug
+include ../config/config
+block config
+
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no")
+
+    meta(name="author" content="Pirulug")
+    meta(name="robots" content="index, follow")
+
+    // Theme Color
+    meta(name="theme-color" content="#e83283")
+
+    // Primary Meta Tags
+    title #{pageName} - Free Bootstrap 5 Admin Template | #{siteName}
+    meta(name="title" content=`${pageName} - Free Bootstrap 5 Admin Template | ${siteName}`)
+    meta(name="description" content=`${siteName} horizontal layout dashboard. Modern, open-source Bootstrap 5 Admin Dashboard with flat UI, dark mode, and vanilla JS.`)
+    meta(name="keywords" content="bootstrap 5, admin dashboard, horizontal layout, admin template, flat ui, dark mode, vanilla js")
+
+    link(rel="canonical" href=`https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/${pageUrl}.html`)
+
+    // Open Graph / Facebook
+    meta(property="og:type" content="website")
+    meta(property="og:url" content=`https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/${pageUrl}.html`)
+    meta(property="og:title" content=`${pageName} | ${siteName}`)
+    meta(property="og:description" content="Modern Bootstrap 5 Admin Dashboard with Horizontal Layout and Dark Mode.")
+    meta(property="og:image" content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png")
+
+    // Twitter
+    meta(property="twitter:card" content="summary_large_image")
+    meta(property="twitter:url" content=`https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/${pageUrl}.html`)
+    meta(property="twitter:title" content=`${pageName} | ${siteName}`)
+    meta(property="twitter:description" content="Modern Bootstrap 5 Admin Dashboard with Horizontal Layout and Dark Mode.")
+    meta(property="twitter:image" content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png")
+    meta(property="twitter:creator" content="@pirulug")
+
+    // Favicon
+    link(rel="apple-touch-icon" sizes="180x180" href=assets + "img/favicon/apple-touch-icon.png")
+    link(rel="icon" type="image/png" sizes="32x32" href=assets + "img/favicon/favicon-32x32.png")
+    link(rel="icon" type="image/png" sizes="16x16" href=assets + "img/favicon/favicon-16x16.png")
+    link(rel="manifest" href=assets + "img/favicon/site.webmanifest")
+
+    // Icons
+    link(rel="stylesheet" href=assets + "plugins/bootstrapicons/bootstrapicons.css")
+
+    // Css
+    link(rel="stylesheet" href=assets + "css/piruadmin-fonts.css")
+    link(rel="stylesheet" href=assets + "css/piruadmin.css")
+
+    // Theme
+    script.
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = (!storedTheme || storedTheme === "auto") ? (prefersDarkScheme ? "dark" : "light") : storedTheme;
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      })();
+
+    block styles
+
+  body
+    include ../includes/loader
+
+    .wrapper.wrapper-horizontal
+      .main
+        // Horizontal Header & Navigation
+        include ../includes/nav-horizontal
+
+        // Content
+        main.content
+          .container-xxl.px-0
+            .mb-3
+              .d-flex.flex-column.flex-sm-row.justify-content-between.align-items-start.align-items-sm-center.gap-2
+                h1.h3.mb-0 #{pageName}
+                nav(aria-label="breadcrumb")
+                  ol.breadcrumb.mb-0
+                    if breadcrumbs && breadcrumbs.length > 0
+                      each item, index in breadcrumbs
+                        if index === breadcrumbs.length - 1
+                          li.breadcrumb-item.active(aria-current="page")= item.label
+                        else
+                          li.breadcrumb-item
+                            a(href=baseUrl + item.url)= item.label
+                    else
+                      li.breadcrumb-item
+                        a(href=baseUrl + "dashboard.html") Dashboard
+                      li.breadcrumb-item.active(aria-current="page") #{pageName}
+
+            block content
+
+        // Footer
+        include ../includes/footer
+
+      // Back to top
+      include ../includes/back-to-top
+
+    // Js Bootstrap
+    script(src=assets + "js/piruadmin.js")
+
+    block scripts

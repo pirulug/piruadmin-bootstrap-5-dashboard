@@ -1,0 +1,174 @@
+extends ../layouts/dashboard-horizontal
+
+append config
+  - pageName = "Horizontal Dashboard"
+  - pageUrl = "dashboard-horizontal"
+
+block content
+  //- Top Banner / Layout Switcher
+  .bg-body.p-3.rounded.mb-3.d-flex.flex-column.flex-md-row.align-items-start.align-items-md-center.justify-content-between.gap-2
+    div
+      .fw-bold.text-body Horizontal Navigation Layout
+      .small.text-body-secondary Full-width workspace powered by top navigation bars — ideal for analytics, wide tables, and multi-column dashboards.
+    .d-flex.flex-wrap.gap-2
+      a.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap(href=baseUrl + "dashboard.html")
+        i.bi.bi-layout-sidebar.me-1
+        | Switch to Vertical
+      a.btn.btn-sm.btn-primary.text-uppercase.fw-bold.text-nowrap(href=baseUrl + "plugins/fullcalendar.html")
+        i.bi.bi-calendar3.me-1
+        | Open Calendar
+
+  //- KPI Stat Cards
+  .row.g-3.mb-3
+    mixin hStatCard(title, value, trend, trendClass, icon, color)
+      .col-sm-6.col-xl-3
+        .card.h-100
+          .card-body
+            .row.align-items-center
+              .col-auto
+                .stat(class=`stat-${color}`)
+                  i(class=`bi bi-${icon}`)
+              .col.text-end
+                h6.card-title.text-body-secondary.mb-1= title
+                h2.h3.fw-bold.mb-1= value
+                span.small.fw-semibold(class=trendClass)= trend
+
+    +hStatCard("Total Revenue", "$48,920", "+14.2% vs last month", "text-success", "currency-dollar", "primary")
+    +hStatCard("Active Users", "18,450", "+8.6% vs last month", "text-success", "people", "success")
+    +hStatCard("Conversion Rate", "3.84%", "+0.4% vs last month", "text-info", "graph-up-arrow", "info")
+    +hStatCard("Open Tickets", "27", "-12.0% vs last month", "text-danger", "life-preserver", "danger")
+
+  //- Charts Row
+  .row.g-3.mb-3
+    .col-12.col-lg-8.d-flex
+      .card.flex-fill.w-100
+        .card-header.d-flex.justify-content-between.align-items-center
+          h5.card-title.mb-0 Revenue Overview
+          span.badge.bg-primary-subtle.text-primary Monthly
+        .card-body
+          div(style="position: relative; height: 300px;")
+            canvas#horizontal-chart-line
+
+    .col-12.col-lg-4.d-flex
+      .card.flex-fill.w-100
+        .card-header.d-flex.justify-content-between.align-items-center
+          h5.card-title.mb-0 Traffic Channels
+          span.badge.bg-body-secondary.text-body Live
+        .card-body.d-flex.align-items-center
+          div(style="position: relative; height: 280px; width: 100%;")
+            canvas#horizontal-chart-doughnut
+
+  //- Recent Orders Table (PiruAdmin Table Rules)
+  .bg-body.p-3.rounded.mb-3
+    .d-flex.flex-column.flex-sm-row.justify-content-between.align-items-start.align-items-sm-center.gap-2.mb-3
+      h5.mb-0 Recent Orders
+      a.btn.btn-sm.btn-outline-primary.text-uppercase.fw-bold.text-nowrap(href=baseUrl + "dashboard-ecomerse.html")
+        i.bi.bi-arrow-right.me-1
+        | View All Orders
+    .table-responsive
+      table.table.table-hover.align-middle.table-sm.m-0
+        thead
+          tr
+            th.ps-2.text-uppercase.fw-bold.text-nowrap Customer
+            th.text-uppercase.fw-bold.text-nowrap Order ID
+            th.text-uppercase.fw-bold.text-nowrap Product
+            th.text-uppercase.fw-bold.text-nowrap Amount
+            th.text-uppercase.fw-bold.text-nowrap Status
+            th.text-end.pe-3.text-uppercase.fw-bold.text-nowrap Actions
+        tbody
+          -
+            var hOrders = [
+              { name: "Vanessa Tucker", email: "vanessa@example.com", avatar: "avatar-2.jpg", id: "#ORD-4821", product: "PiruAdmin Pro License", amount: "$129.00", status: "Paid", badge: "bg-success" },
+              { name: "William Harris", email: "william@example.com", avatar: "avatar-3.jpg", id: "#ORD-4820", product: "Enterprise UI Kit", amount: "$299.00", status: "Pending", badge: "bg-warning text-dark" },
+              { name: "Christina Mason", email: "christina@example.com", avatar: "avatar-4.jpg", id: "#ORD-4819", product: "Cloud Analytics Plan", amount: "$89.00", status: "Paid", badge: "bg-success" },
+              { name: "Pirulug Dev", email: "pirulug@example.com", avatar: "avatar-1.jpg", id: "#ORD-4818", product: "Team Seat Add-on", amount: "$49.00", status: "Refunded", badge: "bg-danger" }
+            ]
+          each order in hOrders
+            tr
+              td.ps-2
+                .d-flex.align-items-center
+                  img.rounded-circle.me-2(src=assets + "img/demos/" + order.avatar alt=order.name width="34" height="34" style="object-fit: cover;")
+                  div
+                    .fw-bold.text-body= order.name
+                    .small.text-body-secondary= order.email
+              td
+                code= order.id
+              td= order.product
+              td.fw-semibold= order.amount
+              td
+                span.badge(class=order.badge)= order.status
+              td.text-end.pe-3.text-nowrap
+                .d-flex.justify-content-end.gap-1
+                  a.btn.btn-sm.btn-outline-info.text-uppercase.fw-bold.text-nowrap(href="#")
+                    i.bi.bi-eye.me-1
+                    | View
+                  a.btn.btn-sm.btn-outline-primary.text-uppercase.fw-bold.text-nowrap(href="#")
+                    i.bi.bi-pencil.me-1
+                    | Edit
+
+block scripts
+  script(src=assets + "plugins/chartjs/chartjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.Chart) return;
+
+      const lineCtx = document.getElementById("horizontal-chart-line");
+      if (lineCtx) {
+        new Chart(lineCtx, {
+          type: "line",
+          data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            datasets: [
+              {
+                label: "Revenue ($)",
+                data: [2150, 2680, 2410, 3120, 3490, 3890, 4210, 4050, 4680, 5120, 5490, 6180],
+                borderColor: "#ff0055",
+                backgroundColor: "rgba(255, 0, 85, 0.10)",
+                fill: true,
+                tension: 0.35
+              },
+              {
+                label: "Expenses ($)",
+                data: [1200, 1450, 1380, 1620, 1790, 1850, 2010, 1940, 2150, 2320, 2480, 2610],
+                borderColor: "#0dcaf0",
+                backgroundColor: "rgba(13, 202, 240, 0.08)",
+                fill: true,
+                tension: 0.35
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "top" }
+            }
+          }
+        });
+      }
+
+      const doughCtx = document.getElementById("horizontal-chart-doughnut");
+      if (doughCtx) {
+        new Chart(doughCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["Organic", "Direct", "Referral", "Social"],
+            datasets: [
+              {
+                data: [44, 26, 18, 12],
+                backgroundColor: ["#ff0055", "#198754", "#0dcaf0", "#ffc107"],
+                borderWidth: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "68%",
+            plugins: {
+              legend: { position: "bottom" }
+            }
+          }
+        });
+      }
+    });
