@@ -6,28 +6,131 @@ append config
 
 block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
+  style.
+    lite-youtube {
+      --lite-youtube-frame-shadow-visible: no;
+    }
 
 block content
   .row.g-3
-    .col-12
-      .card
+    .col-12.col-lg-6
+      .card.h-100
         .card-body
-          h5.card-title Basic usage
-          p.text-secondary
-            | A web component that renders YouTuber embeds faster.
-          .pt-4.pb-4.text-center
-            lite-youtube(videoid="ogfYd705cRs" playlabel="Play: Keynote (Google I/O '18)")
-          
-          .text-center.mt-3
-            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutube' aria-expanded='false' aria-controls='collapseLiteYoutube')
+          .d-flex.align-items-center.justify-content-between.gap-2.mb-2
+            h5.card-title.mb-0 Basic Usage
+            a.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap(href="https://github.com/pirulug/lite-youtube" target="_blank" rel="noopener noreferrer")
+              i.bi.bi-github.me-1
+              | GitHub
+          p.text-body-secondary.mb-3
+            | Powered by 
+            a.text-decoration-none(href="https://github.com/pirulug/lite-youtube" target="_blank" rel="noopener noreferrer")
+              code @pirulug/lite-youtube
+            | . A lightweight, zero-dependency Shadow DOM Web Component that renders YouTube embeds faster.
+          .mb-3
+            lite-youtube(videoid="2wvRG12xP1c" videotitle="Demo Video" videoplay="Play")
+
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutubeBasic' aria-expanded='false' aria-controls='collapseLiteYoutubeBasic')
               i.bi.bi-code-slash.me-1
               | View Code
-          .collapse#collapseLiteYoutube.mt-3
+          .collapse#collapseLiteYoutubeBasic.mt-3
             .demo-code-preview(data-label='CODE EXAMPLE')
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;lite-youtube videoid="ogfYd705cRs" playlabel="Play: Keynote (Google I/O '18)"&gt;&lt;/lite-youtube&gt;
+                  &lt;lite-youtube
+                    videoid="2wvRG12xP1c"
+                    videotitle="Demo Video"
+                    videoplay="Play"
+                  &gt;&lt;/lite-youtube&gt;
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Start Time, Poster Quality &amp; No-Cookie
+          p.text-body-secondary.mb-3
+            | Start playback at a specific timestamp with 
+            code videoStartAt
+            | , use high-resolution posters with 
+            code posterquality
+            | , and enable privacy-enhanced embeds with 
+            code nocookie
+            | .
+          .mb-3
+            lite-youtube(videoid="2wvRG12xP1c" videoStartAt="5" posterquality="maxresdefault" nocookie autopause videotitle="Custom start time video")
+
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutubeOptions' aria-expanded='false' aria-controls='collapseLiteYoutubeOptions')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseLiteYoutubeOptions.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;lite-youtube
+                    videoid="2wvRG12xP1c"
+                    videoStartAt="5"
+                    posterquality="maxresdefault"
+                    nocookie
+                    autopause
+                    videotitle="Custom start time video"
+                  &gt;&lt;/lite-youtube&gt;
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Playlist Support
+          p.text-body-secondary.mb-3
+            | Embed YouTube playlists directly using the 
+            code playlistid
+            |  attribute.
+          .mb-3
+            lite-youtube(videoid="wNLnak_6GvQ" playlistid="PLRPUpQa70I6A" videotitle="YouTube Playlist")
+
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutubePlaylist' aria-expanded='false' aria-controls='collapseLiteYoutubePlaylist')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseLiteYoutubePlaylist.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;lite-youtube
+                    videoid="wNLnak_6GvQ"
+                    playlistid="PLRPUpQa70I6A"
+                    videotitle="YouTube Playlist"
+                  &gt;&lt;/lite-youtube&gt;
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Custom Parameters &amp; Locale
+          p.text-body-secondary.mb-3
+            | Localize the play button label with 
+            code videoplay
+            |  and pass extra YouTube player query parameters via 
+            code params
+            | .
+          .mb-3
+            lite-youtube(videoid="2wvRG12xP1c" videoplay="Reproducir" videotitle="Video con parámetros personalizados" params="controls=1&rel=0")
+
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutubeParams' aria-expanded='false' aria-controls='collapseLiteYoutubeParams')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseLiteYoutubeParams.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;lite-youtube
+                    videoid="2wvRG12xP1c"
+                    videoplay="Reproducir"
+                    videotitle="Video con parámetros personalizados"
+                    params="controls=1&amp;rel=0"
+                  &gt;&lt;/lite-youtube&gt;
 
 block scripts
   script(src=assets + "plugins/liteyoutube/liteyoutube.js")

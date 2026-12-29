@@ -1,3 +1,3 @@
-// https://github.com/justinribeiro/lite-youtube
+// https://github.com/pirulug/lite-youtube
 
-import "@justinribeiro/lite-youtube";
+import "@pirulug/lite-youtube";
