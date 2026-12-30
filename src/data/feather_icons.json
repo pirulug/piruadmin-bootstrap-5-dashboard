@@ -48,6 +48,10 @@
     "label": "archive"
   },
   {
+    "name": "arrow-down",
+    "label": "arrow-down"
+  },
+  {
     "name": "arrow-down-circle",
     "label": "arrow-down-circle"
   },
@@ -60,24 +64,24 @@
     "label": "arrow-down-right"
   },
   {
-    "name": "arrow-down",
-    "label": "arrow-down"
+    "name": "arrow-left",
+    "label": "arrow-left"
   },
   {
     "name": "arrow-left-circle",
     "label": "arrow-left-circle"
   },
   {
-    "name": "arrow-left",
-    "label": "arrow-left"
+    "name": "arrow-right",
+    "label": "arrow-right"
   },
   {
     "name": "arrow-right-circle",
     "label": "arrow-right-circle"
   },
   {
-    "name": "arrow-right",
-    "label": "arrow-right"
+    "name": "arrow-up",
+    "label": "arrow-up"
   },
   {
     "name": "arrow-up-circle",
@@ -92,10 +96,6 @@
     "label": "arrow-up-right"
   },
   {
-    "name": "arrow-up",
-    "label": "arrow-up"
-  },
-  {
     "name": "at-sign",
     "label": "at-sign"
   },
@@ -104,28 +104,32 @@
     "label": "award"
   },
   {
-    "name": "bar-chart-2",
-    "label": "bar-chart-2"
-  },
-  {
     "name": "bar-chart",
     "label": "bar-chart"
   },
   {
-    "name": "battery-charging",
-    "label": "battery-charging"
+    "name": "bar-chart-2",
+    "label": "bar-chart-2"
   },
   {
     "name": "battery",
     "label": "battery"
   },
   {
-    "name": "bell-off",
-    "label": "bell-off"
+    "name": "battery-charging",
+    "label": "battery-charging"
   },
   {
     "name": "bell",
     "label": "bell"
+  },
+  {
+    "name": "bell-off",
+    "label": "bell-off"
+  },
+  {
+    "name": "bluesky",
+    "label": "bluesky"
   },
   {
     "name": "bluetooth",
@@ -136,40 +140,56 @@
     "label": "bold"
   },
   {
-    "name": "book-open",
-    "label": "book-open"
-  },
-  {
     "name": "book",
     "label": "book"
+  },
+  {
+    "name": "book-open",
+    "label": "book-open"
   },
   {
     "name": "bookmark",
     "label": "bookmark"
   },
   {
+    "name": "bot",
+    "label": "bot"
+  },
+  {
     "name": "box",
     "label": "box"
+  },
+  {
+    "name": "brain",
+    "label": "brain"
   },
   {
     "name": "briefcase",
     "label": "briefcase"
   },
   {
-    "name": "calendar",
-    "label": "calendar"
+    "name": "bug",
+    "label": "bug"
   },
   {
-    "name": "camera-off",
-    "label": "camera-off"
+    "name": "calendar",
+    "label": "calendar"
   },
   {
     "name": "camera",
     "label": "camera"
   },
   {
+    "name": "camera-off",
+    "label": "camera-off"
+  },
+  {
     "name": "cast",
     "label": "cast"
+  },
+  {
+    "name": "check",
+    "label": "check"
   },
   {
     "name": "check-circle",
@@ -178,10 +198,6 @@
   {
     "name": "check-square",
     "label": "check-square"
-  },
-  {
-    "name": "check",
-    "label": "check"
   },
   {
     "name": "chevron-down",
@@ -224,12 +240,20 @@
     "label": "circle"
   },
   {
+    "name": "claude",
+    "label": "claude"
+  },
+  {
     "name": "clipboard",
     "label": "clipboard"
   },
   {
     "name": "clock",
     "label": "clock"
+  },
+  {
+    "name": "cloud",
+    "label": "cloud"
   },
   {
     "name": "cloud-drizzle",
@@ -250,10 +274,6 @@
   {
     "name": "cloud-snow",
     "label": "cloud-snow"
-  },
-  {
-    "name": "cloud",
-    "label": "cloud"
   },
   {
     "name": "code",
@@ -282,6 +302,10 @@
   {
     "name": "compass",
     "label": "compass"
+  },
+  {
+    "name": "copilot",
+    "label": "copilot"
   },
   {
     "name": "copy",
@@ -336,8 +360,20 @@
     "label": "crosshair"
   },
   {
+    "name": "crown",
+    "label": "crown"
+  },
+  {
+    "name": "css",
+    "label": "css"
+  },
+  {
     "name": "database",
     "label": "database"
+  },
+  {
+    "name": "deepseek",
+    "label": "deepseek"
   },
   {
     "name": "delete",
@@ -348,6 +384,14 @@
     "label": "disc"
   },
   {
+    "name": "discord",
+    "label": "discord"
+  },
+  {
+    "name": "divide",
+    "label": "divide"
+  },
+  {
     "name": "divide-circle",
     "label": "divide-circle"
   },
@@ -356,20 +400,20 @@
     "label": "divide-square"
   },
   {
-    "name": "divide",
-    "label": "divide"
+    "name": "docker",
+    "label": "docker"
   },
   {
     "name": "dollar-sign",
     "label": "dollar-sign"
   },
   {
-    "name": "download-cloud",
-    "label": "download-cloud"
-  },
-  {
     "name": "download",
     "label": "download"
+  },
+  {
+    "name": "download-cloud",
+    "label": "download-cloud"
   },
   {
     "name": "dribbble",
@@ -380,6 +424,10 @@
     "label": "droplet"
   },
   {
+    "name": "edit",
+    "label": "edit"
+  },
+  {
     "name": "edit-2",
     "label": "edit-2"
   },
@@ -388,20 +436,16 @@
     "label": "edit-3"
   },
   {
-    "name": "edit",
-    "label": "edit"
-  },
-  {
     "name": "external-link",
     "label": "external-link"
   },
   {
-    "name": "eye-off",
-    "label": "eye-off"
-  },
-  {
     "name": "eye",
     "label": "eye"
+  },
+  {
+    "name": "eye-off",
+    "label": "eye-off"
   },
   {
     "name": "facebook",
@@ -420,6 +464,10 @@
     "label": "figma"
   },
   {
+    "name": "file",
+    "label": "file"
+  },
+  {
     "name": "file-minus",
     "label": "file-minus"
   },
@@ -432,10 +480,6 @@
     "label": "file-text"
   },
   {
-    "name": "file",
-    "label": "file"
-  },
-  {
     "name": "film",
     "label": "film"
   },
@@ -444,8 +488,20 @@
     "label": "filter"
   },
   {
+    "name": "fingerprint",
+    "label": "fingerprint"
+  },
+  {
     "name": "flag",
     "label": "flag"
+  },
+  {
+    "name": "flame",
+    "label": "flame"
+  },
+  {
+    "name": "folder",
+    "label": "folder"
   },
   {
     "name": "folder-minus",
@@ -456,16 +512,24 @@
     "label": "folder-plus"
   },
   {
-    "name": "folder",
-    "label": "folder"
-  },
-  {
     "name": "framer",
     "label": "framer"
   },
   {
     "name": "frown",
     "label": "frown"
+  },
+  {
+    "name": "gamepad",
+    "label": "gamepad"
+  },
+  {
+    "name": "gem",
+    "label": "gem"
+  },
+  {
+    "name": "gemini",
+    "label": "gemini"
   },
   {
     "name": "gift",
@@ -504,6 +568,10 @@
     "label": "grid"
   },
   {
+    "name": "grok",
+    "label": "grok"
+  },
+  {
     "name": "hard-drive",
     "label": "hard-drive"
   },
@@ -532,6 +600,10 @@
     "label": "home"
   },
   {
+    "name": "html",
+    "label": "html"
+  },
+  {
     "name": "image",
     "label": "image"
   },
@@ -552,6 +624,10 @@
     "label": "italic"
   },
   {
+    "name": "js",
+    "label": "js"
+  },
+  {
     "name": "key",
     "label": "key"
   },
@@ -568,12 +644,12 @@
     "label": "life-buoy"
   },
   {
-    "name": "link-2",
-    "label": "link-2"
-  },
-  {
     "name": "link",
     "label": "link"
+  },
+  {
+    "name": "link-2",
+    "label": "link-2"
   },
   {
     "name": "linkedin",
@@ -604,20 +680,20 @@
     "label": "mail"
   },
   {
-    "name": "map-pin",
-    "label": "map-pin"
-  },
-  {
     "name": "map",
     "label": "map"
   },
   {
-    "name": "maximize-2",
-    "label": "maximize-2"
+    "name": "map-pin",
+    "label": "map-pin"
   },
   {
     "name": "maximize",
     "label": "maximize"
+  },
+  {
+    "name": "maximize-2",
+    "label": "maximize-2"
   },
   {
     "name": "meh",
@@ -636,20 +712,24 @@
     "label": "message-square"
   },
   {
+    "name": "mic",
+    "label": "mic"
+  },
+  {
     "name": "mic-off",
     "label": "mic-off"
   },
   {
-    "name": "mic",
-    "label": "mic"
+    "name": "minimize",
+    "label": "minimize"
   },
   {
     "name": "minimize-2",
     "label": "minimize-2"
   },
   {
-    "name": "minimize",
-    "label": "minimize"
+    "name": "minus",
+    "label": "minus"
   },
   {
     "name": "minus-circle",
@@ -658,10 +738,6 @@
   {
     "name": "minus-square",
     "label": "minus-square"
-  },
-  {
-    "name": "minus",
-    "label": "minus"
   },
   {
     "name": "monitor",
@@ -692,16 +768,32 @@
     "label": "music"
   },
   {
-    "name": "navigation-2",
-    "label": "navigation-2"
-  },
-  {
     "name": "navigation",
     "label": "navigation"
   },
   {
+    "name": "navigation-2",
+    "label": "navigation-2"
+  },
+  {
+    "name": "nextjs",
+    "label": "nextjs"
+  },
+  {
+    "name": "npm",
+    "label": "npm"
+  },
+  {
     "name": "octagon",
     "label": "octagon"
+  },
+  {
+    "name": "ollama",
+    "label": "ollama"
+  },
+  {
+    "name": "openai",
+    "label": "openai"
   },
   {
     "name": "package",
@@ -712,12 +804,12 @@
     "label": "paperclip"
   },
   {
-    "name": "pause-circle",
-    "label": "pause-circle"
-  },
-  {
     "name": "pause",
     "label": "pause"
+  },
+  {
+    "name": "pause-circle",
+    "label": "pause-circle"
   },
   {
     "name": "pen-tool",
@@ -726,6 +818,14 @@
   {
     "name": "percent",
     "label": "percent"
+  },
+  {
+    "name": "perplexity",
+    "label": "perplexity"
+  },
+  {
+    "name": "phone",
+    "label": "phone"
   },
   {
     "name": "phone-call",
@@ -752,20 +852,20 @@
     "label": "phone-outgoing"
   },
   {
-    "name": "phone",
-    "label": "phone"
-  },
-  {
     "name": "pie-chart",
     "label": "pie-chart"
+  },
+  {
+    "name": "play",
+    "label": "play"
   },
   {
     "name": "play-circle",
     "label": "play-circle"
   },
   {
-    "name": "play",
-    "label": "play"
+    "name": "plus",
+    "label": "plus"
   },
   {
     "name": "plus-circle",
@@ -774,10 +874,6 @@
   {
     "name": "plus-square",
     "label": "plus-square"
-  },
-  {
-    "name": "plus",
-    "label": "plus"
   },
   {
     "name": "pocket",
@@ -792,8 +888,24 @@
     "label": "printer"
   },
   {
+    "name": "python",
+    "label": "python"
+  },
+  {
+    "name": "qr-code",
+    "label": "qr-code"
+  },
+  {
     "name": "radio",
     "label": "radio"
+  },
+  {
+    "name": "react",
+    "label": "react"
+  },
+  {
+    "name": "reddit",
+    "label": "reddit"
   },
   {
     "name": "refresh-ccw",
@@ -810,6 +922,10 @@
   {
     "name": "rewind",
     "label": "rewind"
+  },
+  {
+    "name": "rocket",
+    "label": "rocket"
   },
   {
     "name": "rotate-ccw",
@@ -848,20 +964,20 @@
     "label": "settings"
   },
   {
-    "name": "share-2",
-    "label": "share-2"
-  },
-  {
     "name": "share",
     "label": "share"
   },
   {
-    "name": "shield-off",
-    "label": "shield-off"
+    "name": "share-2",
+    "label": "share-2"
   },
   {
     "name": "shield",
     "label": "shield"
+  },
+  {
+    "name": "shield-off",
+    "label": "shield-off"
   },
   {
     "name": "shopping-bag",
@@ -908,8 +1024,16 @@
     "label": "smile"
   },
   {
+    "name": "sparkles",
+    "label": "sparkles"
+  },
+  {
     "name": "speaker",
     "label": "speaker"
+  },
+  {
+    "name": "spotify",
+    "label": "spotify"
   },
   {
     "name": "square",
@@ -936,6 +1060,10 @@
     "label": "sunset"
   },
   {
+    "name": "supabase",
+    "label": "supabase"
+  },
+  {
     "name": "table",
     "label": "table"
   },
@@ -952,6 +1080,10 @@
     "label": "target"
   },
   {
+    "name": "telegram",
+    "label": "telegram"
+  },
+  {
     "name": "terminal",
     "label": "terminal"
   },
@@ -960,12 +1092,20 @@
     "label": "thermometer"
   },
   {
+    "name": "threads",
+    "label": "threads"
+  },
+  {
     "name": "thumbs-down",
     "label": "thumbs-down"
   },
   {
     "name": "thumbs-up",
     "label": "thumbs-up"
+  },
+  {
+    "name": "tiktok",
+    "label": "tiktok"
   },
   {
     "name": "toggle-left",
@@ -980,12 +1120,12 @@
     "label": "tool"
   },
   {
-    "name": "trash-2",
-    "label": "trash-2"
-  },
-  {
     "name": "trash",
     "label": "trash"
+  },
+  {
+    "name": "trash-2",
+    "label": "trash-2"
   },
   {
     "name": "trello",
@@ -1024,6 +1164,10 @@
     "label": "type"
   },
   {
+    "name": "typescript",
+    "label": "typescript"
+  },
+  {
     "name": "umbrella",
     "label": "umbrella"
   },
@@ -1036,12 +1180,16 @@
     "label": "unlock"
   },
   {
+    "name": "upload",
+    "label": "upload"
+  },
+  {
     "name": "upload-cloud",
     "label": "upload-cloud"
   },
   {
-    "name": "upload",
-    "label": "upload"
+    "name": "user",
+    "label": "user"
   },
   {
     "name": "user-check",
@@ -1060,24 +1208,28 @@
     "label": "user-x"
   },
   {
-    "name": "user",
-    "label": "user"
-  },
-  {
     "name": "users",
     "label": "users"
   },
   {
-    "name": "video-off",
-    "label": "video-off"
+    "name": "vercel",
+    "label": "vercel"
   },
   {
     "name": "video",
     "label": "video"
   },
   {
+    "name": "video-off",
+    "label": "video-off"
+  },
+  {
     "name": "voicemail",
     "label": "voicemail"
+  },
+  {
+    "name": "volume",
+    "label": "volume"
   },
   {
     "name": "volume-1",
@@ -1092,24 +1244,40 @@
     "label": "volume-x"
   },
   {
-    "name": "volume",
-    "label": "volume"
+    "name": "vscode",
+    "label": "vscode"
+  },
+  {
+    "name": "wallet",
+    "label": "wallet"
+  },
+  {
+    "name": "wand",
+    "label": "wand"
   },
   {
     "name": "watch",
     "label": "watch"
   },
   {
-    "name": "wifi-off",
-    "label": "wifi-off"
+    "name": "whatsapp",
+    "label": "whatsapp"
   },
   {
     "name": "wifi",
     "label": "wifi"
   },
   {
+    "name": "wifi-off",
+    "label": "wifi-off"
+  },
+  {
     "name": "wind",
     "label": "wind"
+  },
+  {
+    "name": "x",
+    "label": "x"
   },
   {
     "name": "x-circle",
@@ -1124,20 +1292,20 @@
     "label": "x-square"
   },
   {
-    "name": "x",
-    "label": "x"
+    "name": "x-twitter",
+    "label": "x-twitter"
   },
   {
     "name": "youtube",
     "label": "youtube"
   },
   {
-    "name": "zap-off",
-    "label": "zap-off"
-  },
-  {
     "name": "zap",
     "label": "zap"
+  },
+  {
+    "name": "zap-off",
+    "label": "zap-off"
   },
   {
     "name": "zoom-in",

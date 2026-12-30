@@ -6,146 +6,293 @@ append config
 
 block styles
   link(rel="stylesheet", href=assets + "plugins/fontawesome/fontawesome.css")
+  style.
+    #icons-container {
+      --icon-size: 28px;
+      --icon-stroke: 0px;
+      --icon-color: currentColor;
+    }
+    #icons-container .icon-preview-box {
+      min-height: 64px;
+    }
+    #icons-container .icon-glyph {
+      font-size: var(--icon-size);
+      color: var(--icon-color);
+      -webkit-text-stroke: var(--icon-stroke) currentColor;
+      line-height: 1;
+      transition: font-size 0.12s ease, color 0.12s ease;
+    }
+    .icon-color-input {
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.2rem;
+      cursor: pointer;
+    }
 
 block scripts
   script.
     document.addEventListener("DOMContentLoaded", () => {
-        const rawData = !{JSON.stringify(fontawesome)};
-        const searchInput = document.getElementById("icon-search");
-        const iconsContainer = document.getElementById("icons-container");
-        const emptyState = document.getElementById("icons-empty-state");
-        const loadMoreSentinel = document.getElementById("load-more-sentinel");
+      const rawData = !{JSON.stringify(fontawesome)};
+      const searchInput = document.getElementById("icon-search");
+      const sizeInput = document.getElementById("icon-size");
+      const sizeValue = document.getElementById("icon-size-value");
+      const strokeInput = document.getElementById("icon-stroke");
+      const strokeValue = document.getElementById("icon-stroke-value");
+      const colorInput = document.getElementById("icon-color");
+      const colorValue = document.getElementById("icon-color-value");
+      const resetBtn = document.getElementById("icon-reset");
+      const countBadge = document.getElementById("icon-count");
+      const iconsContainer = document.getElementById("icons-container");
+      const emptyState = document.getElementById("icons-empty-state");
+      const loadMoreSentinel = document.getElementById("load-more-sentinel");
 
-        let searchQuery = "";
-        let filteredData = [];
-        let currentIndex = 0;
-        const chunkSize = 100;
+      const iconModalElement = document.getElementById("iconModal");
+      const modal = new bootstrap.Modal(iconModalElement);
+      const modalIconPreview = document.getElementById("modalIconPreview");
+      const modalIconName = document.getElementById("modalIconName");
+      const htmlCodeInput = document.getElementById("htmlCodeInput");
+      const pugCodeInput = document.getElementById("pugCodeInput");
 
-        function filterData() {
-            filteredData = rawData.filter(item => {
-                return item.label.toLowerCase().includes(searchQuery) || 
-                       item.name.toLowerCase().includes(searchQuery);
-            });
-            
-            currentIndex = 0;
-            iconsContainer.innerHTML = "";
+      const DEFAULTS = { size: 28, stroke: 0, color: null };
+      let state = { ...DEFAULTS };
+      let activeModalItem = null;
+
+      let searchQuery = "";
+      let filteredData = [];
+      let currentIndex = 0;
+      const chunkSize = 100;
+
+      function applyControls() {
+        iconsContainer.style.setProperty("--icon-size", `${state.size}px`);
+        iconsContainer.style.setProperty("--icon-stroke", `${state.stroke}px`);
+        iconsContainer.style.setProperty("--icon-color", state.color || "currentColor");
+
+        sizeValue.textContent = `${state.size}px`;
+        strokeValue.textContent = `${state.stroke}px`;
+        colorValue.textContent = state.color ? state.color.toUpperCase() : "Tema";
+
+        if (activeModalItem && iconModalElement.classList.contains("show")) {
+          updateModalContent(activeModalItem);
+        }
+      }
+
+      function buildStyleParts() {
+        const parts = [];
+        if (state.size !== DEFAULTS.size) {
+          parts.push(`font-size: ${state.size}px;`);
+        }
+        if (state.stroke > 0) {
+          parts.push(`-webkit-text-stroke: ${state.stroke}px currentColor;`);
+        }
+        if (state.color) {
+          parts.push(`color: ${state.color};`);
+        }
+        return parts.join(" ");
+      }
+
+      function updateModalContent(item) {
+        const iconClass = item.iconClass;
+        const styleStr = buildStyleParts();
+        const previewSize = Math.max(state.size, 48);
+        const previewStyle = [
+          `font-size: ${previewSize}px;`,
+          state.stroke > 0 ? `-webkit-text-stroke: ${state.stroke}px currentColor;` : "",
+          state.color ? `color: ${state.color};` : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        modalIconName.textContent = item.label;
+        htmlCodeInput.value = styleStr
+          ? `<i class="${iconClass}" style="${styleStr}"></i>`
+          : `<i class="${iconClass}"></i>`;
+        pugCodeInput.value = styleStr
+          ? `i(class="${iconClass}" style="${styleStr}")`
+          : `i(class="${iconClass}")`;
+        modalIconPreview.innerHTML = `<i class="${iconClass}" style="${previewStyle}"></i>`;
+      }
+
+      function filterData() {
+        filteredData = rawData.filter((item) => {
+          return (
+            item.label.toLowerCase().includes(searchQuery) ||
+            item.name.toLowerCase().includes(searchQuery)
+          );
+        });
+
+        if (countBadge) {
+          countBadge.textContent = `${filteredData.length} / ${rawData.length}`;
+        }
+
+        currentIndex = 0;
+        iconsContainer.innerHTML = "";
+        renderNextChunk();
+
+        if (emptyState) {
+          emptyState.style.display = filteredData.length === 0 ? "block" : "none";
+        }
+      }
+
+      function createIconElement(item) {
+        const col = document.createElement("div");
+        col.className = "col-6 col-md-4 col-lg-2 icon-item-container";
+
+        const iconClass =
+          item.type === "brands" ? `fa-brands fa-${item.name}` : `fa fa-${item.name}`;
+
+        col.innerHTML = `
+          <div class="card h-100 text-center p-3" data-icon-class="${iconClass}" data-icon-label="${item.label}" style="cursor: pointer;">
+            <div class="icon-preview-box mb-2 d-flex align-items-center justify-content-center">
+              <i class="${iconClass} icon-glyph"></i>
+            </div>
+            <span class="small text-body-secondary text-break">${item.label}</span>
+          </div>
+        `;
+        return col;
+      }
+
+      function renderNextChunk() {
+        if (currentIndex >= filteredData.length) {
+          if (loadMoreSentinel) loadMoreSentinel.style.display = "none";
+          return;
+        } else {
+          if (loadMoreSentinel) loadMoreSentinel.style.display = "block";
+        }
+
+        const fragment = document.createDocumentFragment();
+        const nextBatch = filteredData.slice(currentIndex, currentIndex + chunkSize);
+
+        nextBatch.forEach((item) => {
+          fragment.appendChild(createIconElement(item));
+        });
+
+        iconsContainer.appendChild(fragment);
+        currentIndex += chunkSize;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
             renderNextChunk();
-            
-            if (emptyState) {
-                emptyState.style.display = filteredData.length === 0 ? "block" : "none";
-            }
-        }
+          }
+        },
+        { rootMargin: "200px" }
+      );
 
-        const iconModalElement = document.getElementById('iconModal');
-        const modal = new bootstrap.Modal(iconModalElement);
-        const modalIconPreview = document.getElementById('modalIconPreview');
-        const modalIconName = document.getElementById('modalIconName');
-        const htmlCodeInput = document.getElementById('htmlCodeInput');
-        const pugCodeInput = document.getElementById('pugCodeInput');
+      if (loadMoreSentinel) {
+        observer.observe(loadMoreSentinel);
+      }
 
-        function createIconElement(item) {
-            const col = document.createElement("div");
-            col.className = "col-6 col-md-4 col-lg-2 icon-item-container";
-            
-            const iconClass = item.type === "brands" ? `fa-brands fa-${item.name}` : `fa fa-${item.name}`;
-            
-            col.innerHTML = `
-                <div class="card h-100 text-center  p-4 border-0" style="cursor: pointer;">
-                    <i class="${iconClass} mb-3" style="font-size: 1.75rem;"></i>
-                    <span class="small text-muted text-break">${item.label}</span>
-                </div>
-            `;
-            return col;
-        }
-
-        function renderNextChunk() {
-            if (currentIndex >= filteredData.length) {
-                if(loadMoreSentinel) loadMoreSentinel.style.display = "none";
-                return;
-            } else {
-                if(loadMoreSentinel) loadMoreSentinel.style.display = "block";
-            }
-            
-            const fragment = document.createDocumentFragment();
-            const nextBatch = filteredData.slice(currentIndex, currentIndex + chunkSize);
-            
-            nextBatch.forEach(item => {
-                fragment.appendChild(createIconElement(item));
-            });
-            
-            iconsContainer.appendChild(fragment);
-            currentIndex += chunkSize;
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                renderNextChunk();
-            }
-        }, { rootMargin: "200px" });
-
-        if (loadMoreSentinel) {
-            observer.observe(loadMoreSentinel);
-        }
-
-        if (searchInput) {
-            searchInput.addEventListener("input", (e) => {
-                searchQuery = e.target.value.toLowerCase().trim();
-                filterData();
-            });
-        }
-
-        iconsContainer.addEventListener("click", (e) => {
-            const item = e.target.closest(".card");
-            if (!item) return;
-
-            const iconElement = item.querySelector("i");
-            const iconName = item.querySelector("span").innerText;
-            const iconClass = Array.from(iconElement.classList).filter(c => !["align-middle", "me-2", "mb-3"].includes(c)).join(" ");
-            
-            modalIconName.innerText = iconName;
-            htmlCodeInput.value = `<i class="${iconClass}"></i>`;
-            pugCodeInput.value = `i(class="${iconClass}")`;
-            modalIconPreview.innerHTML = `<i class="${iconClass}" style="font-size: 3rem;"></i>`;
-            
-            modal.show();
-        });
-
-        // Modal Copy Buttons
-        document.querySelectorAll('.copy-modal-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-target');
-                const input = document.getElementById(targetId);
-                input.select();
-                try {
-                    document.execCommand('copy');
-                    const originalText = btn.innerText;
-                    btn.innerText = 'Copied!';
-                    btn.classList.replace('btn-outline-secondary', 'btn-success');
-                    setTimeout(() => {
-                        btn.innerText = originalText;
-                        btn.classList.replace('btn-success', 'btn-outline-secondary');
-                    }, 1500);
-                } catch (err) {
-                    console.error('Failed to copy', err);
-                }
-            });
-        });
-
+      searchInput?.addEventListener("input", (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
         filterData();
+      });
+
+      sizeInput?.addEventListener("input", (e) => {
+        state.size = Number(e.target.value);
+        applyControls();
+      });
+
+      strokeInput?.addEventListener("input", (e) => {
+        state.stroke = Number(e.target.value);
+        applyControls();
+      });
+
+      colorInput?.addEventListener("input", (e) => {
+        state.color = e.target.value;
+        applyControls();
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        state = { ...DEFAULTS };
+        sizeInput.value = DEFAULTS.size;
+        strokeInput.value = DEFAULTS.stroke;
+        colorInput.value = "#e83283";
+        applyControls();
+      });
+
+      iconsContainer.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        if (!card) return;
+
+        activeModalItem = {
+          iconClass: card.dataset.iconClass,
+          label: card.dataset.iconLabel,
+        };
+        updateModalContent(activeModalItem);
+        modal.show();
+      });
+
+      document.querySelectorAll(".copy-modal-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.getAttribute("data-target");
+          const input = document.getElementById(targetId);
+          try {
+            if (navigator.clipboard) {
+              await navigator.clipboard.writeText(input.value);
+            } else {
+              input.select();
+              document.execCommand("copy");
+            }
+            const originalText = btn.innerText;
+            btn.innerText = "Copiado";
+            btn.classList.replace("btn-outline-secondary", "btn-success");
+            setTimeout(() => {
+              btn.innerText = originalText;
+              btn.classList.replace("btn-success", "btn-outline-secondary");
+            }, 1500);
+          } catch (err) {
+            console.error("Failed to copy", err);
+          }
+        });
+      });
+
+      applyControls();
+      filterData();
     });
 
 block content
-  .card.mb-4
+  .card.mb-3
     .card-header
-      h3.card-title Font Awesome Icons
-      h6.card-subtitle.text-muted The web&rsquo;s most popular icon set and toolkit.
+      .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
+        div
+          .d-flex.align-items-center.gap-2
+            h3.card-title.mb-0 Font Awesome Icons
+            span#icon-count.badge.bg-primary-subtle.text-primary
+          h6.card-subtitle.text-body-secondary.mt-1 The web&rsquo;s most popular icon set and toolkit.
+        a.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap(href="https://fontawesome.com/icons", target="_blank", rel="noopener noreferrer")
+          i.bi.bi-box-arrow-up-right.me-1
+          | Docs
     .card-body
-      .row.align-items-center
-        .col-md-6
+      .row.g-3.align-items-end
+        .col-12.col-lg-4
+          label.form-label.small.fw-semibold.text-uppercase.mb-1(for="icon-search") Buscar
           .input-group
             span.input-group-text.bg-transparent.border-end-0
-              i.bi.bi-search.text-muted
+              i.bi.bi-search.text-body-secondary
             input#icon-search.form-control.border-start-0(type="text" placeholder="Buscar iconos (ej. user, home, arrow)...")
+
+        .col-6.col-md-4.col-lg-3
+          .d-flex.justify-content-between.align-items-center.mb-1
+            label.form-label.small.fw-semibold.text-uppercase.mb-0(for="icon-size") Tamaño
+            span#icon-size-value.badge.bg-body-secondary.text-body 28px
+          input#icon-size.form-range(type="range" min="16" max="64" step="2" value="28")
+
+        .col-6.col-md-4.col-lg-2
+          .d-flex.justify-content-between.align-items-center.mb-1
+            label.form-label.small.fw-semibold.text-uppercase.mb-0(for="icon-stroke") Grosor
+            span#icon-stroke-value.badge.bg-body-secondary.text-body 0px
+          input#icon-stroke.form-range(type="range" min="0" max="2" step="0.25" value="0")
+
+        .col-12.col-md-4.col-lg-3
+          .d-flex.justify-content-between.align-items-center.mb-1
+            label.form-label.small.fw-semibold.text-uppercase.mb-0(for="icon-color") Color
+            span#icon-color-value.badge.bg-body-secondary.text-body Tema
+          .d-flex.align-items-center.gap-2
+            input#icon-color.form-control.form-control-color.icon-color-input(type="color" value="#e83283" title="Elegir color de icono")
+            button#icon-reset.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap.flex-grow-1(type="button")
+              i.bi.bi-arrow-counterclockwise.me-1
+              | Reset
 
   #icons-container.row.g-3
     // Icons will be rendered dynamically here
@@ -155,9 +302,9 @@ block content
       span.visually-hidden Cargando...
 
   #icons-empty-state.text-center.py-5(style="display: none;")
-    i.bi.bi-search.mb-3(style="font-size: 3rem; color: var(--pr-secondary-bg);")
+    i.bi.bi-search.mb-3(style="font-size: 3rem; color: var(--bs-secondary-color);")
     h4 No se encontraron iconos
-    p.text-muted Intenta con otra palabra clave.
+    p.text-body-secondary Intenta con otra palabra clave.
 
   // Icon Modal
   #iconModal.modal.fade(tabindex='-1' aria-labelledby='iconModalLabel' aria-hidden='true')
@@ -167,16 +314,16 @@ block content
           h5#iconModalLabel.modal-title Detalles del Icono
           button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
         .modal-body
-          .text-center.mb-4
+          .text-center.mb-3
             #modalIconPreview.mb-2
             h4#modalIconName.text-primary
-          
+
           .mb-3
             label.form-label Código HTML
             .input-group
               input#htmlCodeInput.form-control(type='text' readonly)
               button.btn.btn-outline-secondary.copy-modal-btn(type='button' data-target='htmlCodeInput') Copiar
-          
+
           .mb-0
             label.form-label Código PUG
             .input-group

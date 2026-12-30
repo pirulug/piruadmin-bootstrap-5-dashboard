@@ -8,19 +8,24 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/flagicons/flagicons.css")
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
   style.
+    #flagGrid {
+      --flag-size: 40px;
+      --flag-border-width: 0px;
+      --flag-border-color: var(--bs-border-color);
+    }
     .flag-card {
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
       cursor: pointer;
     }
     .flag-card:hover {
-      background-color: transparent;
-      border: solid 1px var(--#{$prefix}border-color);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
     .flag-icon-demo {
-      font-size: 2.5rem;
+      font-size: var(--flag-size);
       display: inline-block;
       margin-bottom: 0.5rem;
+      outline: var(--flag-border-width) solid var(--flag-border-color);
+      transition: font-size 0.12s ease;
     }
     .flag-name {
       font-weight: 600;
@@ -31,23 +36,61 @@ block styles
       text-overflow: ellipsis;
     }
     .flag-code {
-      font-family: var(--#{$prefix}font-monospace);
+      font-family: var(--bs-font-monospace);
       font-size: 0.75rem;
-      color: var(--#{$prefix}secondary-color);
+      color: var(--bs-secondary-color);
+    }
+    .icon-color-input {
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.2rem;
+      cursor: pointer;
     }
 
 block content
   .card.mb-3
+    .card-header
+      .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
+        div
+          .d-flex.align-items-center.gap-2
+            h3.card-title.mb-0 Flag Icons Library
+            span#flag-count.badge.bg-primary-subtle.text-primary= `${flags.length} / ${flags.length}`
+          h6.card-subtitle.text-body-secondary.mt-1 A comprehensive collection of all country flags in SVG format.
+        .btn-group.btn-group-sm(role="group" aria-label="Aspect ratio")
+          input#ratio-4x3.btn-check(type="radio" name="flag-ratio" value="4x3" checked)
+          label.btn.btn-outline-secondary.text-uppercase.fw-bold(for="ratio-4x3") 4:3
+          input#ratio-1x1.btn-check(type="radio" name="flag-ratio" value="1x1")
+          label.btn.btn-outline-secondary.text-uppercase.fw-bold(for="ratio-1x1") 1:1
     .card-body
-      .row.align-items-center
-        .col-md-6
-          h4.fw-bold.mb-1 Flag Icons Library
-          p.text-muted.mb-0 A comprehensive collection of all country flags in SVG format.
-        .col-md-6.mt-3.mt-md-0
+      .row.g-3.align-items-end
+        .col-12.col-lg-4
+          label.form-label.small.fw-semibold.text-uppercase.mb-1(for="flagSearch") Buscar
           .input-group
-            span.input-group-text.bg-transparent
-              i.bi.bi-search
-            input#flagSearch.form-control(type="text" placeholder="Search flags by name or code...")
+            span.input-group-text.bg-transparent.border-end-0
+              i.bi.bi-search.text-body-secondary
+            input#flagSearch.form-control.border-start-0(type="text" placeholder="Buscar banderas por nombre o código...")
+
+        .col-6.col-md-4.col-lg-3
+          .d-flex.justify-content-between.align-items-center.mb-1
+            label.form-label.small.fw-semibold.text-uppercase.mb-0(for="flag-size") Tamaño
+            span#flag-size-value.badge.bg-body-secondary.text-body 40px
+          input#flag-size.form-range(type="range" min="24" max="88" step="4" value="40")
+
+        .col-6.col-md-4.col-lg-2
+          .d-flex.justify-content-between.align-items-center.mb-1
+            label.form-label.small.fw-semibold.text-uppercase.mb-0(for="flag-border") Borde
+            span#flag-border-value.badge.bg-body-secondary.text-body 0px
+          input#flag-border.form-range(type="range" min="0" max="4" step="1" value="0")
+
+        .col-12.col-md-4.col-lg-3
+          .d-flex.justify-content-between.align-items-center.mb-1
+            label.form-label.small.fw-semibold.text-uppercase.mb-0(for="flag-border-color") Color borde
+            span#flag-border-color-value.badge.bg-body-secondary.text-body Tema
+          .d-flex.align-items-center.gap-2
+            input#flag-border-color.form-control.form-control-color.icon-color-input(type="color" value="#dee2e6" title="Elegir color de borde")
+            button#flag-reset.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap.flex-grow-1(type="button")
+              i.bi.bi-arrow-counterclockwise.me-1
+              | Reset
 
   .row.g-3#flagGrid
     each flag in flags
@@ -61,28 +104,28 @@ block content
   // Flag Preview Modal
   #flagModal.modal.fade(tabindex="-1" aria-hidden="true")
     .modal-dialog.modal-dialog-centered
-      .modal-content.border-0
-        .modal-header.border-0.pb-0
+      .modal-content
+        .modal-header
           h5#modalFlagName.modal-title.fw-bold Flag Details
           button.btn-close(type="button" data-bs-dismiss="modal" aria-label="Close")
-        .modal-body.text-center.pt-4
-          #modalFlagPreview.fs-1.mb-3
-          p.text-muted.small.mb-4 Use the code below to integrate this flag into your project.
-          
+        .modal-body.text-center
+          #modalFlagPreview.mb-3
+          p.text-body-secondary.small.mb-3 Use the code below to integrate this flag into your project.
+
           .text-start
             label.form-label.fw-semibold.small 4:3 Aspect Ratio
             .demo-code-preview.mb-3(data-label="HTML")
               button.copy-btn(type="button") Copy
               pre.language-html
                 code#code4x3.language-html
-          
+
           .text-start
             label.form-label.fw-semibold.small 1:1 Square Ratio
             .demo-code-preview(data-label="HTML")
               button.copy-btn(type="button") Copy
               pre.language-html
                 code#code1x1.language-html
-        .modal-footer.border-0.justify-content-center.pb-4
+        .modal-footer
           button.btn.btn-secondary(type="button" data-bs-dismiss="modal") Close
 
 block scripts
@@ -90,21 +133,84 @@ block scripts
   script(src=assets + "plugins/prismjs/prismjs.js")
 
   script.
-    // Search Functionality
+    const flagGrid = document.getElementById("flagGrid");
     const searchInput = document.getElementById("flagSearch");
     const flagItems = document.querySelectorAll(".flag-item");
+    const flagIcons = document.querySelectorAll(".flag-icon-demo");
+    const flagCount = document.getElementById("flag-count");
+
+    const sizeInput = document.getElementById("flag-size");
+    const sizeValue = document.getElementById("flag-size-value");
+    const borderInput = document.getElementById("flag-border");
+    const borderValue = document.getElementById("flag-border-value");
+    const borderColorInput = document.getElementById("flag-border-color");
+    const borderColorValue = document.getElementById("flag-border-color-value");
+    const ratioInputs = document.querySelectorAll('input[name="flag-ratio"]');
+    const resetBtn = document.getElementById("flag-reset");
+
+    const DEFAULTS = { size: 40, border: 0, borderColor: null, ratio: "4x3" };
+    let state = { ...DEFAULTS };
+
+    function applyControls() {
+      flagGrid.style.setProperty("--flag-size", `${state.size}px`);
+      flagGrid.style.setProperty("--flag-border-width", `${state.border}px`);
+      flagGrid.style.setProperty("--flag-border-color", state.borderColor || "var(--bs-border-color)");
+
+      sizeValue.textContent = `${state.size}px`;
+      borderValue.textContent = `${state.border}px`;
+      borderColorValue.textContent = state.borderColor ? state.borderColor.toUpperCase() : "Tema";
+
+      flagIcons.forEach((icon) => {
+        icon.classList.toggle("fis", state.ratio === "1x1");
+      });
+    }
 
     searchInput.addEventListener("input", (e) => {
-      const term = e.target.value.toLowerCase();
+      const term = e.target.value.toLowerCase().trim();
+      let visible = 0;
       flagItems.forEach((item) => {
         const name = item.dataset.name;
         const code = item.dataset.code;
-        if (name.includes(term) || code.includes(term)) {
-          item.classList.remove("d-none");
-        } else {
-          item.classList.add("d-none");
+        const matches = name.includes(term) || code.includes(term);
+        item.classList.toggle("d-none", !matches);
+        if (matches) visible++;
+      });
+      if (flagCount) {
+        flagCount.textContent = `${visible} / ${flagItems.length}`;
+      }
+    });
+
+    sizeInput.addEventListener("input", (e) => {
+      state.size = Number(e.target.value);
+      applyControls();
+    });
+
+    borderInput.addEventListener("input", (e) => {
+      state.border = Number(e.target.value);
+      applyControls();
+    });
+
+    borderColorInput.addEventListener("input", (e) => {
+      state.borderColor = e.target.value;
+      applyControls();
+    });
+
+    ratioInputs.forEach((input) => {
+      input.addEventListener("change", (e) => {
+        if (e.target.checked) {
+          state.ratio = e.target.value;
+          applyControls();
         }
       });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state = { ...DEFAULTS };
+      sizeInput.value = DEFAULTS.size;
+      borderInput.value = DEFAULTS.border;
+      borderColorInput.value = "#dee2e6";
+      document.getElementById("ratio-4x3").checked = true;
+      applyControls();
     });
 
     // Modal Interaction
@@ -119,16 +225,26 @@ block scripts
       const code4x3 = flagModal.querySelector("#code4x3");
       const code1x1 = flagModal.querySelector("#code1x1");
 
+      const previewSize = Math.max(state.size, 64);
+      const borderStyle =
+        state.border > 0
+          ? `outline: ${state.border}px solid ${state.borderColor || "var(--bs-border-color)"};`
+          : "";
+      const ratioClass = state.ratio === "1x1" ? " fis" : "";
+
       modalTitle.textContent = name;
-      modalPreview.innerHTML = `<span class="fi fi-${code}" style="font-size: 5rem;"></span>`;
-      
-      const snippet4x3 = `<span class="fi fi-${code}"></span>`;
-      const snippet1x1 = `<span class="fi fi-${code} fis"></span>`;
+      modalPreview.innerHTML = `<span class="fi fi-${code}${ratioClass}" style="font-size: ${previewSize}px; ${borderStyle}"></span>`;
 
-      code4x3.textContent = snippet4x3;
-      code1x1.textContent = snippet1x1;
+      const styleParts = [];
+      if (state.size !== DEFAULTS.size) styleParts.push(`font-size: ${state.size}px;`);
+      if (borderStyle) styleParts.push(borderStyle);
+      const styleAttr = styleParts.length ? ` style="${styleParts.join(" ")}"` : "";
 
-      // Re-highlight code
+      code4x3.textContent = `<span class="fi fi-${code}"${styleAttr}></span>`;
+      code1x1.textContent = `<span class="fi fi-${code} fis"${styleAttr}></span>`;
+
       Prism.highlightElement(code4x3);
       Prism.highlightElement(code1x1);
     });
+
+    applyControls();

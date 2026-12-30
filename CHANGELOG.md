@@ -274,3 +274,36 @@
 
 ### Dependencies
 - Added `fullcalendar`, `sortablejs`, `glightbox`, `imask`, `apexcharts`, `swiper`, `@fontsource-variable/inter`, `@fontsource-variable/roboto`, `@fontsource-variable/roboto-condensed`, and `@fontsource-variable/google-sans-code`.
+
+
+## [v2.7.0] - 30/12/2026
+
+### Added
+- **Horizontal Layout Navigation**:
+  - Added `src/scss/layout/_horizontal.scss`, `src/view/includes/nav-horizontal.pug`, `src/view/layouts/dashboard-horizontal.pug`, and `src/view/pages/dashboard-horizontal.pug` with menu navigation entry in `src/data/menu.json`.
+- **Interactive Icon Customizer Controls**:
+  - Added live **Size**, **Stroke**, **Color**, **Reset**, and result counter controls across `icons/feather.pug`, `icons/bootstrap.pug`, and `icons/awesome.pug`, reflected in real time in the grid, preview modal, and generated HTML/Pug snippets.
+  - Added **Size**, **Aspect Ratio** (`4:3` / `1:1`), **Border**, and **Border Color** controls to `icons/flag-icons.pug`.
+- **42 New Feather Icons**:
+  - Synced `src/data/feather_icons.json` with `@pirulug/feather-icons@0.0.2` (329 icons total, including `bluesky`, `claude`, `copilot`, `deepseek`, `discord`, `docker`, `gemini`, `grok`, `nextjs`, `ollama`, `openai`, `perplexity`, `python`, `react`, `supabase`, `typescript`, `vercel`, `vscode`, `whatsapp`, `x-twitter`, and more).
+- **Local Demo Assets**:
+  - Added local avatar and gallery images under `src/img/demos/` and updated profile, settings, auth-lock, search, timeline, glightbox, swiper, avatar, cards, and images views.
+
+### Changed
+- **Local Pug Compilation Pipeline**:
+  - Replaced `html-webpack-plugin` and `pirulug-pug-loader` with local `scripts/pug-plugin.js` (`PugPagesPlugin`) and `scripts/pug-loader.js` in `rspack.config.js`, supporting recursive page scanning, dynamic `baseUrl`/`assets` paths, and fresh JSON data loading in watch mode.
+- **Migrated First-Party Packages**:
+  - Replaced `@justinribeiro/lite-youtube` with `@pirulug/lite-youtube` and expanded `plugins/lite-youtube.pug` with start time, poster quality, `nocookie`, `autopause`, playlist, and custom parameters demos.
+  - Replaced `feather-icons` with `@pirulug/feather-icons` in `src/plugins/feathericons/feathericons.js` and `icons/feather.pug`.
+
+### Fixed
+- Fixed unclosed `<div>` tag in `pages/prompts.pug` modal header that broke HTML formatting on production builds.
+- Fixed inline CSS custom property syntax (`--bs-*`) in `icons/flag-icons.pug`.
+- Kept `sass` on `^1.109.0` for compatibility with Bootstrap 5.3.9 SCSS functions.
+
+### Removed
+- Removed external `html-webpack-plugin`, `pirulug-pug-loader`, `@justinribeiro/lite-youtube`, and `feather-icons` dependencies.
+
+### Dependencies
+- Added `@pirulug/lite-youtube` (`^0.0.1`) and `@pirulug/feather-icons` (`^0.0.2`).
+- Updated `@rspack/cli`, `@rspack/core`, `@rspack/dev-server`, `postcss`, `sass-loader`, `@fontsource-variable/*`, `apexcharts`, `chart.js`, `flag-icons`, `fullcalendar`, `jsvectormap`, `sweetalert2`, and `swiper`.

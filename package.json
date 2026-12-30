@@ -1,7 +1,7 @@
 {
   "homepage": "https://pirulug.github.io/piruadmin-bootstrap-5-dashboard",
   "name": "piruadmin-bootstrap-5-dashboard",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Admin dashboard bootstrap 5",
   "keywords": [
     "template",
@@ -51,6 +51,7 @@
     "@fontsource-variable/roboto": "^6.0.1",
     "@fontsource-variable/roboto-condensed": "^6.0.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
+    "@pirulug/feather-icons": "^0.0.2",
     "@pirulug/lite-youtube": "^0.0.1",
     "@popperjs/core": "2.11.8",
     "@yaireo/tagify": "^4.39.0",
@@ -58,7 +59,6 @@
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "chart.js": "^4.6.4",
-    "feather-icons": "4.29.2",
     "flag-icons": "^7.10.0",
     "flatpickr": "4.6.13",
     "fullcalendar": "^7.2.0",
