@@ -2,34 +2,54 @@
   position: fixed;
   top: 0;
   right: 0;
-  width: 90px;
-  height: 90px;
+  width: 76px;
+  height: 76px;
   z-index: 1050;
+  pointer-events: none;
 
   @include media-breakpoint-down(lg) {
     display: none;
   }
 
   a {
+    pointer-events: auto;
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: flex-end;
     align-items: flex-start;
-    background: #000;
+    background-color: var(--#{$prefix}primary);
     clip-path: polygon(100% 0, 0 0, 100% 100%);
     text-decoration: none;
     color: #fff;
+    transition: background-color 0.2s ease;
 
-    &:hover {
-      background: #333;
+    &:hover,
+    &:focus-visible {
+      background-color: shade-color($primary, 12%);
+      color: #fff;
+
+      i,
+      svg {
+        transform: rotate(45deg) scale(1.1);
+      }
+    }
+
+    i {
+      margin: 11px 12px 0 0;
+      font-size: 1.35rem;
+      line-height: 1;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
     }
 
     svg {
-      margin: 10px;
+      margin: 11px 12px 0 0;
       width: 22px;
       height: 22px;
-      fill: #fff;
+      fill: currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
     }
   }
 }

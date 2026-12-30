@@ -4,242 +4,293 @@ append config
   - pageName = "Dashboard"
   - pageUrl = "dashboard"
 
-block content
+block styles
+  style.
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
 
-  //- Fila de EstadÃ­sticas
+block content
+  //- Fila de estadísticas principales
   .row.g-3.mb-3
-    //- Mixin para no repetir Código (DRY)
-    mixin statCard(title, value, icon, color)
+    mixin statCard(title, value, icon)
       .col-sm-6.col-xl-3
         .card.h-100
           .card-body
-            .row.align-items-center
-              .col-auto
-                .stat(class=`stat-${color}`)
-                  i(class=`bi bi-${icon}`)
-              .col.text-end
-                h6.card-title.text-body-secondary.mb-1= title
-                h2.h3.fw-bold.mb-0= value
+            .d-flex.align-items-center.justify-content-between.gap-3
+              .stat.bg-body-tertiary.text-body-secondary
+                i(class=`bi bi-${icon}`)
+              .text-end
+                span.small.text-body-secondary.d-block.mb-1= title
+                .h3.fw-bold.mb-0.tabular-nums= value
 
-    +statCard("Sales", "2.382", "truck", "primary")
-    +statCard("Visitors", "14.212", "people", "success")
-    +statCard("Earnings", "$21.300", "currency-dollar", "info")
-    +statCard("Orders", "64", "cart", "danger")
+    +statCard("Sales", "2,382", "truck")
+    +statCard("Visitors", "14,212", "people")
+    +statCard("Earnings", "$21,300", "currency-dollar")
+    +statCard("Orders", "64", "cart")
 
-  //- GrÃ¡ficos
+  //- Gráficos
   .row.g-3.mb-3
     .col-12.col-lg-7.d-flex
       .card.flex-fill.w-100
         .card-header
-          h5.card-title.mb-0 Recent Movement
-        .card-body.py-4
-          //- Contenedor relativo para chart.js responsivo
+          h5.card-title.mb-0 Revenue Trend
+        .card-body
           div(style="position: relative; height: 300px;")
             canvas#chartjs-dashboard-line
 
     .col-12.col-lg-5.d-flex
       .card.flex-fill.w-100
         .card-header
-          h5.card-title.mb-0 Real-Time
-        .card-body.p-4
+          h5.card-title.mb-0 Monthly Orders
+        .card-body
           div(style="position: relative; height: 300px;")
             canvas#chartjs-dashboard-bar
 
+  //- Actividad, objetivos y navegadores
   .row.g-3.mb-3
-    
-    //- Widget A: Actividad Reciente (Timeline)
+    //- Actividad reciente
     .col-12.col-lg-4.d-flex
       .card.flex-fill.w-100
         .card-header
           h5.card-title.mb-0 Daily Feed
         .card-body
           .timeline-item
-            strong.d-block New update available
+            strong.d-block PiruAdmin v2.7.0 released
             span.text-body-secondary.small Just now
-            p.mb-0.mt-1.small Release v1.2.0 includes better dark mode support.
-          
-          .timeline-item.timeline-warning
-            strong.d-block New user registered
-            span.text-body-secondary.small 30m ago
-            p.mb-0.mt-1.small User "Pirulug" created an account.
+            p.mb-0.mt-1.small.text-body-secondary Added horizontal layout and interactive icon controls.
 
-          .timeline-item.timeline-success
-            strong.d-block Big Sale!
+          .timeline-item
+            strong.d-block New account registered
+            span.text-body-secondary.small 30m ago
+            p.mb-0.mt-1.small.text-body-secondary Pirulug joined the workspace.
+
+          .timeline-item.mb-0
+            strong.d-block Order #3422 completed
             span.text-body-secondary.small 2h ago
-            p.mb-0.mt-1.small Order #3422 from USA completed.
-    
-    //- Widget B: Objetivos Mensuales (Progress Bars)
+            p.mb-0.mt-1.small.text-body-secondary Payment confirmed and invoice sent.
+
+    //- Objetivos mensuales
     .col-12.col-lg-4.d-flex
       .card.flex-fill.w-100
         .card-header
           h5.card-title.mb-0 Monthly Targets
         .card-body
-          
           .mb-3
             .d-flex.justify-content-between.mb-1
-              span.fw-bold Sales Goal
-              span.text-primary 75%
+              span.fw-semibold Sales Goal
+              span.text-body-secondary.tabular-nums 75%
             .progress(style="height: 6px;")
-              .progress-bar.bg-primary(role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100")
+              .progress-bar.bg-primary(role="progressbar" style="width: 75%" aria-label="Sales Goal" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100")
 
           .mb-3
             .d-flex.justify-content-between.mb-1
-              span.fw-bold Visitors
-              span.text-success 50%
+              span.fw-semibold Visitors
+              span.text-body-secondary.tabular-nums 50%
             .progress(style="height: 6px;")
-              .progress-bar.bg-success(role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100")
+              .progress-bar.bg-primary(role="progressbar" style="width: 50%" aria-label="Visitors" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100")
 
           .mb-3
             .d-flex.justify-content-between.mb-1
-              span.fw-bold Profit Margin
-              span.text-warning 25%
+              span.fw-semibold Profit Margin
+              span.text-body-secondary.tabular-nums 25%
             .progress(style="height: 6px;")
-              .progress-bar.bg-warning(role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100")
-          
+              .progress-bar.bg-warning(role="progressbar" style="width: 25%" aria-label="Profit Margin" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100")
+
           .mb-0
             .d-flex.justify-content-between.mb-1
-              span.fw-bold Churn Rate
-              span.text-danger 10%
+              span.fw-semibold Churn Rate
+              span.text-body-secondary.tabular-nums 10%
             .progress(style="height: 6px;")
-              .progress-bar.bg-danger(role="progressbar" style="width: 10%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100")
+              .progress-bar.bg-secondary(role="progressbar" style="width: 10%" aria-label="Churn Rate" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100")
 
-    //- Widget C: Navegadores (Lista simple)
+    //- Uso de navegadores
     .col-12.col-lg-4.d-flex
       .card.flex-fill.w-100
         .card-header
           h5.card-title.mb-0 Browser Usage
         .table-responsive
-          table.table.table-hover.my-0.border-top
+          table.table.table-hover.align-middle.table-sm.m-0
             tbody
               tr
-                td 
-                  i.bi.bi-browser-chrome.me-2 
+                td.ps-3
+                  i.bi.bi-browser-chrome.text-body-secondary.me-2
                   | Chrome
-                td.text-end.fw-bold 45%
+                td.text-end.pe-3.fw-semibold.tabular-nums 45%
               tr
-                td 
-                  i.bi.bi-compass.me-2 
+                td.ps-3
+                  i.bi.bi-browser-safari.text-body-secondary.me-2
                   | Safari
-                td.text-end.fw-bold 22%
+                td.text-end.pe-3.fw-semibold.tabular-nums 22%
               tr
-                td 
-                  i.bi.bi-globe.me-2 
+                td.ps-3
+                  i.bi.bi-browser-edge.text-body-secondary.me-2
                   | Edge
-                td.text-end.fw-bold 15%
+                td.text-end.pe-3.fw-semibold.tabular-nums 15%
               tr
-                td 
-                  i.bi.bi-browser-firefox.me-2 
+                td.ps-3
+                  i.bi.bi-browser-firefox.text-body-secondary.me-2
                   | Firefox
-                td.text-end.fw-bold 10%
+                td.text-end.pe-3.fw-semibold.tabular-nums 10%
               tr
-                td 
-                  i.bi.bi-question-circle.me-2 
+                td.ps-3
+                  i.bi.bi-globe2.text-body-secondary.me-2
                   | Other
-                td.text-end.fw-bold 8%
+                td.text-end.pe-3.fw-semibold.tabular-nums 8%
 
-
-  //- 4. TABLA DE PROYECTOS (Ya existente)
-  .row
+  //- Tabla de proyectos recientes
+  .row.g-3
     .col-12.d-flex
-      .card.flex-fill
+      .card.flex-fill.w-100
         .card-header
           h5.card-title.mb-0 Latest Projects
         .table-responsive
-          table.table.table-hover.my-0.border-top
+          table.table.table-hover.align-middle.table-sm.m-0
             thead
               tr
-                th Name
-                th.d-none.d-xl-table-cell Start Date
-                th.d-none.d-xl-table-cell End Date
-                th Status
-                th.d-none.d-md-table-cell Assignee
+                th.ps-3.text-uppercase.fw-bold.text-nowrap Name
+                th.d-none.d-xl-table-cell.text-uppercase.fw-bold.text-nowrap Start Date
+                th.d-none.d-xl-table-cell.text-uppercase.fw-bold.text-nowrap End Date
+                th.text-uppercase.fw-bold.text-nowrap Status
+                th.d-none.d-md-table-cell.pe-3.text-uppercase.fw-bold.text-nowrap Assignee
             tbody
               tr
-                td Project Apollo
-                td.d-none.d-xl-table-cell 01/01/2021
-                td.d-none.d-xl-table-cell 31/06/2021
+                td.ps-3.fw-semibold Project Apollo
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Jan 12, 2026
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Jun 30, 2026
                 td
-                  span.badge.bg-success Done
-                td.d-none.d-md-table-cell Vanessa Tucker
-              //- ... resto de filas ...
+                  span.badge.bg-success-subtle.text-success Done
+                td.d-none.d-md-table-cell.pe-3 Vanessa Tucker
               tr
-                td Project Phoenix
-                td.d-none.d-xl-table-cell 01/01/2021
-                td.d-none.d-xl-table-cell 31/06/2021
+                td.ps-3.fw-semibold Project Phoenix
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Feb 04, 2026
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Aug 15, 2026
                 td
-                  span.badge.bg-warning In progress
-                td.d-none.d-md-table-cell William Harris
+                  span.badge.bg-warning-subtle.text-warning In progress
+                td.d-none.d-md-table-cell.pe-3 William Harris
+              tr
+                td.ps-3.fw-semibold Project Helios
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Mar 18, 2026
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Sep 20, 2026
+                td
+                  span.badge.bg-warning-subtle.text-warning In progress
+                td.d-none.d-md-table-cell.pe-3 Sharon Lessman
+              tr
+                td.ps-3.fw-semibold Project Orion
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Apr 02, 2026
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Jul 10, 2026
+                td
+                  span.badge.bg-danger-subtle.text-danger Delayed
+                td.d-none.d-md-table-cell.pe-3 Christina Mason
+              tr
+                td.ps-3.fw-semibold Project Vega
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums May 09, 2026
+                td.d-none.d-xl-table-cell.text-body-secondary.tabular-nums Nov 30, 2026
+                td
+                  span.badge.bg-success-subtle.text-success Done
+                td.d-none.d-md-table-cell.pe-3 Carlos Mendoza
 
-block scripts 
+block scripts
   script(src=assets + "plugins/chartjs/chartjs.js")
-  
-  //- Script optimizado para Dark Mode
   script.
-    document.addEventListener("DOMContentLoaded", function() {
-      
-      // FunciÃ³n helper para obtener variables CSS de Bootstrap
-      // Esto permite que los grÃ¡ficos cambien de color si cambias el tema en CSS
-      const getVar = (variable) => getComputedStyle(document.body).getPropertyValue(variable).trim();
+    document.addEventListener("DOMContentLoaded", function () {
+      const getVar = (name) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-      // ConfiguraciÃ³n comÃºn para rejillas (Grid)
-      const gridConfig = {
-        color: "rgba(120, 130, 140, 0.1)", // Color sutil para las lÃ­neas
-        borderColor: "transparent" // Sin bordes duros en el chart
+      const getThemeTokens = () => {
+        const primary = getVar("--bs-primary") || "#ff0055";
+        const primaryRgb = getVar("--bs-primary-rgb") || "255, 0, 85";
+        return {
+          primary,
+          primaryFill: `rgba(${primaryRgb}, 0.1)`,
+          textMuted: getVar("--bs-secondary-color") || "#6c757d",
+          border: getVar("--bs-border-color-translucent") || "rgba(120, 130, 140, 0.15)",
+        };
       };
 
-      const ctxLine = document.getElementById("chartjs-dashboard-line").getContext("2d");
-      new Chart(ctxLine, {
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const tokens = getThemeTokens();
+
+      const lineChart = new Chart(document.getElementById("chartjs-dashboard-line"), {
         type: "line",
         data: {
-          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dic"],
+          labels: months,
           datasets: [{
-            label: "Sales ($)",
+            label: "Revenue ($)",
             fill: true,
-            backgroundColor: "rgba(255, 0, 85, 0.1)", // Primary con transparencia
-            borderColor: "#ff0055", // Bootstrap Primary color manual o getVar("--bs-primary")
+            backgroundColor: tokens.primaryFill,
+            borderColor: tokens.primary,
             data: [2115, 1562, 1584, 1892, 1587, 1923, 2566, 2448, 2805, 3438, 2917, 3327],
-            tension: 0.4, // Curvas suaves (Modern UI)
-            pointRadius: 0, // Sin puntos para un look mÃ¡s limpio
-            pointHoverRadius: 4
-          }]
+            tension: 0.35,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+          }],
         },
         options: {
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: { intersect: false, mode: "index" }
+            tooltip: { intersect: false, mode: "index" },
           },
           scales: {
-            x: { grid: { display: false } }, // Ocultar grid vertical para limpieza
-            y: { 
-              grid: { color: getVar("--bs-border-color-translucent") }, // Grid adaptable al tema
-              beginAtZero: true 
-            }
-          }
-        }
+            x: {
+              grid: { display: false },
+              ticks: { color: tokens.textMuted },
+            },
+            y: {
+              grid: { color: tokens.border },
+              ticks: { color: tokens.textMuted },
+              beginAtZero: true,
+            },
+          },
+        },
       });
 
-      // Bar chart
-      new Chart(document.getElementById("chartjs-dashboard-bar"), {
+      const barChart = new Chart(document.getElementById("chartjs-dashboard-bar"), {
         type: "bar",
         data: {
-          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dic"],
+          labels: months,
           datasets: [{
-            label: "Total Orders",
-            backgroundColor: "#ff0055", // Usa variable CSS
-            borderRadius: 4, // Bordes redondeados en las barras (Moderno)
+            label: "Orders",
+            backgroundColor: tokens.primary,
+            borderRadius: 4,
             barPercentage: 0.6,
             data: [54, 67, 41, 55, 62, 45, 55, 73, 60, 76, 48, 79],
-          }]
+          }],
         },
         options: {
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { display: false } },
-            y: { grid: { display: false }, display: false } // Ocultar eje Y para diseÃ±o minimalista
-          }
-        }
+            x: {
+              grid: { display: false },
+              ticks: { color: tokens.textMuted },
+            },
+            y: {
+              grid: { display: false },
+              display: false,
+            },
+          },
+        },
+      });
+
+      // Actualizar colores de gráficos al alternar Light / Dark mode
+      const themeObserver = new MutationObserver(() => {
+        const next = getThemeTokens();
+        lineChart.data.datasets[0].borderColor = next.primary;
+        lineChart.data.datasets[0].backgroundColor = next.primaryFill;
+        lineChart.options.scales.x.ticks.color = next.textMuted;
+        lineChart.options.scales.y.ticks.color = next.textMuted;
+        lineChart.options.scales.y.grid.color = next.border;
+        lineChart.update("none");
+
+        barChart.data.datasets[0].backgroundColor = next.primary;
+        barChart.options.scales.x.ticks.color = next.textMuted;
+        barChart.update("none");
+      });
+
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-bs-theme"],
       });
     });
-
