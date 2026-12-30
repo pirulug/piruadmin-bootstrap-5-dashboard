@@ -1,6 +1,11 @@
-// Loader
-#spinner.show.position-fixed.translate-middle.w-100.vh-100.top-50.start-50
-  .loader-container
-    .loader-circle
-    .loader-logo
-      img(src=assets + "img/logo.png" alt="Logo" width="40" height="40")
+//- Loader
+#spinner.show(role="status" aria-live="polite" aria-label="Loading")
+  .loader-wrapper
+    .loader-container
+      .loader-ring
+      .loader-ring-inner
+      .loader-logo
+        img(src=assets + "img/logo.png" alt="PiruAdmin" width="38" height="38")
+    .loader-bar
+      span.loader-bar-fill
+    span.visually-hidden Loading...

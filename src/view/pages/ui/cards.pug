@@ -1,141 +1,158 @@
 extends ../../layouts/dashboard
 
 append config
-  -pageName = 'Cards'
+  - pageName = 'Cards'
   - pageUrl = 'ui/cards'
 
 block content
-
-  .row 
-    .col 
-      .card.mb-3
+  //- Row 1: Status Accent Cards
+  .row.g-3.mb-3
+    .col-12.col-sm-6.col-xl-3
+      .card.h-100
         .card-status-top.bg-info
         .card-header
-          h5.card-title.mb-0 Card with image and links
+          h5.card-title.mb-0 Status Top
         .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
+          p.card-text.text-body-secondary.mb-0 Highlights a card with a subtle accent strip along the top edge using <code>.card-status-top</code>.
         .card-footer
-          a.card-link(href='#') Card link
-          a.card-link(href='#') Another link
-    .col 
-      .card.mb-3
+          a.card-link(href='#') Details
+          a.card-link(href='#') View docs
+
+    .col-12.col-sm-6.col-xl-3
+      .card.h-100
         .card-status-bottom.bg-warning
         .card-header
-          h5.card-title.mb-0 Card with image and links
+          h5.card-title.mb-0 Status Bottom
         .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
+          p.card-text.text-body-secondary.mb-0 Places the status indicator along the bottom edge using <code>.card-status-bottom</code>.
         .card-footer
-          a.card-link(href='#') Card link
-          a.card-link(href='#') Another link
-    .col 
-      .card.mb-3
+          a.card-link(href='#') Details
+          a.card-link(href='#') View docs
+
+    .col-12.col-sm-6.col-xl-3
+      .card.h-100
         .card-status-start.bg-danger
         .card-header
-          h5.card-title.mb-0 Card with image and links
+          h5.card-title.mb-0 Status Start
         .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
+          p.card-text.text-body-secondary.mb-0 Marks priority or error states on the start edge using <code>.card-status-start</code>.
         .card-footer
-          a.card-link(href='#') Card link
-          a.card-link(href='#') Another link
-    .col 
-      .card.mb-3
+          a.card-link(href='#') Details
+          a.card-link(href='#') View docs
+
+    .col-12.col-sm-6.col-xl-3
+      .card.h-100
         .card-status-end.bg-success
         .card-header
-          h5.card-title.mb-0 Card with image and links
+          h5.card-title.mb-0 Status End
         .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
+          p.card-text.text-body-secondary.mb-0 Places the indicator along the trailing edge using <code>.card-status-end</code>.
         .card-footer
-          a.card-link(href='#') Card link
-          a.card-link(href='#') Another link
+          a.card-link(href='#') Details
+          a.card-link(href='#') View docs
 
-  .row
+  //- Row 2: Media Cards
+  .row.g-3.mb-3
     .col-12.col-md-6
-      .card
+      .card.h-100
         img.card-img-top(src=assets + 'img/demos/gallery-2.jpg' alt='Alpine Peaks' style="height: 220px; object-fit: cover;")
         .card-header
-          h5.card-title.mb-0 Card with image and links
+          h5.card-title.mb-0 Card with Image &amp; Links
         .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
-          a.card-link(href='#') Card link
-          a.card-link(href='#') Another link
+          p.card-text.text-body-secondary Pair a top cover image with a short summary and inline action links.
+          a.card-link(href='#') Read more
+          a.card-link(href='#') Share
+
     .col-12.col-md-6
-      .card.mb-3
+      .card.h-100
         img.card-img-top(src=assets + 'img/demos/gallery-4.jpg' alt='Minimalist Studio' style="height: 220px; object-fit: cover;")
         .card-header
-          h5.card-title.mb-0 Card with image and button
+          h5.card-title.mb-0 Card with Image &amp; Action
         .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
-          a.btn.btn-primary(href='#') Go somewhere
-    .col-12.col-md-6
-      .card
-        .card-header
-          h5.card-title.mb-0 Card with links
-        .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
-          a.card-link(href='#') Card link
-          a.card-link(href='#') Another link
-    .col-12.col-md-6
-      .card
-        .card-header
-          h5.card-title.mb-0 Card with button
-        .card-body
-          p.card-text
-            | Some quick example text to build on the card title and make up the bulk of the card&apos;s content.
-          a.btn.btn-primary(href='#') Go somewhere
+          p.card-text.text-body-secondary Highlight a primary call to action below featured media content.
+          a.btn.btn-primary(href='#') Open Project
 
-  .row
+  //- Row 3: Simple Text Cards
+  .row.g-3.mb-3
     .col-12.col-md-6
-      .card.border-danger-subtle
+      .card.h-100
         .card-header
-          h5.card-title.mb-0.text-danger-emphasis
-            i.bi.bi-lock.me-2
-            | Password & Security
+          h5.card-title.mb-0 Card with Links
         .card-body
-          .alert.alert-info.mb-4.d-flex.align-items-center(role='alert')
-            i.bi.bi-info-circle.text-info.me-3.fs-4
+          p.card-text.text-body-secondary Lightweight content block for quick summaries and secondary navigation links.
+          a.card-link(href='#') View details
+          a.card-link(href='#') Archive
+
+    .col-12.col-md-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Card with Button
+        .card-body
+          p.card-text.text-body-secondary Standard action card with a single primary button for the main task.
+          a.btn.btn-primary(href='#') Create Item
+
+  //- Row 4: Form Card & Summary KPI Stack
+  .row.g-3
+    .col-12.col-lg-7
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0
+            i.bi.bi-lock.me-2.text-danger
+            | Password &amp; Security
+        .card-body
+          .alert.alert-info.mb-3.d-flex.align-items-center(role='alert')
+            i.bi.bi-info-circle.me-2.fs-5
             div
-              strong Security Tip:
-              .small.text-muted Use a strong password that you don't use on other sites.
-          .mb-4
-            label.form-label.fw-semibold Current Password
+              strong Security Tip: 
+              span Use a unique password with at least 12 characters.
+          .mb-3
+            label.form-label.fw-semibold(for='cardCurrentPassword') Current Password
             .input-group
               span.input-group-text.bg-body-tertiary
-                i.bi.bi-key.text-muted
-              input.form-control.password-field(type='password' name='current_password' placeholder='••••••••••••')
-              button.btn.btn-outline-secondary.toggle-password(type='button' data-pr-toggle-password='')
+                i.bi.bi-key.text-body-secondary
+              input#cardCurrentPassword.form-control.password-field(type='password' name='current_password' placeholder='••••••••••••')
+              button.btn.btn-outline-secondary.toggle-password(type='button' data-pr-toggle-password='' aria-label='Toggle password visibility')
                 i.bi.bi-eye
-          hr.text-secondary.opacity-25
           .row.g-3
             .col-md-6
-              label.form-label.fw-semibold New Password
+              label.form-label.fw-semibold(for='cardNewPassword') New Password
               .input-group
-                input.form-control.password-field(type='password' name='password' placeholder='New password')
-                button.btn.btn-outline-secondary.toggle-password(type='button' data-pr-toggle-password='')
+                input#cardNewPassword.form-control.password-field(type='password' name='password' placeholder='New password')
+                button.btn.btn-outline-secondary.toggle-password(type='button' data-pr-toggle-password='' aria-label='Toggle password visibility')
                   i.bi.bi-eye
             .col-md-6
-              label.form-label.fw-semibold Confirm Password
+              label.form-label.fw-semibold(for='cardConfirmPassword') Confirm Password
               .input-group
-                input.form-control.password-field(type='password' name='confirm_password' placeholder='Repeat new password')
-                button.btn.btn-outline-secondary.toggle-password(type='button' data-pr-toggle-password='')
+                input#cardConfirmPassword.form-control.password-field(type='password' name='confirm_password' placeholder='Repeat new password')
+                button.btn.btn-outline-secondary.toggle-password(type='button' data-pr-toggle-password='' aria-label='Toggle password visibility')
                   i.bi.bi-eye
         .card-footer.text-end
-          button.btn.btn-danger.px-4(name='change_password' type='submit')
-            i.bi.bi-check-all.me-1
-            |  Update Password
+          button.btn.btn-danger.text-uppercase.fw-bold(name='change_password' type='submit')
+            i.bi.bi-check-lg.me-1
+            | Update Password
 
-    .col-12.col-md-6 
-      .card.h-100.bg-primary.bg-opacity-10.mt-3
-        .card-body.d-flex.align-items-center
-          .p-3.rounded-circle.bg-primary.text-white.me-3
-            i.bi.bi-lg
-          div
-            h6.text-muted.text-uppercase.fw-bold.small.mb-1 Users
-            h2.mb-0.fw-bold.text-primary 2
+    .col-12.col-lg-5
+      .d-flex.flex-column.gap-3.h-100
+        .card.flex-fill
+          .card-body.d-flex.align-items-center.gap-3
+            .stat.bg-body-tertiary.text-body-secondary
+              i.bi.bi-people
+            div
+              .small.text-body-secondary.mb-1 Active Users
+              .h3.mb-0.fw-bold 1,248
 
+        .card.flex-fill
+          .card-body.d-flex.align-items-center.gap-3
+            .stat.bg-body-tertiary.text-body-secondary
+              i.bi.bi-bag-check
+            div
+              .small.text-body-secondary.mb-1 Completed Orders
+              .h3.mb-0.fw-bold 384
+
+        .card.flex-fill
+          .card-body.d-flex.align-items-center.gap-3
+            .stat.bg-body-tertiary.text-body-secondary
+              i.bi.bi-graph-up
+            div
+              .small.text-body-secondary.mb-1 Conversion Rate
+              .h3.mb-0.fw-bold 4.8%

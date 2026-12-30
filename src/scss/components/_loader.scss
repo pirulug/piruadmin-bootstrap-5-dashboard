@@ -1,20 +1,39 @@
-// Loader Spinner
+// Loader Spinner (Pure CSS Animation)
 // -----------------------------
 #spinner {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
   z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
-  backdrop-filter: blur(12px);
-  background: rgba(var(--#{$prefix}body-bg-rgb), 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
+  background: rgba(var(--#{$prefix}body-bg-rgb), 0.88);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
 
   &.show {
     opacity: 1;
     visibility: visible;
+
+    .loader-wrapper {
+      transform: scale(1);
+      opacity: 1;
+    }
   }
+}
+
+.loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
 }
 
 .loader-container {
@@ -22,72 +41,104 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100px;
-  height: 100px;
+  width: 84px;
+  height: 84px;
 }
 
-.loader-circle {
+// Anillo exterior (track sutil + arco primario fluido)
+.loader-ring {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 4px solid transparent;
-  border-top-color: var(--#{$prefix}primary);
+  inset: 0;
   border-radius: 50%;
-  animation: loader-spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    border: 4px solid transparent;
-    border-top-color: rgba(var(--#{$prefix}primary-rgb), 0.2);
-    border-radius: 50%;
-    animation: loader-spin 1.5s linear infinite reverse;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    right: -4px;
-    bottom: -4px;
-    border: 4px solid transparent;
-    border-top-color: var(--#{$prefix}primary);
-    border-radius: 50%;
-    opacity: 0.15;
-    animation: loader-spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-  }
+  border: 3px solid var(--#{$prefix}border-color);
+  border-top-color: var(--#{$prefix}primary);
+  border-right-color: var(--#{$prefix}primary);
+  animation: loader-spin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
 }
 
+// Anillo interior contrarrotatorio
+.loader-ring-inner {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: rgba(var(--#{$prefix}primary-rgb), 0.45);
+  border-left-color: rgba(var(--#{$prefix}primary-rgb), 0.2);
+  animation: loader-spin 1.4s linear infinite reverse;
+  will-change: transform;
+}
+
+// Logo central con respiración suave
 .loader-logo {
   position: relative;
   z-index: 1;
-  animation: loader-pulse 2s ease-in-out infinite;
   display: flex;
   align-items: center;
   justify-content: center;
-  
+  animation: loader-breathe 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
+
   img {
-    transition: transform 0.3s ease;
+    display: block;
+    object-fit: contain;
   }
+}
+
+// Barra indeterminada inferior CSS pura
+.loader-bar {
+  position: relative;
+  width: 96px;
+  height: 3px;
+  border-radius: $border-radius-pill;
+  background-color: var(--#{$prefix}tertiary-bg);
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--#{$prefix}primary);
+  animation: loader-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
 }
 
 @keyframes loader-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-@keyframes loader-pulse {
-  0%, 100% { 
-    transform: scale(1);
+@keyframes loader-breathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.04);
     opacity: 1;
   }
-  50% { 
-    transform: scale(1.1);
-    opacity: 0.8;
+}
+
+@keyframes loader-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring,
+  .loader-ring-inner,
+  .loader-logo,
+  .loader-bar-fill {
+    animation-duration: 3s;
   }
 }

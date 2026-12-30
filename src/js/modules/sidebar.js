@@ -60,17 +60,20 @@ if (document.getElementsByClassName("js-simplebar")[0]) {
     const DESKTOP_BREAKPOINT = 992;
     let isDesktop = window.innerWidth >= DESKTOP_BREAKPOINT;
 
-    const syncBodyScroll = () => {
-      const mobileOpen =
-        window.innerWidth < DESKTOP_BREAKPOINT &&
-        sidebarElement.classList.contains("collapsed");
-      document.body.style.overflow = mobileOpen ? "hidden" : "";
+    const syncSidebarState = () => {
+      const collapsed = sidebarElement.classList.contains("collapsed");
+      const isDesktopView = window.innerWidth >= DESKTOP_BREAKPOINT;
+      const isVisible = isDesktopView ? !collapsed : collapsed;
+
+      document.body.style.overflow = !isDesktopView && collapsed ? "hidden" : "";
+      sidebarToggleElement.classList.toggle("is-collapsed", !isVisible);
+      sidebarToggleElement.setAttribute("aria-expanded", String(isVisible));
     };
 
     const toggleSidebar = (e) => {
       if (e) e.preventDefault();
       sidebarElement.classList.toggle("collapsed");
-      syncBodyScroll();
+      syncSidebarState();
 
       sidebarElement.addEventListener("transitionend", () => {
         window.dispatchEvent(new Event("resize"));
@@ -78,6 +81,7 @@ if (document.getElementsByClassName("js-simplebar")[0]) {
     };
 
     sidebarToggleElement.addEventListener("click", toggleSidebar);
+    syncSidebarState();
 
     if (backdropElement) {
       backdropElement.addEventListener("click", toggleSidebar);
@@ -93,7 +97,7 @@ if (document.getElementsByClassName("js-simplebar")[0]) {
       if (nowDesktop !== isDesktop) {
         isDesktop = nowDesktop;
         sidebarElement.classList.remove("collapsed");
-        syncBodyScroll();
+        syncSidebarState();
       }
     });
 

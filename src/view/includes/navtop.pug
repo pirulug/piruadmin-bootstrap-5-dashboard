@@ -1,6 +1,7 @@
 nav.navtop
-  a.sidebar-toggle.js-sidebar-toggle(role="button" tabindex="0" aria-label="Toggle sidebar")
-    i.hamburger.align-self-center
+  button.sidebar-toggle.js-sidebar-toggle(type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar")
+    i.bi.bi-layout-sidebar-inset.sidebar-toggle-icon-open
+    i.bi.bi-layout-sidebar.sidebar-toggle-icon-closed
 
   .navtop-search.d-none.d-sm-block.ms-2
     form(role="search" action=baseUrl + "pages/search.html" method="GET" autocomplete="off")

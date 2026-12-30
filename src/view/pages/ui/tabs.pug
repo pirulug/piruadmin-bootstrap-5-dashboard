@@ -1,331 +1,264 @@
 extends ../../layouts/dashboard
 
 append config
-  -pageName = 'Tabs'
+  - pageName = 'Tabs'
   - pageUrl = 'ui/tabs'
 
-block content
+block styles
+  link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
-  .row
+block content
+  .row.g-3
+    //- Default Tabs
     .col-12.col-lg-6
       .tab
         ul.nav.nav-tabs(role='tablist')
           li.nav-item(role='presentation')
-            a.nav-link.active(href='#tab-1' data-bs-toggle='tab' role='tab' aria-selected='true') Home
+            button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#tab-default-1' role='tab' aria-selected='true') Overview
           li.nav-item(role='presentation')
-            a.nav-link(href='#tab-2' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Profile
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-default-2' role='tab' aria-selected='false') Profile
           li.nav-item(role='presentation')
-            a.nav-link(href='#tab-3' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Messages
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-default-3' role='tab' aria-selected='false') Activity
         .tab-content
-          #tab-1.tab-pane.active.show(role='tabpanel')
-            h4.tab-title Default tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #tab-2.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #tab-3.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-    
+          #tab-default-1.tab-pane.fade.show.active(role='tabpanel')
+            h4.tab-title Default Tabs
+            p.text-body-secondary Clean flat tabs using <code>.tab</code> and Bootstrap 5 <code>data-bs-toggle="tab"</code>. Active tabs highlight with a primary bottom border and adapt to Light and Dark modes.
+          #tab-default-2.tab-pane.fade(role='tabpanel')
+            h4.tab-title Profile Details
+            p.text-body-secondary Manage display name, workspace role, and public profile metadata without leaving the current page.
+          #tab-default-3.tab-pane.fade(role='tabpanel')
+            h4.tab-title Recent Activity
+            p.text-body-secondary Audit logs, login sessions, and recent workspace events appear here in chronological order.
+          .mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#codeDefaultTabs' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#codeDefaultTabs.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="tab"&gt;
+                    &lt;ul class="nav nav-tabs" role="tablist"&gt;
+                      &lt;li class="nav-item" role="presentation"&gt;
+                        &lt;button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-1" type="button" role="tab"&gt;Overview&lt;/button&gt;
+                      &lt;/li&gt;
+                    &lt;/ul&gt;
+                    &lt;div class="tab-content"&gt;
+                      &lt;div class="tab-pane fade show active" id="tab-1" role="tabpanel"&gt;...&lt;/div&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Colored Tabs
     .col-12.col-lg-6
       .tab.tab-primary
         ul.nav.nav-tabs(role='tablist')
           li.nav-item(role='presentation')
-            a.nav-link.active(href='#primary-tab-1' data-bs-toggle='tab' role='tab' aria-selected='true') Home
+            button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#tab-primary-1' role='tab' aria-selected='true') Overview
           li.nav-item(role='presentation')
-            a.nav-link(href='#primary-tab-2' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Profile
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-primary-2' role='tab' aria-selected='false') Billing
           li.nav-item(role='presentation')
-            a.nav-link(href='#primary-tab-3' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Messages
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-primary-3' role='tab' aria-selected='false') Security
         .tab-content
-          #primary-tab-1.tab-pane.active(role='tabpanel')
-            h4.tab-title Colored tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #primary-tab-2.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #primary-tab-3.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-    
-    .col-12.col-lg-6
-      .tab.tab-vertical
-        ul.nav.nav-tabs(role='tablist')
-          li.nav-item(role='presentation')
-            a.nav-link.active(href='#tab-11' data-bs-toggle='tab' role='tab' aria-selected='true') Home
-          li.nav-item(role='presentation')
-            a.nav-link(href='#tab-22' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Profile
-          li.nav-item(role='presentation')
-            a.nav-link(href='#tab-33' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Messages
-        .tab-content
-          #tab-11.tab-pane.active.show(role='tabpanel')
-            h4.tab-title Default tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #tab-22.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #tab-33.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-    
-    .col-12.col-lg-6
-      .tab.tab-vertical.tab-info
-        ul.nav.nav-tabs(role='tablist')
-          li.nav-item(role='presentation')
-            a.nav-link.active(href='#primary-tab-11' data-bs-toggle='tab' role='tab' aria-selected='true') Home
-          li.nav-item(role='presentation')
-            a.nav-link(href='#primary-tab-22' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Profile
-          li.nav-item(role='presentation')
-            a.nav-link(href='#primary-tab-33' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1') Messages
-        .tab-content
-          #primary-tab-11.tab-pane.active(role='tabpanel')
-            h4.tab-title Colored tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #primary-tab-22.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #primary-tab-33.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
+          #tab-primary-1.tab-pane.fade.show.active(role='tabpanel')
+            h4.tab-title Colored Tabs
+            p.text-body-secondary Add <code>.tab-primary</code>, <code>.tab-success</code>, <code>.tab-info</code>, <code>.tab-warning</code>, or <code>.tab-danger</code> to fill the active tab with theme contrast.
+          #tab-primary-2.tab-pane.fade(role='tabpanel')
+            h4.tab-title Billing &amp; Invoices
+            p.text-body-secondary Review active subscriptions, payment methods, and downloadable monthly PDF invoices.
+          #tab-primary-3.tab-pane.fade(role='tabpanel')
+            h4.tab-title Security Settings
+            p.text-body-secondary Configure two-factor authentication, backup recovery codes, and active API tokens.
+          .mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#codeColoredTabs' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#codeColoredTabs.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="tab tab-primary"&gt;
+                    &lt;ul class="nav nav-tabs" role="tablist"&gt;...&lt;/ul&gt;
+                    &lt;div class="tab-content"&gt;...&lt;/div&gt;
+                  &lt;/div&gt;
 
+    //- Tabs with Icons & Badges
     .col-12.col-lg-6
       .tab
         ul.nav.nav-tabs(role='tablist')
           li.nav-item(role='presentation')
-            a.nav-link.active(href='#icon-tab-1' data-bs-toggle='tab' role='tab' aria-selected='true')
-              i.bi.bi-house.align-middle
+            button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#tab-icon-label-1' role='tab' aria-selected='true')
+              i.bi.bi-inbox
+              span Inbox
+              span.badge.bg-primary-subtle.text-primary 4
           li.nav-item(role='presentation')
-            a.nav-link(href='#icon-tab-2' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-gear.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-icon-label-2' role='tab' aria-selected='false')
+              i.bi.bi-bell
+              span Alerts
           li.nav-item(role='presentation')
-            a.nav-link(href='#icon-tab-3' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-chat-square-text.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-icon-label-3' role='tab' aria-selected='false')
+              i.bi.bi-gear
+              span Settings
         .tab-content
-          #icon-tab-1.tab-pane.active(role='tabpanel')
-            h4.tab-title Icon tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #icon-tab-2.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #icon-tab-3.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-    
+          #tab-icon-label-1.tab-pane.fade.show.active(role='tabpanel')
+            h4.tab-title Icons &amp; Counters
+            p.text-body-secondary Pair Bootstrap Icons with labels and optional counter badges. Flexbox spacing aligns icons and text automatically.
+          #tab-icon-label-2.tab-pane.fade(role='tabpanel')
+            h4.tab-title System Alerts
+            p.text-body-secondary Receive notifications for build failures, storage limits, and workspace invitations.
+          #tab-icon-label-3.tab-pane.fade(role='tabpanel')
+            h4.tab-title Notification Preferences
+            p.text-body-secondary Choose which events trigger email digests or real-time browser notifications.
+          .mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#codeIconLabelTabs' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#codeIconLabelTabs.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inbox" type="button" role="tab"&gt;
+                    &lt;i class="bi bi-inbox"&gt;&lt;/i&gt;
+                    &lt;span&gt;Inbox&lt;/span&gt;
+                    &lt;span class="badge bg-primary-subtle text-primary"&gt;4&lt;/span&gt;
+                  &lt;/button&gt;
+
+    //- Icon-Only Tabs
     .col-12.col-lg-6
       .tab.tab-success
         ul.nav.nav-tabs(role='tablist')
           li.nav-item(role='presentation')
-            a.nav-link.active(href='#colored-icon-1' data-bs-toggle='tab' role='tab' aria-selected='true')
-              i.bi.bi-house.align-middle
+            button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#tab-icon-only-1' role='tab' aria-selected='true' title='Home' aria-label='Home')
+              i.bi.bi-house
           li.nav-item(role='presentation')
-            a.nav-link(href='#colored-icon-2' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-gear.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-icon-only-2' role='tab' aria-selected='false' title='Settings' aria-label='Settings')
+              i.bi.bi-gear
           li.nav-item(role='presentation')
-            a.nav-link(href='#colored-icon-3' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-chat-square-text.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-icon-only-3' role='tab' aria-selected='false' title='Messages' aria-label='Messages')
+              i.bi.bi-chat-square-text
         .tab-content
-          #colored-icon-1.tab-pane.active(role='tabpanel')
-            h4.tab-title Colored icon tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #colored-icon-2.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #colored-icon-3.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-    
+          #tab-icon-only-1.tab-pane.fade.show.active(role='tabpanel')
+            h4.tab-title Compact Icon Tabs
+            p.text-body-secondary Ideal for compact toolbars or narrow widgets. Always include <code>aria-label</code> and <code>title</code> when omitting visible labels.
+          #tab-icon-only-2.tab-pane.fade(role='tabpanel')
+            h4.tab-title Quick Configuration
+            p.text-body-secondary Adjust display density, default landing route, and keyboard shortcuts.
+          #tab-icon-only-3.tab-pane.fade(role='tabpanel')
+            h4.tab-title Direct Messages
+            p.text-body-secondary Jump directly into unread conversations with team members.
+          .mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#codeIconOnlyTabs' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#codeIconOnlyTabs.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="tab tab-success"&gt;
+                    &lt;ul class="nav nav-tabs" role="tablist"&gt;
+                      &lt;li class="nav-item" role="presentation"&gt;
+                        &lt;button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pane-1" type="button" role="tab" aria-label="Home" title="Home"&gt;
+                          &lt;i class="bi bi-house"&gt;&lt;/i&gt;
+                        &lt;/button&gt;
+                      &lt;/li&gt;
+                    &lt;/ul&gt;
+                    &lt;div class="tab-content"&gt;...&lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Vertical Tabs
     .col-12.col-lg-6
       .tab.tab-vertical
         ul.nav.nav-tabs(role='tablist')
           li.nav-item(role='presentation')
-            a.nav-link.active(href='#vertical-icon-tab-1' data-bs-toggle='tab' role='tab' aria-selected='true')
-              i.bi.bi-house.align-middle
+            button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#tab-vert-1' role='tab' aria-selected='true')
+              i.bi.bi-sliders
+              span General
           li.nav-item(role='presentation')
-            a.nav-link(href='#vertical-icon-tab-2' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-gear.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-vert-2' role='tab' aria-selected='false')
+              i.bi.bi-shield-lock
+              span Access
           li.nav-item(role='presentation')
-            a.nav-link(href='#vertical-icon-tab-3' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-chat-square-text.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-vert-3' role='tab' aria-selected='false')
+              i.bi.bi-plug
+              span Integrations
         .tab-content
-          #vertical-icon-tab-1.tab-pane.active(role='tabpanel')
-            h4.tab-title Vertical icon tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-              | In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #vertical-icon-tab-2.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-              | In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #vertical-icon-tab-3.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-              | In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-    
+          #tab-vert-1.tab-pane.fade.show.active(role='tabpanel')
+            h4.tab-title Vertical Tabs
+            p.text-body-secondary Use <code>.tab.tab-vertical</code> for settings panels. Automatically switches to horizontal scrollable tabs on screens smaller than <code>md</code>.
+          #tab-vert-2.tab-pane.fade(role='tabpanel')
+            h4.tab-title Role-Based Access
+            p.text-body-secondary Assign Admin, Editor, or Viewer permissions per workspace module.
+          #tab-vert-3.tab-pane.fade(role='tabpanel')
+            h4.tab-title Connected Integrations
+            p.text-body-secondary Connect webhooks, GitHub repositories, and third-party analytics providers.
+
+    //- Colored Vertical Tabs
     .col-12.col-lg-6
-      .tab.tab-vertical.tab-danger
+      .tab.tab-vertical.tab-info
         ul.nav.nav-tabs(role='tablist')
           li.nav-item(role='presentation')
-            a.nav-link.active(href='#colored-vertical-icon-tab-1' data-bs-toggle='tab' role='tab' aria-selected='true')
-              i.bi.bi-house.align-middle
+            button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#tab-vert-info-1' role='tab' aria-selected='true' title='Overview' aria-label='Overview')
+              i.bi.bi-speedometer2
           li.nav-item(role='presentation')
-            a.nav-link(href='#colored-vertical-icon-tab-2' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-gear.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-vert-info-2' role='tab' aria-selected='false' title='Users' aria-label='Users')
+              i.bi.bi-people
           li.nav-item(role='presentation')
-            a.nav-link(href='#colored-vertical-icon-tab-3' data-bs-toggle='tab' role='tab' aria-selected='false' tabindex='-1')
-              i.bi.bi-chat-square-text.align-middle
+            button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#tab-vert-info-3' role='tab' aria-selected='false' title='Logs' aria-label='Logs')
+              i.bi.bi-terminal
         .tab-content
-          #colored-vertical-icon-tab-1.tab-pane.active(role='tabpanel')
-            h4.tab-title Colored vertical icon tabs
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-              | In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #colored-vertical-icon-tab-2.tab-pane(role='tabpanel')
-            h4.tab-title Another one
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-              | In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
-          #colored-vertical-icon-tab-3.tab-pane(role='tabpanel')
-            h4.tab-title One more
-            p
-              | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor tellus eget condimentum
-              | rhoncus. Aenean massa. Cum sociis natoque penatibus et magnis neque dis parturient montes, nascetur ridiculus mus.
-              | In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.
-            p
-              | Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede
-              | justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae,
-              | justo.
+          #tab-vert-info-1.tab-pane.fade.show.active(role='tabpanel')
+            h4.tab-title Colored Vertical Icon Tabs
+            p.text-body-secondary Combines <code>.tab-vertical</code> with any theme color modifier such as <code>.tab-info</code>, <code>.tab-primary</code>, or <code>.tab-danger</code>.
+          #tab-vert-info-2.tab-pane.fade(role='tabpanel')
+            h4.tab-title Active Members
+            p.text-body-secondary Track invited team members, active sessions, and last sign-in timestamps.
+          #tab-vert-info-3.tab-pane.fade(role='tabpanel')
+            h4.tab-title System Logs
+            p.text-body-secondary Inspect deployment output, webhook deliveries, and API latency metrics.
 
+    //- Bootstrap 5.3 Pills & Underline inside Cards
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Nav Pills (Fill)
+          p.text-body-secondary.mb-3 Native Bootstrap <code>.nav-pills.nav-fill</code> for segmented views inside cards.
+          ul.nav.nav-pills.nav-fill.bg-body-tertiary.p-1.rounded.mb-3(role='tablist')
+            li.nav-item(role='presentation')
+              button.nav-link.active(type='button' data-bs-toggle='pill' data-bs-target='#pill-monthly' role='tab' aria-selected='true') Monthly
+            li.nav-item(role='presentation')
+              button.nav-link(type='button' data-bs-toggle='pill' data-bs-target='#pill-quarterly' role='tab' aria-selected='false') Quarterly
+            li.nav-item(role='presentation')
+              button.nav-link(type='button' data-bs-toggle='pill' data-bs-target='#pill-annual' role='tab' aria-selected='false') Annual
+          .tab-content
+            #pill-monthly.tab-pane.fade.show.active(role='tabpanel')
+              p.text-body-secondary.mb-0 Billed every 30 days with flexible cancellation at any time.
+            #pill-quarterly.tab-pane.fade(role='tabpanel')
+              p.text-body-secondary.mb-0 Billed every 3 months with a 10% discount on team seats.
+            #pill-annual.tab-pane.fade(role='tabpanel')
+              p.text-body-secondary.mb-0 Billed yearly with 2 months free and priority support.
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Nav Underline (Bootstrap 5.3)
+          p.text-body-secondary.mb-3 Minimalist underline navigation using Bootstrap 5.3 <code>.nav-underline</code>.
+          ul.nav.nav-underline.border-bottom.mb-3(role='tablist')
+            li.nav-item(role='presentation')
+              button.nav-link.active(type='button' data-bs-toggle='tab' data-bs-target='#underline-1' role='tab' aria-selected='true') Summary
+            li.nav-item(role='presentation')
+              button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#underline-2' role='tab' aria-selected='false') Specs
+            li.nav-item(role='presentation')
+              button.nav-link(type='button' data-bs-toggle='tab' data-bs-target='#underline-3' role='tab' aria-selected='false') Changelog
+          .tab-content
+            #underline-1.tab-pane.fade.show.active(role='tabpanel')
+              p.text-body-secondary.mb-0 Lightweight tab style that fits inside headers, modals, and detail drawers.
+            #underline-2.tab-pane.fade(role='tabpanel')
+              p.text-body-secondary.mb-0 Built with Bootstrap 5.3 utilities and zero custom JavaScript required.
+            #underline-3.tab-pane.fade(role='tabpanel')
+              p.text-body-secondary.mb-0 Fully supports keyboard navigation (Arrow Left/Right, Home, End).
+
+block scripts
+  script(src=assets + "plugins/prismjs/prismjs.js")

@@ -5,99 +5,64 @@ append config
   - pageUrl = 'ui/avatar'
 
 block styles
-  link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css")
+  link(rel="stylesheet", href=assets + "plugins/glightbox/glightbox.css")
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
-
-  .row.g-4
-    // Basic Usage
-    .col-md-6
+  .row.g-3
+    //- Basic Usage
+    .col-12.col-lg-6
       .card.h-100
         .card-body
           h5.card-title Basic Usage
-          p.text-muted The <code>.avatar</code> component automatically adapts its content, whether it's an image, text, or icon.
-          .d-flex.justify-content-center.gap-4.py-4
-            figure.avatar.mb-0: img(src=assets + 'img/demos/avatar-1.jpg' alt='Avatar')
-            figure.avatar.mb-0: span AB
-            figure.avatar.mb-0: i.bi.bi-person
+          p.text-body-secondary.mb-3 The <code>.avatar</code> component adapts automatically to images, initials, or Bootstrap Icons.
+          .d-flex.flex-wrap.justify-content-center.align-items-center.gap-3.py-3
+            figure.avatar
+              img(src=assets + 'img/demos/avatar-1.jpg' alt='User photo')
+            figure.avatar
+              span AB
+            figure.avatar
+              i.bi.bi-person
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseBasic' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
-          .collapse#collapseBasic
-            .pt-3
-              .demo-code-preview(data-label='HTML EXAMPLE')
-                button.copy-btn(type='button') Copy
-                pre.language-html
-                  code.language-html.
-                    &lt;!-- Image Avatar --&gt;
-                    &lt;figure class="avatar"&gt;
-                      &lt;img src="..." alt="..."&gt;
-                    &lt;/figure&gt;
+          .collapse#collapseBasic.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;figure class="avatar"&gt;
+                    &lt;img src="..." alt="User photo"&gt;
+                  &lt;/figure&gt;
 
-                    &lt;!-- Text Avatar --&gt;
-                    &lt;figure class="avatar"&gt;
-                      &lt;span&gt;AB&lt;/span&gt;
-                    &lt;/figure&gt;
+                  &lt;figure class="avatar"&gt;
+                    &lt;span&gt;AB&lt;/span&gt;
+                  &lt;/figure&gt;
 
-    // Brand Avatars
-    .col-md-6
-      .card.h-100
-        .card-body
-          h5.card-title Brand Avatars
-          p.text-muted Avatars with brand indicators as badges.
-          .d-flex.justify-content-center.flex-wrap.gap-4.py-4
-            figure.avatar.avatar-xl.mb-0
-              img(src=assets + 'img/demos/avatar-1.jpg' alt='User')
-              span.avatar-badge.avatar-netflix: i.bi.bi-play-fill
-            figure.avatar.avatar-xl.mb-0
-              img(src=assets + 'img/demos/avatar-2.jpg' alt='User')
-              span.avatar-badge.avatar-amazon: i.bi.bi-amazon
-            figure.avatar.avatar-xl.mb-0
-              img(src=assets + 'img/demos/avatar-3.jpg' alt='User')
-              span.avatar-badge.avatar-facebook: i.bi.bi-messenger
-            figure.avatar.avatar-xl.mb-0
-              img(src=assets + 'img/demos/avatar-4.jpg' alt='User')
-              span.avatar-badge.avatar-github: i.bi.bi-github
-            figure.avatar.avatar-xl.mb-0
-              img(src=assets + 'img/demos/avatar-1.jpg' alt='User')
-              span.avatar-badge.avatar-twitch: i.bi.bi-twitch
-          .text-center.mt-2
-            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseBrands' aria-expanded='false')
-              i.bi.bi-code-slash.me-1
-              | View Code
-          .collapse#collapseBrands
-            .pt-3
-              .demo-code-preview(data-label='HTML EXAMPLE')
-                button.copy-btn(type='button') Copy
-                pre.language-html
-                  code.language-html.
-                    &lt;figure class="avatar avatar-xl"&gt;
-                      &lt;img src="..." alt="..."&gt;
-                      &lt;span class="avatar-badge avatar-netflix"&gt;
-                        &lt;i class="bi bi-play-fill"&gt;&lt;/i&gt;
-                      &lt;/span&gt;
-                    &lt;/figure&gt;
+                  &lt;figure class="avatar"&gt;
+                    &lt;i class="bi bi-person"&gt;&lt;/i&gt;
+                  &lt;/figure&gt;
 
-                    &lt;!-- Icon Avatar --&gt;
-                    &lt;figure class="avatar"&gt;
-                      &lt;i class="bi bi-person"&gt;&lt;/i&gt;
-                    &lt;/figure&gt;
-
-    // Shapes
-    .col-md-6
+    //- Shapes
+    .col-12.col-lg-6
       .card.h-100
         .card-body
           h5.card-title Shapes
-          p.text-muted Modify the border radius with <code>.avatar-rounded</code> or <code>.avatar-square</code>.
-          .d-flex.justify-content-center.gap-4.py-4
-            figure.avatar.mb-0
-              img(src=assets + 'img/demos/avatar-2.jpg' alt='Circle')
-            figure.avatar.avatar-rounded.mb-0
-              img(src=assets + 'img/demos/avatar-3.jpg' alt='Rounded')
-            figure.avatar.avatar-square.mb-0
-              img(src=assets + 'img/demos/avatar-4.jpg' alt='Square')
+          p.text-body-secondary.mb-3 Switch between circle (default), <code>.avatar-rounded</code>, and <code>.avatar-square</code>.
+          .d-flex.flex-wrap.justify-content-center.align-items-center.gap-3.py-3
+            .text-center
+              figure.avatar.mb-1
+                img(src=assets + 'img/demos/avatar-2.jpg' alt='Circle')
+              .small.text-body-secondary Circle
+            .text-center
+              figure.avatar.avatar-rounded.mb-1
+                img(src=assets + 'img/demos/avatar-3.jpg' alt='Rounded')
+              .small.text-body-secondary Rounded
+            .text-center
+              figure.avatar.avatar-square.mb-1
+                img(src=assets + 'img/demos/avatar-4.jpg' alt='Square')
+              .small.text-body-secondary Square
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseShapes' aria-expanded='false')
               i.bi.bi-code-slash.me-1
@@ -107,36 +72,36 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;!-- Circle (Default) --&gt;
                   &lt;figure class="avatar"&gt;...&lt;/figure&gt;
-
-                  &lt;!-- Rounded --&gt;
                   &lt;figure class="avatar avatar-rounded"&gt;...&lt;/figure&gt;
-
-                  &lt;!-- Square --&gt;
                   &lt;figure class="avatar avatar-square"&gt;...&lt;/figure&gt;
 
-    // Sizes
+    //- Sizes
     .col-12
       .card
         .card-body
-          h5.card-title Available Sizes
-          p.text-muted Control avatar dimensions from <code>XS</code> to <code>XL</code> to match your UI context.
-          .d-flex.flex-wrap.align-items-end.justify-content-center.gap-4.py-4
+          h5.card-title Sizes
+          p.text-body-secondary.mb-3 Five scale steps from <code>.avatar-xs</code> (24px) to <code>.avatar-xl</code> (80px).
+          .d-flex.flex-wrap.align-items-end.justify-content-center.gap-4.py-3
             .text-center
-              figure.avatar.avatar-xl.mb-2: span XL
+              figure.avatar.avatar-xl.mb-2
+                img(src=assets + 'img/demos/avatar-1.jpg' alt='XL')
               div: code .avatar-xl
             .text-center
-              figure.avatar.avatar-lg.mb-2: span LG
+              figure.avatar.avatar-lg.mb-2
+                img(src=assets + 'img/demos/avatar-2.jpg' alt='LG')
               div: code .avatar-lg
             .text-center
-              figure.avatar.mb-2: span MD
-              div: code (default)
+              figure.avatar.mb-2
+                img(src=assets + 'img/demos/avatar-3.jpg' alt='MD')
+              div: code .avatar
             .text-center
-              figure.avatar.avatar-sm.mb-2: span SM
+              figure.avatar.avatar-sm.mb-2
+                img(src=assets + 'img/demos/avatar-4.jpg' alt='SM')
               div: code .avatar-sm
             .text-center
-              figure.avatar.avatar-xs.mb-2: span XS
+              figure.avatar.avatar-xs.mb-2
+                span XS
               div: code .avatar-xs
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseSizes' aria-expanded='false')
@@ -153,22 +118,66 @@ block content
                   &lt;figure class="avatar avatar-sm"&gt;...&lt;/figure&gt;
                   &lt;figure class="avatar avatar-xs"&gt;...&lt;/figure&gt;
 
-    // Status
-    .col-md-6
+    //- Solid & Subtle Colors
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Solid &amp; Subtle Colors
+          p.text-body-secondary.mb-3 Use solid <code>.avatar-*</code> or theme-aware <code>.avatar-*-subtle</code> backgrounds for initials and icons.
+          .d-flex.flex-column.align-items-center.gap-3.py-3
+            .d-flex.flex-wrap.justify-content-center.gap-2
+              figure.avatar.avatar-primary: span PR
+              figure.avatar.avatar-secondary: span SC
+              figure.avatar.avatar-success: span OK
+              figure.avatar.avatar-warning: span WR
+              figure.avatar.avatar-danger: span ER
+              figure.avatar.avatar-info: span IN
+            .d-flex.flex-wrap.justify-content-center.gap-2
+              figure.avatar.avatar-primary-subtle: span PR
+              figure.avatar.avatar-secondary-subtle: span SC
+              figure.avatar.avatar-success-subtle: span OK
+              figure.avatar.avatar-warning-subtle: span WR
+              figure.avatar.avatar-danger-subtle: span ER
+              figure.avatar.avatar-info-subtle: span IN
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseColors' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseColors.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;figure class="avatar avatar-primary"&gt;&lt;span&gt;PR&lt;/span&gt;&lt;/figure&gt;
+                  &lt;figure class="avatar avatar-primary-subtle"&gt;&lt;span&gt;PR&lt;/span&gt;&lt;/figure&gt;
+
+    //- Status Indicators
+    .col-12.col-lg-6
       .card.h-100
         .card-body
           h5.card-title Status Indicators
-          p.text-muted Add specific <code>.avatar-status</code> indicators for online, busy, or away states.
-          .d-flex.justify-content-center.gap-5.py-4
-            figure.avatar.avatar-lg
-              img(src=assets + "img/demos/avatar-1.jpg" alt="User")
-              span.avatar-status.bg-success
-            figure.avatar.avatar-secondary
-              span AB
-              span.avatar-status.bg-danger
-            figure.avatar.avatar-sm.avatar-light
-              i.bi.bi-person
-              span.avatar-status.bg-warning
+          p.text-body-secondary.mb-3 Add <code>.avatar-status</code> with Bootstrap background utilities to indicate online, busy, away, or offline presence.
+          .d-flex.flex-wrap.justify-content-center.align-items-center.gap-4.py-3
+            .text-center
+              figure.avatar.avatar-lg.mb-1
+                img(src=assets + 'img/demos/avatar-1.jpg' alt='Online user')
+                span.avatar-status.bg-success
+              .small.text-body-secondary Online
+            .text-center
+              figure.avatar.avatar-lg.avatar-primary-subtle.mb-1
+                span AB
+                span.avatar-status.bg-danger
+              .small.text-body-secondary Busy
+            .text-center
+              figure.avatar.avatar-lg.mb-1
+                i.bi.bi-person
+                span.avatar-status.bg-warning
+              .small.text-body-secondary Away
+            .text-center
+              figure.avatar.avatar-lg.mb-1
+                img(src=assets + 'img/demos/avatar-4.jpg' alt='Offline user')
+                span.avatar-status.bg-secondary
+              .small.text-body-secondary Offline
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseStatus' aria-expanded='false')
               i.bi.bi-code-slash.me-1
@@ -178,27 +187,63 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;figure class="avatar"&gt;
-                    &lt;img src="..." alt="..."&gt;
+                  &lt;figure class="avatar avatar-lg"&gt;
+                    &lt;img src="..." alt="User"&gt;
                     &lt;span class="avatar-status bg-success"&gt;&lt;/span&gt;
                   &lt;/figure&gt;
 
-    // Avatar Groups
-    .col-md-6
+    //- Brand Badges
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Brand Badges
+          p.text-body-secondary.mb-3 Combine <code>.avatar-badge</code> with social color classes to show account provider or platform origin.
+          .d-flex.flex-wrap.justify-content-center.align-items-center.gap-3.py-3
+            figure.avatar.avatar-xl
+              img(src=assets + 'img/demos/avatar-1.jpg' alt='GitHub user')
+              span.avatar-badge.rounded-circle.avatar-github: i.bi.bi-github
+            figure.avatar.avatar-xl
+              img(src=assets + 'img/demos/avatar-2.jpg' alt='YouTube user')
+              span.avatar-badge.rounded-circle.avatar-youtube: i.bi.bi-youtube
+            figure.avatar.avatar-xl
+              img(src=assets + 'img/demos/avatar-3.jpg' alt='Facebook user')
+              span.avatar-badge.rounded-circle.avatar-facebook: i.bi.bi-messenger
+            figure.avatar.avatar-xl
+              img(src=assets + 'img/demos/avatar-4.jpg' alt='Twitch user')
+              span.avatar-badge.rounded-circle.avatar-twitch: i.bi.bi-twitch
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseBrands' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseBrands.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;figure class="avatar avatar-xl"&gt;
+                    &lt;img src="..." alt="User"&gt;
+                    &lt;span class="avatar-badge rounded-circle avatar-github"&gt;
+                      &lt;i class="bi bi-github"&gt;&lt;/i&gt;
+                    &lt;/span&gt;
+                  &lt;/figure&gt;
+
+    //- Avatar Groups
+    .col-12.col-lg-6
       .card.h-100
         .card-body
           h5.card-title Avatar Groups
-          p.text-muted Stack multiple avatars together using the <code>.avatar-group</code> container.
-          .d-flex.flex-column.justify-content-center.align-items-center.gap-4.py-4
+          p.text-body-secondary.mb-3 Stack avatars cleanly with <code>.avatar-group</code> for teams, collaborators, and assignees.
+          .d-flex.flex-column.justify-content-center.align-items-center.gap-3.py-3
             .avatar-group
               figure.avatar.avatar-lg: img(src=assets + 'img/demos/avatar-1.jpg' alt='User 1')
-              figure.avatar.avatar-lg.avatar-primary: span A
-              figure.avatar.avatar-lg.avatar-success: i.bi.bi-check
-              figure.avatar.avatar-lg.avatar-secondary: span +3
+              figure.avatar.avatar-lg: img(src=assets + 'img/demos/avatar-2.jpg' alt='User 2')
+              figure.avatar.avatar-lg.avatar-primary-subtle: span CM
+              figure.avatar.avatar-lg: span +4
             .avatar-group
               figure.avatar.avatar-sm: img(src=assets + 'img/demos/avatar-2.jpg' alt='User 2')
               figure.avatar.avatar-sm: img(src=assets + 'img/demos/avatar-3.jpg' alt='User 3')
-              figure.avatar.avatar-sm.avatar-dark: span 9+
+              figure.avatar.avatar-sm: img(src=assets + 'img/demos/avatar-4.jpg' alt='User 4')
+              figure.avatar.avatar-sm: span +9
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseGroup' aria-expanded='false')
               i.bi.bi-code-slash.me-1
@@ -209,27 +254,66 @@ block content
               pre.language-html
                 code.language-html.
                   &lt;div class="avatar-group"&gt;
-                    &lt;figure class="avatar"&gt;...&lt;/figure&gt;
-                    &lt;figure class="avatar"&gt;...&lt;/figure&gt;
-                    &lt;figure class="avatar"&gt;...&lt;/figure&gt;
+                    &lt;figure class="avatar"&gt;&lt;img src="..." alt="User 1"&gt;&lt;/figure&gt;
+                    &lt;figure class="avatar"&gt;&lt;img src="..." alt="User 2"&gt;&lt;/figure&gt;
+                    &lt;figure class="avatar"&gt;&lt;span&gt;+4&lt;/span&gt;&lt;/figure&gt;
                   &lt;/div&gt;
 
-    // Lightbox
-    .col-12
-      .card
+    //- User List Item Pattern & Lightbox
+    .col-12.col-lg-6
+      .card.h-100
         .card-body
-          h5.card-title Interactive Lightbox
-          p.text-muted Integrated with <code>GLightbox</code> to preview avatar images or videos in full size.
-          .d-flex.flex-wrap.justify-content-center.gap-3.py-4
-            a.avatar.avatar-xl.glightbox(href=assets + 'img/demos/avatar-1.jpg' data-type="image" data-gallery="avatars")
-              img(src=assets + 'img/demos/avatar-1.jpg' alt='avatar')
-            a.avatar.avatar-xl.glightbox(href=assets + 'img/demos/avatar-2.jpg' data-type="image" data-gallery="avatars")
-              img(src=assets + 'img/demos/avatar-2.jpg' alt='avatar')
-            a.avatar.avatar-xl.avatar-primary.glightbox(href=assets + 'img/demos/gallery-5.jpg' data-type="image" data-gallery="avatars")
-              span IMG
-            a.glightbox(href='https://www.youtube.com/watch?v=dQw4w9WgXcQ')
-              figure.avatar.avatar-xl.avatar-danger.mb-0
-                i.bi.bi-play-fill.fs-2
+          h5.card-title Avatar with Details
+          p.text-body-secondary.mb-3 Common dashboard pattern pairing an avatar with user name and role.
+          .d-flex.flex-column.gap-3.py-2
+            .d-flex.align-items-center.gap-3
+              figure.avatar
+                img(src=assets + 'img/demos/avatar-1.jpg' alt='Pirulug')
+                span.avatar-status.bg-success
+              .min-w-0
+                .fw-semibold.text-truncate Pirulug
+                .small.text-body-secondary.text-truncate Lead Maintainer
+            .d-flex.align-items-center.gap-3
+              figure.avatar.avatar-primary-subtle
+                span VT
+              .min-w-0
+                .fw-semibold.text-truncate Vanessa Tucker
+                .small.text-body-secondary.text-truncate Product Designer
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseDetails' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseDetails.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="d-flex align-items-center gap-3"&gt;
+                    &lt;figure class="avatar"&gt;
+                      &lt;img src="..." alt="Pirulug"&gt;
+                      &lt;span class="avatar-status bg-success"&gt;&lt;/span&gt;
+                    &lt;/figure&gt;
+                    &lt;div class="min-w-0"&gt;
+                      &lt;div class="fw-semibold text-truncate"&gt;Pirulug&lt;/div&gt;
+                      &lt;div class="small text-body-secondary text-truncate"&gt;Lead Maintainer&lt;/div&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Lightbox Preview
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Lightbox Preview
+          p.text-body-secondary.mb-3 Integrated with the local <code>GLightbox</code> plugin to preview full-size profile photos.
+          .d-flex.flex-wrap.justify-content-center.align-items-center.gap-3.py-3
+            a.avatar.avatar-xl.glightbox(href=assets + 'img/demos/avatar-1.jpg' data-gallery="avatars" data-title="Pirulug")
+              img(src=assets + 'img/demos/avatar-1.jpg' alt='Avatar 1')
+            a.avatar.avatar-xl.glightbox(href=assets + 'img/demos/avatar-2.jpg' data-gallery="avatars" data-title="Vanessa Tucker")
+              img(src=assets + 'img/demos/avatar-2.jpg' alt='Avatar 2')
+            a.avatar.avatar-xl.glightbox(href=assets + 'img/demos/avatar-3.jpg' data-gallery="avatars" data-title="William Harris")
+              img(src=assets + 'img/demos/avatar-3.jpg' alt='Avatar 3')
+            a.avatar.avatar-xl.glightbox(href=assets + 'img/demos/avatar-4.jpg' data-gallery="avatars" data-title="Christina Mason")
+              img(src=assets + 'img/demos/avatar-4.jpg' alt='Avatar 4')
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLightbox' aria-expanded='false')
               i.bi.bi-code-slash.me-1
@@ -239,24 +323,20 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;!-- Lightbox Image --&gt;
-                  &lt;a class="avatar glightbox" href="large-image.jpg"&gt;
-                    &lt;img src="thumb.jpg" alt="..."&gt;
-                  &lt;/a&gt;
-
-                  &lt;!-- Lightbox Video --&gt;
-                  &lt;a class="glightbox" href="youtube-url"&gt;
-                    &lt;figure class="avatar"&gt;...&lt;/figure&gt;
+                  &lt;a class="avatar avatar-xl glightbox" href="large-image.jpg" data-gallery="avatars"&gt;
+                    &lt;img src="thumb.jpg" alt="Avatar"&gt;
                   &lt;/a&gt;
 
 block scripts
-  script(src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js")
+  script(src=assets + "plugins/glightbox/glightbox.js")
   script(src=assets + "plugins/prismjs/prismjs.js")
   script.
     document.addEventListener("DOMContentLoaded", function () {
-      const lightbox = GLightbox({
-        selector: '.glightbox',
-        touchNavigation: true,
-        loop: true
-      });
+      if (typeof GLightbox !== "undefined") {
+        GLightbox({
+          selector: ".glightbox",
+          touchNavigation: true,
+          loop: true,
+        });
+      }
     });

@@ -1,9 +1,6 @@
 .tab {
-  margin-bottom: 2rem;
-
   .nav-tabs {
     border: 0;
-
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -22,45 +19,53 @@
 
     .nav-link {
       border: 0;
-      border-radius: 0.2rem 0.2rem 0 0; 
-      padding: 0.75rem 1rem;
+      border-radius: var(--#{$prefix}border-radius-sm) var(--#{$prefix}border-radius-sm) 0 0;
+      padding: 0.65rem 1rem;
       font-weight: 500;
+      font-size: 0.9rem;
 
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
       white-space: nowrap;
-      flex: 0 0 auto; 
+      flex: 0 0 auto;
 
-      transition: all 0.2s ease;
+      color: var(--#{$prefix}secondary-color);
+      background: transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
 
-      // Iconos
       svg,
       i {
-        margin-right: 0.5rem;
-        height: 18px;
-        width: 18px;
-        vertical-align: text-bottom;
+        font-size: 1rem;
+        line-height: 1;
+        flex-shrink: 0;
       }
-
-      color: var(--#{$prefix}body-color);
-      background: transparent;
 
       &:hover:not(.active) {
         background-color: var(--#{$prefix}tertiary-bg);
+        color: var(--#{$prefix}body-color);
       }
 
       &.active {
         background: var(--#{$prefix}body-bg);
         color: var(--#{$prefix}primary);
-        border-bottom: 2px solid var(--#{$prefix}primary); 
+        border-bottom: 2px solid var(--#{$prefix}primary);
       }
     }
   }
 
   .tab-content {
     background: var(--#{$prefix}body-bg);
-    border-radius: 0 0 0.2rem 0.2rem;
+    border-radius: 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius) var(--#{$prefix}border-radius);
     padding: 1.25rem;
-    border: none;
-    box-shadow: none;
+    border: 0;
+
+    .tab-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
 
     p:last-child {
       margin-bottom: 0;
@@ -68,29 +73,27 @@
   }
 }
 
-// --- COLORES (Restaurados Estilo Sólido) ---
+// Variantes de color sólido
 @each $color, $value in $theme-colors {
   .tab-#{$color} {
-
     .nav-tabs {
       .nav-link {
-
         &:hover:not(.active) {
           color: $value;
           background-color: rgba($value, 0.1);
         }
 
         &.active {
-          background-color: $value !important; 
-          color: #fff !important;
-          border-bottom: 0; 
-          border-radius: 0.2rem 0.2rem 0 0;
+          background-color: $value;
+          color: #{color-contrast($value)};
+          border-bottom: 0;
         }
       }
     }
   }
 }
 
+// Pestañas verticales
 .tab-vertical {
   display: flex;
   flex-direction: row;
@@ -99,22 +102,26 @@
     flex-direction: column;
     flex: 0 0 auto;
     border: 0;
-    border-right: none;
     overflow-x: hidden;
     height: 100%;
 
     .nav-link {
-      border-radius: 0.2rem 0 0 0.2rem; 
+      border-radius: var(--#{$prefix}border-radius-sm) 0 0 var(--#{$prefix}border-radius-sm);
       margin-bottom: 2px;
       width: 100%;
-      text-align: left;
+      justify-content: flex-start;
+
+      &.active {
+        border-bottom: 0;
+        border-right: 2px solid var(--#{$prefix}primary);
+      }
     }
   }
 
   .tab-content {
     flex: 1;
-    border-left: 0;
-    border-radius: 0 0.2rem 0.2rem 0;
+    min-width: 0;
+    border-radius: 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius) var(--#{$prefix}border-radius);
   }
 }
 
@@ -124,24 +131,27 @@
 
     .nav-tabs {
       flex-direction: row;
-      border-right: 0;
-      border-bottom: 1px solid var(--#{$prefix}border-color);
-
       overflow-x: auto;
       flex-wrap: nowrap;
       width: 100%;
+      height: auto;
 
       .nav-link {
-        border-radius: 0.2rem 0.2rem 0 0;
+        border-radius: var(--#{$prefix}border-radius-sm) var(--#{$prefix}border-radius-sm) 0 0;
         flex: 0 0 auto;
+        width: auto;
         margin-bottom: 0;
+        justify-content: center;
+
+        &.active {
+          border-right: 0;
+          border-bottom: 2px solid var(--#{$prefix}primary);
+        }
       }
     }
 
     .tab-content {
-      border-left: 1px solid var(--#{$prefix}border-color);
-      border-top: 0;
-      border-radius: 0 0 0.2rem 0.2rem;
+      border-radius: 0 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius);
     }
   }
 }

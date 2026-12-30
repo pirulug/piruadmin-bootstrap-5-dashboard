@@ -8,17 +8,16 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
-
-  .row.g-4
-    // Responsive Images
-    .col-md-6
-      .card
+  .row.g-3
+    //- Responsive Images
+    .col-12.col-lg-6
+      .card.h-100
         .card-body
           h5.card-title Responsive Images
-          p.text-muted Images in Bootstrap are made responsive with <code>.img-fluid</code>, which applies <code>max-width: 100%</code> and <code>height: auto</code>.
-          .text-center.py-4
-            img.img-fluid.rounded(src=assets + "img/demos/gallery-5.jpg" alt="Responsive image" style="max-height: 360px; width: 100%; object-fit: cover;")
-          .text-center.mt-2
+          p.text-body-secondary.mb-3 Make images scale with their parent container using <code>.img-fluid</code> (<code>max-width: 100%</code> and <code>height: auto</code>).
+          .ratio.ratio-16x9.rounded.overflow-hidden.mb-3
+            img.img-fluid.object-fit-cover(src=assets + "img/demos/gallery-5.jpg" alt="Responsive image")
+          .text-center
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseResponsive' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
@@ -27,16 +26,17 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;img src="..." class="img-fluid" alt="Responsive image"&gt;
+                  &lt;img src="..." class="img-fluid rounded" alt="Responsive image"&gt;
 
-    // Thumbnails
-    .col-md-6
-      .card
+    //- Image Thumbnails
+    .col-12.col-lg-6
+      .card.h-100
         .card-body
           h5.card-title Image Thumbnails
-          p.text-muted Use the <code>.img-thumbnail</code> class to give an image a rounded 1px border appearance with a small amount of padding.
-          .text-center.py-4
-            img.img-thumbnail(src=assets + "img/demos/avatar-2.jpg" alt="Thumbnail appearance" width="200" height="200" style="object-fit: cover;")
+          p.text-body-secondary.mb-3 Use <code>.img-thumbnail</code> to add a 1px border and subtle inner padding around an image.
+          .d-flex.flex-wrap.justify-content-center.align-items-center.gap-3.py-3
+            img.img-thumbnail(src=assets + "img/demos/avatar-2.jpg" alt="Square thumbnail" width="160" height="160" style="object-fit: cover;")
+            img.img-thumbnail.rounded-circle(src=assets + "img/demos/avatar-1.jpg" alt="Circle thumbnail" width="160" height="160" style="object-fit: cover;")
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseThumbnail' aria-expanded='false')
               i.bi.bi-code-slash.me-1
@@ -46,20 +46,127 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;img src="..." class="img-thumbnail" alt="Thumbnail"&gt;
+                  &lt;img src="..." class="img-thumbnail" alt="Square thumbnail"&gt;
+                  &lt;img src="..." class="img-thumbnail rounded-circle" alt="Circle thumbnail"&gt;
 
-    // Aligning & Corners
-    .col-md-6
+    //- Border Radius & Shapes
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Shapes &amp; Border Radius
+          p.text-body-secondary.mb-3 Control image corners with Bootstrap <code>.rounded-*</code> utilities.
+          .d-flex.flex-wrap.justify-content-center.align-items-end.gap-3.py-3
+            .text-center
+              img.rounded-0.mb-1(src=assets + "img/demos/gallery-1.jpg" alt="Square" width="84" height="84" style="object-fit: cover;")
+              div: code .rounded-0
+            .text-center
+              img.rounded.mb-1(src=assets + "img/demos/gallery-2.jpg" alt="Rounded" width="84" height="84" style="object-fit: cover;")
+              div: code .rounded
+            .text-center
+              img.rounded-3.mb-1(src=assets + "img/demos/gallery-3.jpg" alt="Rounded 3" width="84" height="84" style="object-fit: cover;")
+              div: code .rounded-3
+            .text-center
+              img.rounded-circle.mb-1(src=assets + "img/demos/avatar-3.jpg" alt="Circle" width="84" height="84" style="object-fit: cover;")
+              div: code .rounded-circle
+            .text-center
+              img.rounded-pill.mb-1(src=assets + "img/demos/gallery-4.jpg" alt="Pill" width="128" height="84" style="object-fit: cover;")
+              div: code .rounded-pill
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseShapes' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseShapes.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;img src="..." class="rounded-0" alt="Square"&gt;
+                  &lt;img src="..." class="rounded" alt="Rounded"&gt;
+                  &lt;img src="..." class="rounded-3" alt="Rounded 3"&gt;
+                  &lt;img src="..." class="rounded-circle" alt="Circle"&gt;
+                  &lt;img src="..." class="rounded-pill" alt="Pill"&gt;
+
+    //- Object Fit Utilities
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Object Fit Utilities
+          p.text-body-secondary.mb-3 Control how an image fills a fixed container using Bootstrap 5.3 <code>.object-fit-*</code> classes.
+          .row.g-3.py-2
+            .col-6.col-sm-3.text-center
+              img.object-fit-cover.rounded.w-100.mb-1(src=assets + "img/demos/gallery-2.jpg" alt="Object fit cover" style="height: 110px;")
+              div: code.small .object-fit-cover
+            .col-6.col-sm-3.text-center
+              img.object-fit-contain.bg-body-tertiary.rounded.w-100.mb-1(src=assets + "img/demos/gallery-2.jpg" alt="Object fit contain" style="height: 110px;")
+              div: code.small .object-fit-contain
+            .col-6.col-sm-3.text-center
+              img.object-fit-fill.rounded.w-100.mb-1(src=assets + "img/demos/gallery-2.jpg" alt="Object fit fill" style="height: 110px;")
+              div: code.small .object-fit-fill
+            .col-6.col-sm-3.text-center
+              img.object-fit-scale.bg-body-tertiary.rounded.w-100.mb-1(src=assets + "img/demos/gallery-2.jpg" alt="Object fit scale" style="height: 110px;")
+              div: code.small .object-fit-scale
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseObjectFit' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseObjectFit.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;img src="..." class="object-fit-cover rounded" style="height: 110px;" alt="..."&gt;
+                  &lt;img src="..." class="object-fit-contain rounded" style="height: 110px;" alt="..."&gt;
+                  &lt;img src="..." class="object-fit-fill rounded" style="height: 110px;" alt="..."&gt;
+                  &lt;img src="..." class="object-fit-scale rounded" style="height: 110px;" alt="..."&gt;
+
+    //- Aspect Ratio Containers
+    .col-12
       .card
         .card-body
-          h5.card-title Alignment & Corners
-          p.text-muted Align images with helper classes like <code>.float-start</code>, <code>.float-end</code>, or center them using <code>.mx-auto.d-block</code>.
-          .py-4
+          h5.card-title Aspect Ratio Containers
+          p.text-body-secondary.mb-3 Combine <code>.ratio</code> with <code>.object-fit-cover</code> to lock images into uniform proportions without distortion.
+          .row.g-3.align-items-end.py-2
+            .col-6.col-md-3
+              .ratio.ratio-1x1.rounded.overflow-hidden.mb-1
+                img.object-fit-cover(src=assets + "img/demos/gallery-1.jpg" alt="1:1 ratio")
+              .text-center: code .ratio-1x1
+            .col-6.col-md-3
+              .ratio.ratio-4x3.rounded.overflow-hidden.mb-1
+                img.object-fit-cover(src=assets + "img/demos/gallery-3.jpg" alt="4:3 ratio")
+              .text-center: code .ratio-4x3
+            .col-6.col-md-3
+              .ratio.ratio-16x9.rounded.overflow-hidden.mb-1
+                img.object-fit-cover(src=assets + "img/demos/gallery-4.jpg" alt="16:9 ratio")
+              .text-center: code .ratio-16x9
+            .col-6.col-md-3
+              .ratio.ratio-21x9.rounded.overflow-hidden.mb-1
+                img.object-fit-cover(src=assets + "img/demos/gallery-6.jpg" alt="21:9 ratio")
+              .text-center: code .ratio-21x9
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseRatio' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseRatio.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="ratio ratio-16x9 rounded overflow-hidden"&gt;
+                    &lt;img src="..." class="object-fit-cover" alt="16:9 ratio"&gt;
+                  &lt;/div&gt;
+
+    //- Alignment & Centering
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Alignment &amp; Centering
+          p.text-body-secondary.mb-3 Position images with <code>.float-start</code>, <code>.float-end</code>, or center them with <code>.mx-auto.d-block</code>.
+          .py-3
             .mb-3.clearfix
-              img.rounded.float-start(src=assets + "img/demos/avatar-1.jpg" alt="Aligned start" width="100" height="100" style="object-fit: cover;")
-              img.rounded.float-end(src=assets + "img/demos/avatar-3.jpg" alt="Aligned end" width="100" height="100" style="object-fit: cover;")
-            .mt-3.text-center
-              img.rounded.mx-auto.d-block(src=assets + "img/demos/avatar-4.jpg" alt="Aligned center" width="100" height="100" style="object-fit: cover;")
+              img.rounded.float-start(src=assets + "img/demos/avatar-1.jpg" alt="Aligned start" width="96" height="96" style="object-fit: cover;")
+              img.rounded.float-end(src=assets + "img/demos/avatar-3.jpg" alt="Aligned end" width="96" height="96" style="object-fit: cover;")
+            .text-center
+              img.rounded.mx-auto.d-block(src=assets + "img/demos/avatar-4.jpg" alt="Aligned center" width="96" height="96" style="object-fit: cover;")
           .text-center.mt-2
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseAlign' aria-expanded='false')
               i.bi.bi-code-slash.me-1
@@ -69,24 +176,24 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;!-- Floated --&gt;
-                  &lt;img src="..." class="rounded float-start" alt="..."&gt;
-                  &lt;img src="..." class="rounded float-end" alt="..."&gt;
-                  
-                  &lt;!-- Centered --&gt;
-                  &lt;img src="..." class="rounded mx-auto d-block" alt="..."&gt;
+                  &lt;img src="..." class="rounded float-start" alt="Aligned start"&gt;
+                  &lt;img src="..." class="rounded float-end" alt="Aligned end"&gt;
+                  &lt;img src="..." class="rounded mx-auto d-block" alt="Aligned center"&gt;
 
-    // Figures
-    .col-md-6
-      .card
+    //- Figures & Captions
+    .col-12.col-lg-6
+      .card.h-100
         .card-body
-          h5.card-title Figures
-          p.text-muted Use the <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> elements to present images with a description.
-          .py-4
-            figure.figure.m-0.w-100.text-center
-              img.figure-img.img-fluid.rounded(src=assets + "img/demos/gallery-6.jpg" alt="Figure appearance" style="max-height: 240px; width: 100%; object-fit: cover;")
-              figcaption.figure-caption.mt-2.text-center A descriptive caption for the image figure.
-          .text-center.mt-2
+          h5.card-title Figures &amp; Captions
+          p.text-body-secondary.mb-3 Pair images with semantic captions using <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code>.
+          .py-2
+            figure.figure.m-0.w-100
+              .ratio.ratio-16x9.rounded.overflow-hidden.mb-2
+                img.figure-img.object-fit-cover.m-0(src=assets + "img/demos/gallery-6.jpg" alt="Figure appearance")
+              figcaption.figure-caption.d-flex.justify-content-between
+                span Workspace desk setup
+                span 1600 × 900
+          .text-center.mt-3
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseFigure' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
@@ -97,8 +204,103 @@ block content
                 code.language-html.
                   &lt;figure class="figure"&gt;
                     &lt;img src="..." class="figure-img img-fluid rounded" alt="..."&gt;
-                    &lt;figcaption class="figure-caption"&gt;A caption for the above image.&lt;/figcaption&gt;
+                    &lt;figcaption class="figure-caption"&gt;Workspace desk setup&lt;/figcaption&gt;
                   &lt;/figure&gt;
+
+    //- Image Overlay Caption
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Image Overlay
+          p.text-body-secondary.mb-3 Overlay theme-aware content over an image using <code>.position-relative</code> and <code>.bg-body.bg-opacity-75</code>.
+          .position-relative.rounded.overflow-hidden.mb-3
+            .ratio.ratio-16x9
+              img.object-fit-cover(src=assets + "img/demos/gallery-5.jpg" alt="Featured workspace")
+            .position-absolute.top-0.start-0.p-2
+              span.badge.bg-primary Featured
+            .position-absolute.bottom-0.start-0.end-0.p-3.bg-body.bg-opacity-75.border-top
+              .fw-semibold Design System Overview
+              .small.text-body-secondary Flat layout with automatic Light and Dark contrast.
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseOverlay' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseOverlay.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="position-relative rounded overflow-hidden"&gt;
+                    &lt;div class="ratio ratio-16x9"&gt;
+                      &lt;img src="..." class="object-fit-cover" alt="..."&gt;
+                    &lt;/div&gt;
+                    &lt;div class="position-absolute bottom-0 start-0 end-0 p-3 bg-body bg-opacity-75 border-top"&gt;
+                      &lt;div class="fw-semibold"&gt;Design System Overview&lt;/div&gt;
+                      &lt;div class="small text-body-secondary"&gt;Caption text&lt;/div&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Media Object Layout
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Media Object
+          p.text-body-secondary.mb-3 Pair a fixed thumbnail beside text using Flexbox utilities (<code>.d-flex.align-items-start.gap-3</code>).
+          .d-flex.flex-column.gap-3.py-2
+            .d-flex.align-items-start.gap-3
+              img.rounded.flex-shrink-0(src=assets + "img/demos/gallery-1.jpg" alt="Release notes" width="84" height="64" style="object-fit: cover;")
+              .min-w-0
+                .fw-semibold.mb-1 Rspack Build Pipeline
+                p.small.text-body-secondary.mb-0 Faster incremental builds and isolated bundles for all dashboard plugins.
+            .d-flex.align-items-start.gap-3
+              img.rounded.flex-shrink-0(src=assets + "img/demos/gallery-3.jpg" alt="Theme variables" width="84" height="64" style="object-fit: cover;")
+              .min-w-0
+                .fw-semibold.mb-1 Theme-Aware Surfaces
+                p.small.text-body-secondary.mb-0 Consistent contrast in Light and Dark modes using Bootstrap 5.3 CSS variables.
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseMedia' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseMedia.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="d-flex align-items-start gap-3"&gt;
+                    &lt;img src="..." class="rounded flex-shrink-0" width="84" height="64" style="object-fit: cover;" alt="..."&gt;
+                    &lt;div class="min-w-0"&gt;
+                      &lt;div class="fw-semibold mb-1"&gt;Heading&lt;/div&gt;
+                      &lt;p class="small text-body-secondary mb-0"&gt;Supporting description.&lt;/p&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Responsive Photo Grid
+    .col-12
+      .card
+        .card-body
+          h5.card-title Responsive Image Grid
+          p.text-body-secondary.mb-3 Combine <code>.row.g-3</code> with <code>.ratio.ratio-4x3</code> for balanced multi-column image galleries.
+          .row.g-3.mb-3
+            each item in [1, 2, 3, 4, 5, 6]
+              .col-6.col-md-4.col-lg-2
+                .ratio.ratio-4x3.rounded.overflow-hidden
+                  img.object-fit-cover(src=assets + `img/demos/gallery-${item}.jpg` alt=`Gallery ${item}` loading="lazy")
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseGrid' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseGrid.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="row g-3"&gt;
+                    &lt;div class="col-6 col-md-4 col-lg-2"&gt;
+                      &lt;div class="ratio ratio-4x3 rounded overflow-hidden"&gt;
+                        &lt;img src="..." class="object-fit-cover" alt="..." loading="lazy"&gt;
+                      &lt;/div&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
 
 block scripts
   script(src=assets + "plugins/prismjs/prismjs.js")

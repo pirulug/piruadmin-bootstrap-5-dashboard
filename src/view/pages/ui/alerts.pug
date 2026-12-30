@@ -8,19 +8,23 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
-  .row.g-4
-    // Basic Alerts
-    .col-lg-6
+  .row.g-3
+    //- Basic Alerts
+    .col-12.col-lg-6
       .card.h-100
+        .card-header
+          h5.card-title.mb-0 Basic Alerts
         .card-body
-          h5.card-title Basic Alerts
-          p.text-muted Standard Bootstrap feedback messages using <code>.alert-{color}</code>.
-          .py-3
-            .alert.alert-primary(role='alert') A simple primary alert—check it out!
-            .alert.alert-secondary(role='alert') A simple secondary alert—check it out!
-            .alert.alert-success(role='alert') A simple success alert—check it out!
-            .alert.alert-danger(role='alert') A simple danger alert—check it out!
-          .text-center
+          p.text-body-secondary.mb-3 Standard contextual feedback messages using <code>.alert-*</code>.
+          .alert.alert-primary(role='alert') Primary alert with an 
+            a.alert-link(href='#') example link
+            | .
+          .alert.alert-secondary(role='alert') Secondary alert for neutral workspace notices.
+          .alert.alert-success(role='alert') Changes saved to the project configuration.
+          .alert.alert-warning(role='alert') API usage has reached 80% of your monthly quota.
+          .alert.alert-danger(role='alert') Failed to connect to the database server.
+          .alert.alert-info.mb-0(role='alert') A new dashboard release is ready to install.
+          .text-center.mt-3
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseBasic' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
@@ -30,65 +34,58 @@ block content
               pre.language-html
                 code.language-html.
                   &lt;div class="alert alert-primary" role="alert"&gt;
-                    Basic alert message
+                    Primary alert with an &lt;a href="#" class="alert-link"&gt;example link&lt;/a&gt;.
                   &lt;/div&gt;
 
-    // Alerts with Action
-    .col-lg-6
+    //- Outline Alerts
+    .col-12.col-lg-6
       .card.h-100
+        .card-header
+          h5.card-title.mb-0 Outline Alerts
         .card-body
-          h5.card-title Alerts with Action
-          p.text-muted Include buttons or links for immediate user interaction.
-          .py-3
-            .alert.alert-info.alert-media.align-items-center(role='alert')
-              .alert-icon
-                i.bi.bi-info-circle
-              .alert-body
-                .d-flex.justify-content-between.align-items-center
-                  span Your profile is 80% complete.
-                  a.btn.btn-sm.btn-info.text-white.ms-2(href='#') Complete now
-            .alert.alert-warning.alert-media.align-items-center(role='alert')
-              .alert-icon
-                i.bi.bi-exclamation-triangle
-              .alert-body
-                .d-flex.justify-content-between.align-items-center
-                  span Subscription ending soon.
-                  button.btn.btn-sm.btn-warning(type='button') Renew
-          .text-center
-            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseAction' aria-expanded='false')
+          p.text-body-secondary.mb-3 Transparent background alerts using <code>.alert-outline-*</code>.
+          .alert.alert-outline-primary(role='alert') Outline primary alert message.
+          .alert.alert-outline-secondary(role='alert') Outline secondary alert message.
+          .alert.alert-outline-success(role='alert') Outline success alert message.
+          .alert.alert-outline-warning(role='alert') Outline warning alert message.
+          .alert.alert-outline-danger(role='alert') Outline danger alert message.
+          .alert.alert-outline-info.mb-0(role='alert') Outline info alert message.
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseOutline' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
-          .collapse#collapseAction.mt-3
+          .collapse#collapseOutline.mt-3
             .demo-code-preview(data-label='HTML EXAMPLE')
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;div class="alert alert-info alert-media align-items-center" role="alert"&gt;
-                    &lt;div class="alert-body d-flex justify-content-between"&gt;
-                      &lt;span&gt;Message&lt;/span&gt;
-                      &lt;button class="btn btn-sm btn-info"&gt;Action&lt;/button&gt;
-                    &lt;/div&gt;
+                  &lt;div class="alert alert-outline-primary" role="alert"&gt;
+                    Outline primary alert message.
                   &lt;/div&gt;
 
-    // Dismissible Alerts
-    .col-lg-6
+    //- Dismissible & Live Trigger Alerts
+    .col-12.col-lg-6
       .card.h-100
+        .card-header.d-flex.align-items-center.justify-content-between.gap-2
+          h5.card-title.mb-0 Dismissible Alerts
+          button#liveAlertBtn.btn.btn-sm.btn-outline-primary.text-uppercase.fw-bold.text-nowrap(type='button')
+            i.bi.bi-plus-lg.me-1
+            | Trigger
         .card-body
-          h5.card-title Dismissible Alerts
-          p.text-muted Enable users to dismiss alerts with <code>.alert-dismissible</code>.
-          .py-3
-            .alert.alert-success.alert-dismissible.fade.show(role='alert')
-              strong Success! 
-              | This message can be dismissed.
-              button.btn-close(type='button' data-bs-dismiss='alert' aria-label='Close')
-            .alert.alert-danger.alert-media.alert-dismissible.fade.show(role='alert')
-              .alert-icon
-                i.bi.bi-x-circle
-              .alert-body
-                strong Error! 
-                | Please check your input fields.
-              button.btn-close(type='button' data-bs-dismiss='alert' aria-label='Close')
-          .text-center
+          p.text-body-secondary.mb-3 Allow users to close alerts with <code>.alert-dismissible</code> and <code>data-bs-dismiss="alert"</code>.
+          #liveAlertPlaceholder
+          .alert.alert-success.alert-dismissible.fade.show(role='alert')
+            strong Saved. 
+            | Your profile settings have been updated.
+            button.btn-close(type='button' data-bs-dismiss='alert' aria-label='Close')
+          .alert.alert-danger.alert-media.alert-dismissible.fade.show.mb-0(role='alert')
+            .alert-icon
+              i.bi.bi-x-circle
+            .alert-body
+              strong Validation error. 
+              | Review the highlighted fields before continuing.
+            button.btn-close(type='button' data-bs-dismiss='alert' aria-label='Close')
+          .text-center.mt-3
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseDismiss' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
@@ -98,65 +95,69 @@ block content
               pre.language-html
                 code.language-html.
                   &lt;div class="alert alert-success alert-dismissible fade show" role="alert"&gt;
-                    Message
-                    &lt;button class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+                    &lt;strong&gt;Saved.&lt;/strong&gt; Your profile settings have been updated.
+                    &lt;button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"&gt;&lt;/button&gt;
                   &lt;/div&gt;
 
-    // Alert with Description
-    .col-lg-6
+    //- Alerts with Action
+    .col-12.col-lg-6
       .card.h-100
+        .card-header
+          h5.card-title.mb-0 Alerts with Actions
         .card-body
-          h5.card-title Alert with Description
-          p.text-muted Use headings and paragraphs for more detailed messages.
-          .py-3
-            .alert.alert-primary.alert-media(role='alert')
-              .alert-icon
-                i.bi.bi-star-fill.fs-4
-              .alert-body
-                h4.alert-heading Exclusive Offer!
-                p.mb-0 Get 20% off on your next purchase. Use the code 
-                  strong WELCOME20
-                  |  at checkout.
-            .alert.alert-secondary.alert-media(role='alert')
-              .alert-icon
-                i.bi.bi-gear-fill.fs-4
-              .alert-body
-                h4.alert-heading System Maintenance
-                p.mb-0 Scheduled maintenance will occur on Saturday from 2:00 AM to 4:00 AM UTC.
-          .text-center
-            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseDescription' aria-expanded='false')
+          p.text-body-secondary.mb-3 Combine <code>.alert-media</code> with inline action buttons for immediate follow-up.
+          .alert.alert-info.alert-media.align-items-center(role='alert')
+            .alert-icon
+              i.bi.bi-info-circle
+            .alert-body
+              .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2
+                span Your profile is 80% complete.
+                a.btn.btn-sm.btn-info.text-nowrap(href='#') Complete Profile
+          .alert.alert-warning.alert-media.align-items-center.mb-0(role='alert')
+            .alert-icon
+              i.bi.bi-exclamation-triangle
+            .alert-body
+              .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2
+                span Your subscription renews in 3 days.
+                button.btn.btn-sm.btn-warning.text-nowrap(type='button') Manage Billing
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseAction' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
-          .collapse#collapseDescription.mt-3
+          .collapse#collapseAction.mt-3
             .demo-code-preview(data-label='HTML EXAMPLE')
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;div class="alert alert-primary" role="alert"&gt;
-                    &lt;h4 class="alert-heading"&gt;Title&lt;/h4&gt;
-                    &lt;p&gt;Description text goes here.&lt;/p&gt;
+                  &lt;div class="alert alert-info alert-media align-items-center" role="alert"&gt;
+                    &lt;div class="alert-icon"&gt;&lt;i class="bi bi-info-circle"&gt;&lt;/i&gt;&lt;/div&gt;
+                    &lt;div class="alert-body d-flex flex-wrap justify-content-between align-items-center gap-2"&gt;
+                      &lt;span&gt;Your profile is 80% complete.&lt;/span&gt;
+                      &lt;a class="btn btn-sm btn-info" href="#"&gt;Complete Profile&lt;/a&gt;
+                    &lt;/div&gt;
                   &lt;/div&gt;
 
-    // Important Alerts
-    .col-lg-6
+    //- Important (Solid) Alerts
+    .col-12.col-lg-6
       .card.h-100
+        .card-header
+          h5.card-title.mb-0 Important Alerts
         .card-body
-          h5.card-title Important Alerts
-          p.text-muted Use <code>.alert-important</code> for high-visibility solid background alerts.
-          .py-3
-            .alert.alert-important.alert-primary.alert-media(role='alert')
-              .alert-icon
-                i.bi.bi-lightning-fill
-              .alert-body This is an important primary announcement!
-            .alert.alert-important.alert-success.alert-media(role='alert')
-              .alert-icon
-                i.bi.bi-check-circle-fill
-              .alert-body System updated successfully to version 2.4.0.
-            .alert.alert-important.alert-danger.alert-media(role='alert')
-              .alert-icon
-                i.bi.bi-shield-fill-x
-              .alert-body Security breach detected in unauthorized zone.
-          .text-center
+          p.text-body-secondary.mb-3 Use <code>.alert-important</code> for high-visibility solid background announcements.
+          .alert.alert-important.alert-primary.alert-media.align-items-center(role='alert')
+            .alert-icon
+              i.bi.bi-megaphone
+            .alert-body PiruAdmin v2.7.0 is live with local Pug builds and icon controls.
+          .alert.alert-important.alert-success.alert-media.align-items-center(role='alert')
+            .alert-icon
+              i.bi.bi-check-circle
+            .alert-body Production deployment completed without errors.
+          .alert.alert-important.alert-danger.alert-media.alert-dismissible.fade.show.align-items-center.mb-0(role='alert')
+            .alert-icon
+              i.bi.bi-shield-exclamation
+            .alert-body Unauthorized sign-in attempt blocked on workspace API.
+            button.btn-close(type='button' data-bs-dismiss='alert' aria-label='Close')
+          .text-center.mt-3
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseImportant' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
@@ -165,30 +166,31 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;div class="alert alert-important alert-primary" role="alert"&gt;
-                    Important announcement
+                  &lt;div class="alert alert-important alert-primary alert-media align-items-center" role="alert"&gt;
+                    &lt;div class="alert-icon"&gt;&lt;i class="bi bi-megaphone"&gt;&lt;/i&gt;&lt;/div&gt;
+                    &lt;div class="alert-body"&gt;Important announcement message.&lt;/div&gt;
                   &lt;/div&gt;
 
-    // Minor Alerts
-    .col-lg-6
+    //- Minor (Compact) Alerts
+    .col-12.col-lg-6
       .card.h-100
+        .card-header
+          h5.card-title.mb-0 Minor Alerts
         .card-body
-          h5.card-title Minor Alerts
-          p.text-muted Compact messages using <code>.alert-minor</code> for less intrusive feedback.
-          .py-3
-            .alert.alert-minor.alert-secondary.alert-media.align-items-center(role='alert')
-              .alert-icon
-                i.bi.bi-info-circle
-              .alert-body Your session will expire in 5 minutes.
-            .alert.alert-minor.alert-outline-info.alert-media.align-items-center(role='alert')
-              .alert-icon
-                i.bi.bi-lightbulb
-              .alert-body New feature: Auto-save is now enabled.
-            .alert.alert-minor.alert-success.alert-media.align-items-center(role='alert')
-              .alert-icon
-                i.bi.bi-check2
-              .alert-body Changes synced.
-          .text-center
+          p.text-body-secondary.mb-3 Compact banners using <code>.alert-minor</code> for low-priority inline feedback.
+          .alert.alert-minor.alert-secondary.alert-media.align-items-center(role='alert')
+            .alert-icon
+              i.bi.bi-clock
+            .alert-body Your session will expire in 5 minutes.
+          .alert.alert-minor.alert-outline-info.alert-media.align-items-center(role='alert')
+            .alert-icon
+              i.bi.bi-cloud-check
+            .alert-body Auto-save is enabled for this workspace.
+          .alert.alert-minor.alert-success.alert-media.align-items-center.mb-0(role='alert')
+            .alert-icon
+              i.bi.bi-check2
+            .alert-body All changes synced.
+          .text-center.mt-3
             button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseMinor' aria-expanded='false')
               i.bi.bi-code-slash.me-1
               | View Code
@@ -197,9 +199,72 @@ block content
               button.copy-btn(type='button') Copy
               pre.language-html
                 code.language-html.
-                  &lt;div class="alert alert-minor alert-secondary" role="alert"&gt;
-                    Minor feedback message
+                  &lt;div class="alert alert-minor alert-secondary alert-media align-items-center" role="alert"&gt;
+                    &lt;div class="alert-icon"&gt;&lt;i class="bi bi-clock"&gt;&lt;/i&gt;&lt;/div&gt;
+                    &lt;div class="alert-body"&gt;Compact feedback message.&lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Detailed Alerts (Full Width)
+    .col-12
+      .card
+        .card-header
+          h5.card-title.mb-0 Alerts with Additional Content
+        .card-body
+          p.text-body-secondary.mb-3 Structure longer notices with <code>.alert-heading</code>, paragraphs, and dividers.
+          .row.g-3
+            .col-12.col-lg-6
+              .alert.alert-primary.alert-media.mb-0.h-100(role='alert')
+                .alert-icon
+                  i.bi.bi-info-circle
+                .alert-body
+                  h5.alert-heading Scheduled Maintenance
+                  p.mb-2 Planned database maintenance is scheduled for Saturday from 02:00 to 04:00 UTC.
+                  hr.my-2
+                  p.small.mb-0 Read-only dashboards will remain available during the window.
+            .col-12.col-lg-6
+              .alert.alert-success.alert-media.mb-0.h-100(role='alert')
+                .alert-icon
+                  i.bi.bi-check-circle
+                .alert-body
+                  h5.alert-heading Backup Completed
+                  p.mb-2 Full encrypted snapshot stored safely in regional backup storage.
+                  hr.my-2
+                  p.small.mb-0 Next automated backup runs tomorrow at 00:00 UTC.
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseDescription' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseDescription.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="alert alert-primary alert-media" role="alert"&gt;
+                    &lt;div class="alert-icon"&gt;&lt;i class="bi bi-info-circle"&gt;&lt;/i&gt;&lt;/div&gt;
+                    &lt;div class="alert-body"&gt;
+                      &lt;h5 class="alert-heading"&gt;Scheduled Maintenance&lt;/h5&gt;
+                      &lt;p class="mb-0"&gt;Detailed message text.&lt;/p&gt;
+                    &lt;/div&gt;
                   &lt;/div&gt;
 
 block scripts
   script(src=assets + "plugins/prismjs/prismjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", () => {
+      const placeholder = document.getElementById("liveAlertPlaceholder");
+      const triggerBtn = document.getElementById("liveAlertBtn");
+      if (!placeholder || !triggerBtn) return;
+
+      let count = 0;
+      triggerBtn.addEventListener("click", () => {
+        count += 1;
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = `
+          <div class="alert alert-primary alert-dismissible fade show" role="alert">
+            <strong>Notice #${count}.</strong> Dynamic alert triggered from JavaScript.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        `;
+        placeholder.appendChild(wrapper.firstElementChild);
+      });
+    });

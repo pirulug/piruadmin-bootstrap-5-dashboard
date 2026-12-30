@@ -4,9 +4,9 @@
 
 .avatar {
   --#{$prefix}avatar-size: 3rem;
-  --#{$prefix}avatar-font-size: 1.25rem; // Tamaño del icono/texto
+  --#{$prefix}avatar-font-size: 1.125rem;
   --#{$prefix}avatar-color: var(--#{$prefix}body-color);
-  --#{$prefix}avatar-bg: var(--#{$prefix}secondary-bg);
+  --#{$prefix}avatar-bg: var(--#{$prefix}tertiary-bg);
   --#{$prefix}avatar-border-radius: 50%;
   --#{$prefix}avatar-img-fit: cover;
   --#{$prefix}avatar-ring-color: var(--#{$prefix}body-bg);
@@ -31,28 +31,24 @@
   justify-content: center;
   position: relative;
   vertical-align: middle;
+  flex-shrink: 0;
+  margin: 0;
 
   width: var(--#{$prefix}avatar-size);
   height: var(--#{$prefix}avatar-size);
 
-  // El font-size controla el tamaño de los iconos
   font-size: var(--#{$prefix}avatar-font-size);
   font-weight: 600;
+  line-height: 1;
   color: var(--#{$prefix}avatar-color);
   background-color: var(--#{$prefix}avatar-bg);
 
   border-radius: var(--#{$prefix}avatar-border-radius);
-
-  // Borde interno sutil
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--#{$prefix}border-color-translucent);
 
   user-select: none;
-  transition: all 0.2s ease-in-out;
-  text-decoration: none; // Por si es un <a>
-
-  // ------------------------------
-  // Content & Icons Alignment
-  // ------------------------------
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
 
   // 1. Imágenes
   img {
@@ -63,29 +59,34 @@
     display: block;
   }
 
-  // 2. Iconos Generales (FontAwesome, Bootstrap Icons, Feather)
-  // La clave para el centrado es width/height: 1em y line-height: 1
-  i,
-  svg,
-  span,
-  .feather,
-  [class^="bi-"],
-  [class^="fa-"] {
+  // 2. Iconos (Bootstrap Icons, FontAwesome, Feather)
+  > i,
+  > svg,
+  > .feather,
+  > [class^="bi-"],
+  > [class^="fa-"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    width: 1em; // Ocupa exactamente el tamaño de la fuente definida
+    width: 1em;
     height: 1em;
-    line-height: 1; // Elimina espaciado vertical extra
-
+    line-height: 1;
     text-align: center;
     color: inherit;
   }
 
-  // Ajuste específico para Feather Icons (suelen ser SVGs con stroke)
+  // 3. Iniciales / texto
+  > span:not(.avatar-status):not(.avatar-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+
   .feather {
-    stroke-width: 2px; // Un poco más grueso para mejor visibilidad
+    stroke-width: 2px;
     width: var(--#{$prefix}avatar-font-size);
     height: var(--#{$prefix}avatar-font-size);
   }
@@ -106,35 +107,32 @@
 // Sizes
 // ------------------------------
 .avatar-xs {
-  @include avatar-size(1.5rem, 0.75rem);
+  @include avatar-size(1.5rem, 0.6875rem);
 }
 
 .avatar-sm {
-  @include avatar-size(2rem, 0.875rem);
+  @include avatar-size(2rem, 0.8125rem);
 }
 
 .avatar-lg {
-  @include avatar-size(4rem, 1.75rem);
+  @include avatar-size(4rem, 1.5rem);
 }
 
 .avatar-xl {
-  @include avatar-size(5rem, 2.5rem);
+  @include avatar-size(5rem, 1.875rem);
 }
 
 // ------------------------------
-// Status (Fixed Geometry)
+// Status Indicator
 // ------------------------------
 .avatar-status {
   position: absolute;
-  bottom: -5px;
-  right: -5px;
-  transform: translate(-15%, -15%); // Centra el punto en el borde del círculo
-
-  width: 28%;
-  height: 28%;
-  min-width: 8px;
-  min-height: 8px;
-
+  bottom: 0;
+  right: 0;
+  width: 26%;
+  height: 26%;
+  min-width: 9px;
+  min-height: 9px;
   border-radius: 50%;
   border: 2px solid var(--#{$prefix}avatar-ring-color);
   background-color: var(--#{$prefix}secondary);
@@ -142,22 +140,25 @@
 }
 
 // ------------------------------
-// Avatar Badge (Brand icons)
+// Avatar Badge (Brand / Action icons)
 // ------------------------------
 .avatar-badge {
   position: absolute;
-  bottom: -3px;
-  right: -3px;
-  width: 50%;
-  height: 50%;
-  display: flex;
+  bottom: -2px;
+  right: -2px;
+  width: 36%;
+  height: 36%;
+  min-width: 18px;
+  min-height: 18px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: $border-radius-sm;
-  background-color: $dark;
-  color: $white;
+  border-radius: var(--#{$prefix}border-radius-sm);
+  background-color: var(--#{$prefix}avatar-bg, #{$dark});
+  color: var(--#{$prefix}avatar-color, #{$white});
   border: 2px solid var(--#{$prefix}avatar-ring-color);
-  font-size: 0.6em;
+  font-size: 0.42em;
+  line-height: 1;
   z-index: 5;
 
   i,
@@ -173,12 +174,19 @@
 }
 
 // ------------------------------
-// Colors
+// Solid & Subtle Theme Colors
 // ------------------------------
 @each $color, $value in $theme-colors {
   .avatar-#{$color} {
     --#{$prefix}avatar-bg: #{$value};
     --#{$prefix}avatar-color: #{color-contrast($value)};
+    border-color: transparent;
+  }
+
+  .avatar-#{$color}-subtle {
+    --#{$prefix}avatar-bg: var(--#{$prefix}#{$color}-bg-subtle);
+    --#{$prefix}avatar-color: var(--#{$prefix}#{$color}-text-emphasis);
+    border-color: var(--#{$prefix}#{$color}-border-subtle);
   }
 }
 
@@ -187,6 +195,7 @@
   .avatar-#{$brand} {
     --#{$prefix}avatar-bg: #{$value};
     --#{$prefix}avatar-color: #fff;
+    border-color: transparent;
   }
 }
 
@@ -195,30 +204,19 @@
 // ------------------------------
 .avatar-group {
   display: inline-flex;
+  align-items: center;
   flex-wrap: nowrap;
 
   .avatar {
-    margin-right: -0.75rem;
     border: 2px solid var(--#{$prefix}avatar-ring-color);
+
+    &:not(:first-child) {
+      margin-left: -0.75rem;
+    }
 
     &:hover {
       z-index: 10;
-      transform: translateY(-3px);
-    }
-  }
-}
-
-// ------------------------------
-// Dark Mode
-// ------------------------------
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .avatar {
-      border-color: rgba(255, 255, 255, 0.1);
-
-      &:not([class*="avatar-"]) {
-        --#{$prefix}avatar-bg: var(--#{$prefix}tertiary-bg);
-      }
+      transform: translateY(-2px);
     }
   }
 }
