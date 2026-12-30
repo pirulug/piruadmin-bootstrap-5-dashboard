@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="author" content="Pirulug" />
+    <meta name="robots" content="index, follow" />
+    <!-- Theme Color-->
+    <meta name="theme-color" content="#e83283" />
+    <!-- Primary Meta Tags-->
+    <title>Horizontal Dashboard - Free Bootstrap 5 Admin Template | PiruAdmin</title>
+    <meta
+      name="title"
+      content="Horizontal Dashboard - Free Bootstrap 5 Admin Template | PiruAdmin"
+    />
+    <meta
+      name="description"
+      content="PiruAdmin horizontal layout dashboard. Modern, open-source Bootstrap 5 Admin Dashboard with flat UI, dark mode, and vanilla JS."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 5, admin dashboard, horizontal layout, admin template, flat ui, dark mode, vanilla js"
+    />
+    <link
+      rel="canonical"
+      href="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard-horizontal.html"
+    />
+    <!-- Open Graph / Facebook-->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard-horizontal.html"
+    />
+    <meta property="og:title" content="Horizontal Dashboard | PiruAdmin" />
+    <meta
+      property="og:description"
+      content="Modern Bootstrap 5 Admin Dashboard with Horizontal Layout and Dark Mode."
+    />
+    <meta
+      property="og:image"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png"
+    />
+    <!-- Twitter-->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:url"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard-horizontal.html"
+    />
+    <meta property="twitter:title" content="Horizontal Dashboard | PiruAdmin" />
+    <meta
+      property="twitter:description"
+      content="Modern Bootstrap 5 Admin Dashboard with Horizontal Layout and Dark Mode."
+    />
+    <meta
+      property="twitter:image"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png"
+    />
+    <meta property="twitter:creator" content="@pirulug" />
+    <!-- Favicon-->
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/img/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/img/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="./assets/img/favicon/site.webmanifest" />
+    <!-- Icons-->
+    <link rel="stylesheet" href="./assets/plugins/bootstrapicons/bootstrapicons.css" />
+    <!-- Css-->
+    <link rel="stylesheet" href="./assets/css/piruadmin-fonts.css" />
+    <link rel="stylesheet" href="./assets/css/piruadmin.css" />
+    <!-- Theme-->
+    <script>
+      (function () {
+        const storedTheme = localStorage.getItem('theme');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme =
+          !storedTheme || storedTheme === 'auto'
+            ? prefersDarkScheme
+              ? 'dark'
+              : 'light'
+            : storedTheme;
+        document.documentElement.setAttribute('data-bs-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="show" id="spinner" role="status" aria-live="polite" aria-label="Loading">
+      <div class="loader-wrapper">
+        <div class="loader-container">
+          <div class="loader-ring"></div>
+          <div class="loader-ring-inner"></div>
+          <div class="loader-logo">
+            <img src="./assets/img/logo.png" alt="PiruAdmin" width="38" height="38" />
+          </div>
+        </div>
+        <div class="loader-bar"><span class="loader-bar-fill"></span></div>
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+    <div class="wrapper wrapper-horizontal">
+      <div class="main">
+        <!-- Horizontal Header & Navigation-->
+        <header class="header-horizontal">
+          <nav class="navtop navtop-horizontal">
+            <div class="container-xxl d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  class="nav-horizontal-toggler d-lg-none"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#horizontalNavbar"
+                  aria-controls="horizontalNavbar"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <i class="bi bi-list fs-4"></i>
+                </button>
+                <a class="nav-horizontal-brand" href="./index.html">
+                  <span class="fw-bold">PiruAdmin</span>
+                </a>
+              </div>
+              <form class="d-none d-md-inline-block ms-3">
+                <div class="input-group input-group-navbar">
+                  <input
+                    class="form-control"
+                    type="text"
+                    placeholder="Search..."
+                    aria-label="Search"
+                  />
+                  <button class="btn" type="button" aria-label="Search">
+                    <i class="bi bi-search"></i>
+                  </button>
+                </div>
+              </form>
+              <ul class="navbar-nav navbar-align ms-auto">
+                <li class="nav-item d-none d-md-block">
+                  <a
+                    class="nav-icon"
+                    id="fullscreen-btn"
+                    href="#"
+                    title="Full Screen"
+                    aria-label="Full Screen"
+                  >
+                    <i class="bi bi-fullscreen"></i>
+                  </a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-icon dropdown-toggle dropdown-toggle-no-caret"
+                    id="bd-theme"
+                    type="button"
+                    aria-expanded="false"
+                    data-bs-toggle="dropdown"
+                    aria-label="Toggle theme (auto)"
+                  >
+                    <span class="theme-icon-active" id="bd-theme-icon"></span>
+                    <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+                    <li>
+                      <button
+                        class="dropdown-item d-flex align-items-center"
+                        type="button"
+                        data-bs-theme-value="light"
+                        aria-pressed="false"
+                      >
+                        <span class="theme-icon-active opacity-50 me-2" data-icon="sun"></span>
+                        Light
+                        <span class="pr-check ms-auto d-none"></span>
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        class="dropdown-item d-flex align-items-center"
+                        type="button"
+                        data-bs-theme-value="dark"
+                        aria-pressed="false"
+                      >
+                        <span class="theme-icon-active opacity-50 me-2" data-icon="moon"></span>
+                        Dark
+                        <span class="pr-check ms-auto d-none"></span>
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        class="dropdown-item d-flex align-items-center"
+                        type="button"
+                        data-bs-theme-value="auto"
+                        aria-pressed="true"
+                      >
+                        <span class="theme-icon-active opacity-50 me-2" data-icon="auto"></span>
+                        Auto
+                        <span class="pr-check ms-auto d-none"></span>
+                      </button>
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-icon dropdown-toggle dropdown-toggle-no-caret"
+                    id="alertsDropdown"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    aria-label="Notifications"
+                  >
+                    <i class="bi bi-bell"></i>
+                    <span class="indicator">4</span>
+                  </a>
+                  <div
+                    class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0"
+                    aria-labelledby="alertsDropdown"
+                  >
+                    <div class="dropdown-menu-header">4 New Notifications</div>
+                    <div class="list-group">
+                      <a class="list-group-item" href="#">
+                        <div class="row g-0 align-items-center">
+                          <div class="col-2">
+                            <i class="bi bi-exclamation-circle text-danger"></i>
+                          </div>
+                          <div class="col-10">
+                            <div>Update completed</div>
+                            <div class="text-muted small mt-1">
+                              Restart server 12 to complete the update.
+                            </div>
+                            <div class="text-muted small mt-1">30m ago</div>
+                          </div>
+                        </div>
+                      </a>
+                      <a class="list-group-item" href="#">
+                        <div class="row g-0 align-items-center">
+                          <div class="col-2"><i class="bi bi-bell text-warning"></i></div>
+                          <div class="col-10">
+                            <div>New release deployed</div>
+                            <div class="text-muted small mt-1">
+                              Horizontal layout is now live in v2.6.
+                            </div>
+                            <div class="text-muted small mt-1">2h ago</div>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                    <div class="dropdown-menu-footer">
+                      <a class="text-muted" href="#">Show all notifications</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-icon dropdown-toggle dropdown-toggle-no-caret"
+                    id="messagesDropdown"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    aria-label="Messages"
+                  >
+                    <i class="bi bi-chat-left-text"></i>
+                  </a>
+                  <div
+                    class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0"
+                    aria-labelledby="messagesDropdown"
+                  >
+                    <div class="dropdown-menu-header">
+                      <div class="position-relative">2 New Messages</div>
+                    </div>
+                    <div class="list-group">
+                      <a class="list-group-item" href="#">
+                        <div class="row g-0 align-items-center">
+                          <div class="col-2">
+                            <img
+                              class="avatar img-fluid rounded-circle"
+                              src="./assets/img/demos/avatar-2.jpg"
+                              alt="Vanessa Tucker"
+                            />
+                          </div>
+                          <div class="col-10 ps-2">
+                            <div>Vanessa Tucker</div>
+                            <div class="text-muted small mt-1">
+                              Ready to review the new horizontal navigation.
+                            </div>
+                            <div class="text-muted small mt-1">15m ago</div>
+                          </div>
+                        </div>
+                      </a>
+                      <a class="list-group-item" href="#">
+                        <div class="row g-0 align-items-center">
+                          <div class="col-2">
+                            <img
+                              class="avatar img-fluid rounded-circle"
+                              src="./assets/img/demos/avatar-3.jpg"
+                              alt="William Harris"
+                            />
+                          </div>
+                          <div class="col-10 ps-2">
+                            <div>William Harris</div>
+                            <div class="text-muted small mt-1">
+                              All 6 plugins are working great!
+                            </div>
+                            <div class="text-muted small mt-1">2h ago</div>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                    <div class="dropdown-menu-footer">
+                      <a class="text-muted" href="#">Show all messages</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="nav-item nav-item-user dropdown">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    id="user-profile"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                  >
+                    <img class="avatar" src="./assets/img/demos/avatar-1.jpg" alt="Pirulug" />
+                    <span class="d-none d-md-inline-block">Pirulug</span>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="./account/profile.html">
+                      <i class="bi bi-person me-1"></i>
+                      Profile
+                    </a>
+                    <a class="dropdown-item" href="./dashboard.html">
+                      <i class="bi bi-layout-sidebar me-1"></i>
+                      Vertical Layout
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="./account/settings.html">
+                      <i class="bi bi-gear me-1"></i>
+                      Settings &amp; Privacy
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="./auth/sign-in.html">
+                      <i class="bi bi-box-arrow-right me-1"></i>
+                      Log out
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <nav class="navbar navbar-expand-lg navmenu-horizontal">
+            <div class="container-xxl">
+              <div class="collapse navbar-collapse" id="horizontalNavbar">
+                <ul class="navbar-nav w-100 flex-wrap">
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle active"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="bi bi-sliders me-2"></i>
+                      <span>Dashboards</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./dashboard.html"
+                        >
+                          <span>
+                            <i class="me-2 bi bi-sliders"></i>
+                            Dashboard
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between active"
+                          href="./dashboard-horizontal.html"
+                        >
+                          <span>
+                            <i class="me-2 bi bi-layout-three-columns"></i>
+                            Horizontal
+                          </span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./dashboard-ecomerse.html"
+                        >
+                          <span>
+                            <i class="me-2 bi bi-cart3"></i>
+                            E-Commerce
+                          </span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./dashboard-crm.html"
+                        >
+                          <span>
+                            <i class="me-2 bi bi-person-workspace"></i>
+                            CRM
+                          </span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./dashboard-crypto.html"
+                        >
+                          <span>
+                            <i class="me-2 bi bi-currency-bitcoin"></i>
+                            Crypto
+                          </span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./dashboard-ia.html"
+                        >
+                          <span>
+                            <i class="me-2 bi bi-cpu"></i>
+                            AI Analytics
+                          </span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-file-earmark-fill"></i>
+                      <span>Pages</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/blank.html"
+                        >
+                          <span>Blank Page</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/timeline.html"
+                        >
+                          <span>Timeline</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/search.html"
+                        >
+                          <span>Search</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/prompts.html"
+                        >
+                          <span>Prompt Library</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/chat-ai.html"
+                        >
+                          <span>AI Chat</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/chat.html"
+                        >
+                          <span>Chat</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/pricing.html"
+                        >
+                          <span>Pricing</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/colors.html"
+                        >
+                          <span>Colors</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/typography.html"
+                        >
+                          <span>Typography</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <h6 class="dropdown-header">Users</h6>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/user-add.html"
+                        >
+                          <span>Add User</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/user-list.html"
+                        >
+                          <span>List User</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/user-view.html"
+                        >
+                          <span>View User</span>
+                        </a>
+                      </li>
+                      <li>
+                        <hr class="dropdown-divider" />
+                      </li>
+                      <li>
+                        <h6 class="dropdown-header">Projects</h6>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/project-list.html"
+                        >
+                          <span>Project List</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/project-details.html"
+                        >
+                          <span>Project Details</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/project-create.html"
+                        >
+                          <span>Create Project</span>
+                        </a>
+                      </li>
+                      <li>
+                        <hr class="dropdown-divider" />
+                      </li>
+                      <li>
+                        <h6 class="dropdown-header">Mail</h6>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/mail-inbox.html"
+                        >
+                          <span>Inbox</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/mail-compose.html"
+                        >
+                          <span>Compose</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/mail-read.html"
+                        >
+                          <span>Read Email</span>
+                        </a>
+                      </li>
+                      <li>
+                        <hr class="dropdown-divider" />
+                      </li>
+                      <li>
+                        <h6 class="dropdown-header">File Manager</h6>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/file-manager.html"
+                        >
+                          <span>All Files</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./pages/file-media.html"
+                        >
+                          <span>Media Files</span>
+                        </a>
+                      </li>
+                      <li>
+                        <hr class="dropdown-divider" />
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-people"></i>
+                      <span>Auth</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/sign-in.html"
+                        >
+                          <span>Sign In</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/sign-up.html"
+                        >
+                          <span>Sign Up</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/reset-password.html"
+                        >
+                          <span>Reset Password</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/recover-password.html"
+                        >
+                          <span>Recover Password</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/auth-lock.html"
+                        >
+                          <span>Lock Screen</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/2-step-verification.html"
+                        >
+                          <span>2-Step Verification</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/2-step-verification-code.html"
+                        >
+                          <span>2-Step Code</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./auth/2-step-verification-backup-codes.html"
+                        >
+                          <span>2-Step Backup Codes</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-person"></i>
+                      <span>Account</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./account/profile.html"
+                        >
+                          <span>Profile</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./account/settings.html"
+                        >
+                          <span>Settings</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-bug"></i>
+                      <span>Errors</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./error/404.html"
+                        >
+                          <span>404</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./error/500.html"
+                        >
+                          <span>500</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./error/maintenance.html"
+                        >
+                          <span>Maintenance</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-box"></i>
+                      <span>UI Elements</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/accordion.html"
+                        >
+                          <span>Accordion</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/scrollspy.html"
+                        >
+                          <span>Scrollspy</span>
+                          <span class="badge rounded-pill ms-2 bg-success">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/alerts.html"
+                        >
+                          <span>Alerts</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/badges.html"
+                        >
+                          <span>Badges</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/buttons.html"
+                        >
+                          <span>Buttons</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/cards.html"
+                        >
+                          <span>Cards</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/general.html"
+                        >
+                          <span>General UI</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/images.html"
+                        >
+                          <span>Images</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/tabs.html"
+                        >
+                          <span>Tabs</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./ui/avatar.html"
+                        >
+                          <span>Avatar</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-grid"></i>
+                      <span>Tables</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./tables/bootstrap.html"
+                        >
+                          <span>Table Bootstrap</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-file"></i>
+                      <span>Forms</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./forms/basic-inputs.html"
+                        >
+                          <span>Basic Inputs</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./forms/tagify.html"
+                        >
+                          <span>Tagify</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./forms/flatpickr.html"
+                        >
+                          <span>Flatpickr</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-pencil-square"></i>
+                      <span>Editors</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./editors/simplemde.html"
+                        >
+                          <span>SimpleMDE</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./editors/editor.html"
+                        >
+                          <span>Wysi Editor</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-cup-hot"></i>
+                      <span>Icons</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./icons/feather.html"
+                        >
+                          <span>Feather</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./icons/awesome.html"
+                        >
+                          <span>Font Awesome</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./icons/bootstrap.html"
+                        >
+                          <span>Bootstrap Icons</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./icons/flag-icons.html"
+                        >
+                          <span>Flag Icons</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a
+                      class="nav-link dropdown-toggle"
+                      href="#"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="me-2 bi bi-lightning"></i>
+                      <span>Plugins</span>
+                    </a>
+                    <ul class="dropdown-menu navmenu-dropdown-scroll">
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/sweetalert.html"
+                        >
+                          <span>SweetAlert 2</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/toastify.html"
+                        >
+                          <span>Toastify JS</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/charts.html"
+                        >
+                          <span>Charts</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/maps-google.html"
+                        >
+                          <span>Maps</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/lite-youtube.html"
+                        >
+                          <span>Lite YouTube</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/fullcalendar.html"
+                        >
+                          <span>FullCalendar</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/sortable.html"
+                        >
+                          <span>SortableJS</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/glightbox.html"
+                        >
+                          <span>GLightbox</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/imask.html"
+                        >
+                          <span>IMask.js</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/apexcharts.html"
+                        >
+                          <span>ApexCharts</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item d-flex align-items-center justify-content-between"
+                          href="./plugins/swiper.html"
+                        >
+                          <span>Swiper</span>
+                          <span class="badge rounded-pill ms-2 bg-primary">New</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </header>
+        <!-- Content-->
+        <main class="content">
+          <div class="container-xxl px-0">
+            <div class="mb-3">
+              <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2"
+              >
+                <h1 class="h3 mb-0">Horizontal Dashboard</h1>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="./dashboard.html">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Horizontal Dashboard</li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+            <div
+              class="bg-body p-3 rounded mb-3 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2"
+            >
+              <div>
+                <div class="fw-bold text-body">Horizontal Navigation Layout</div>
+                <div class="small text-body-secondary">
+                  Full-width workspace powered by top navigation bars — ideal for analytics, wide
+                  tables, and multi-column dashboards.
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a
+                  class="btn btn-sm btn-outline-secondary text-uppercase fw-bold text-nowrap"
+                  href="./dashboard.html"
+                >
+                  <i class="bi bi-layout-sidebar me-1"></i>
+                  Switch to Vertical
+                </a>
+                <a
+                  class="btn btn-sm btn-primary text-uppercase fw-bold text-nowrap"
+                  href="./plugins/fullcalendar.html"
+                >
+                  <i class="bi bi-calendar3 me-1"></i>
+                  Open Calendar
+                </a>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6 col-xl-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <div class="stat stat-primary"><i class="bi bi-currency-dollar"></i></div>
+                      </div>
+                      <div class="col text-end">
+                        <h6 class="card-title text-body-secondary mb-1">Total Revenue</h6>
+                        <h2 class="h3 fw-bold mb-1">$48,920</h2>
+                        <span class="small fw-semibold text-success">+14.2% vs last month</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <div class="stat stat-success"><i class="bi bi-people"></i></div>
+                      </div>
+                      <div class="col text-end">
+                        <h6 class="card-title text-body-secondary mb-1">Active Users</h6>
+                        <h2 class="h3 fw-bold mb-1">18,450</h2>
+                        <span class="small fw-semibold text-success">+8.6% vs last month</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <div class="stat stat-info"><i class="bi bi-graph-up-arrow"></i></div>
+                      </div>
+                      <div class="col text-end">
+                        <h6 class="card-title text-body-secondary mb-1">Conversion Rate</h6>
+                        <h2 class="h3 fw-bold mb-1">3.84%</h2>
+                        <span class="small fw-semibold text-info">+0.4% vs last month</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <div class="stat stat-danger"><i class="bi bi-life-preserver"></i></div>
+                      </div>
+                      <div class="col text-end">
+                        <h6 class="card-title text-body-secondary mb-1">Open Tickets</h6>
+                        <h2 class="h3 fw-bold mb-1">27</h2>
+                        <span class="small fw-semibold text-danger">-12.0% vs last month</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-lg-8 d-flex">
+                <div class="card flex-fill w-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">Revenue Overview</h5>
+                    <span class="badge bg-primary-subtle text-primary">Monthly</span>
+                  </div>
+                  <div class="card-body">
+                    <div style="position: relative; height: 300px">
+                      <canvas id="horizontal-chart-line"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-4 d-flex">
+                <div class="card flex-fill w-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">Traffic Channels</h5>
+                    <span class="badge bg-body-secondary text-body">Live</span>
+                  </div>
+                  <div class="card-body d-flex align-items-center">
+                    <div style="position: relative; height: 280px; width: 100%">
+                      <canvas id="horizontal-chart-doughnut"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-body p-3 rounded mb-3">
+              <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3"
+              >
+                <h5 class="mb-0">Recent Orders</h5>
+                <a
+                  class="btn btn-sm btn-outline-primary text-uppercase fw-bold text-nowrap"
+                  href="./dashboard-ecomerse.html"
+                >
+                  <i class="bi bi-arrow-right me-1"></i>
+                  View All Orders
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle table-sm m-0">
+                  <thead>
+                    <tr>
+                      <th class="ps-2 text-uppercase fw-bold text-nowrap">Customer</th>
+                      <th class="text-uppercase fw-bold text-nowrap">Order ID</th>
+                      <th class="text-uppercase fw-bold text-nowrap">Product</th>
+                      <th class="text-uppercase fw-bold text-nowrap">Amount</th>
+                      <th class="text-uppercase fw-bold text-nowrap">Status</th>
+                      <th class="text-end pe-3 text-uppercase fw-bold text-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ps-2">
+                        <div class="d-flex align-items-center">
+                          <img
+                            class="rounded-circle me-2"
+                            src="./assets/img/demos/avatar-2.jpg"
+                            alt="Vanessa Tucker"
+                            width="34"
+                            height="34"
+                            style="object-fit: cover"
+                          />
+                          <div>
+                            <div class="fw-bold text-body">Vanessa Tucker</div>
+                            <div class="small text-body-secondary">vanessa@example.com</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><code>#ORD-4821</code></td>
+                      <td>PiruAdmin Pro License</td>
+                      <td class="fw-semibold">$129.00</td>
+                      <td><span class="badge bg-success">Paid</span></td>
+                      <td class="text-end pe-3 text-nowrap">
+                        <div class="d-flex justify-content-end gap-1">
+                          <a
+                            class="btn btn-sm btn-outline-info text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-eye me-1"></i>
+                            View
+                          </a>
+                          <a
+                            class="btn btn-sm btn-outline-primary text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-pencil me-1"></i>
+                            Edit
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="ps-2">
+                        <div class="d-flex align-items-center">
+                          <img
+                            class="rounded-circle me-2"
+                            src="./assets/img/demos/avatar-3.jpg"
+                            alt="William Harris"
+                            width="34"
+                            height="34"
+                            style="object-fit: cover"
+                          />
+                          <div>
+                            <div class="fw-bold text-body">William Harris</div>
+                            <div class="small text-body-secondary">william@example.com</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><code>#ORD-4820</code></td>
+                      <td>Enterprise UI Kit</td>
+                      <td class="fw-semibold">$299.00</td>
+                      <td><span class="badge bg-warning text-dark">Pending</span></td>
+                      <td class="text-end pe-3 text-nowrap">
+                        <div class="d-flex justify-content-end gap-1">
+                          <a
+                            class="btn btn-sm btn-outline-info text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-eye me-1"></i>
+                            View
+                          </a>
+                          <a
+                            class="btn btn-sm btn-outline-primary text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-pencil me-1"></i>
+                            Edit
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="ps-2">
+                        <div class="d-flex align-items-center">
+                          <img
+                            class="rounded-circle me-2"
+                            src="./assets/img/demos/avatar-4.jpg"
+                            alt="Christina Mason"
+                            width="34"
+                            height="34"
+                            style="object-fit: cover"
+                          />
+                          <div>
+                            <div class="fw-bold text-body">Christina Mason</div>
+                            <div class="small text-body-secondary">christina@example.com</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><code>#ORD-4819</code></td>
+                      <td>Cloud Analytics Plan</td>
+                      <td class="fw-semibold">$89.00</td>
+                      <td><span class="badge bg-success">Paid</span></td>
+                      <td class="text-end pe-3 text-nowrap">
+                        <div class="d-flex justify-content-end gap-1">
+                          <a
+                            class="btn btn-sm btn-outline-info text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-eye me-1"></i>
+                            View
+                          </a>
+                          <a
+                            class="btn btn-sm btn-outline-primary text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-pencil me-1"></i>
+                            Edit
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="ps-2">
+                        <div class="d-flex align-items-center">
+                          <img
+                            class="rounded-circle me-2"
+                            src="./assets/img/demos/avatar-1.jpg"
+                            alt="Pirulug Dev"
+                            width="34"
+                            height="34"
+                            style="object-fit: cover"
+                          />
+                          <div>
+                            <div class="fw-bold text-body">Pirulug Dev</div>
+                            <div class="small text-body-secondary">pirulug@example.com</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><code>#ORD-4818</code></td>
+                      <td>Team Seat Add-on</td>
+                      <td class="fw-semibold">$49.00</td>
+                      <td><span class="badge bg-danger">Refunded</span></td>
+                      <td class="text-end pe-3 text-nowrap">
+                        <div class="d-flex justify-content-end gap-1">
+                          <a
+                            class="btn btn-sm btn-outline-info text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-eye me-1"></i>
+                            View
+                          </a>
+                          <a
+                            class="btn btn-sm btn-outline-primary text-uppercase fw-bold text-nowrap"
+                            href="#"
+                          >
+                            <i class="bi bi-pencil me-1"></i>
+                            Edit
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+        <!-- Footer-->
+        <footer class="footer">
+          <div class="container-fluid">
+            <div class="row text-muted g-2">
+              <div class="col-12 col-sm-6 text-center text-sm-start">
+                <p class="mb-0">
+                  <a class="text-muted" href="./index.html">
+                    &copy;&nbsp;
+                    <strong>PiruAdmin&nbsp;</strong>
+                  </a>
+                  All Right Reserved.
+                </p>
+              </div>
+              <div class="col-12 col-sm-6 text-center text-sm-end">
+                <p class="mb-0">
+                  Designed By&nbsp;
+                  <a class="text-muted" href="http://github.com/pirulug" target="_blank">Pirulug</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <!-- Back to top-->
+      <!-- Back to top-->
+      <a class="back-to-top" href="#">
+        <svg class="back-to-top-progress" width="50" height="50" viewBox="0 0 50 50">
+          <circle class="back-to-top-circle" cx="25" cy="25" r="22"></circle>
+          <circle class="back-to-top-progress-bar" cx="25" cy="25" r="22"></circle>
+        </svg>
+        <i class="bi bi-arrow-up-short"></i>
+      </a>
+    </div>
+    <!-- Js Bootstrap-->
+    <script src="./assets/js/piruadmin.js"></script>
+    <script src="./assets/plugins/chartjs/chartjs.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!window.Chart) return;
+
+        const lineCtx = document.getElementById('horizontal-chart-line');
+        if (lineCtx) {
+          new Chart(lineCtx, {
+            type: 'line',
+            data: {
+              labels: [
+                'Jan',
+                'Feb',
+                'Mar',
+                'Apr',
+                'May',
+                'Jun',
+                'Jul',
+                'Aug',
+                'Sep',
+                'Oct',
+                'Nov',
+                'Dec',
+              ],
+              datasets: [
+                {
+                  label: 'Revenue ($)',
+                  data: [2150, 2680, 2410, 3120, 3490, 3890, 4210, 4050, 4680, 5120, 5490, 6180],
+                  borderColor: '#ff0055',
+                  backgroundColor: 'rgba(255, 0, 85, 0.10)',
+                  fill: true,
+                  tension: 0.35,
+                },
+                {
+                  label: 'Expenses ($)',
+                  data: [1200, 1450, 1380, 1620, 1790, 1850, 2010, 1940, 2150, 2320, 2480, 2610],
+                  borderColor: '#0dcaf0',
+                  backgroundColor: 'rgba(13, 202, 240, 0.08)',
+                  fill: true,
+                  tension: 0.35,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'top' },
+              },
+            },
+          });
+        }
+
+        const doughCtx = document.getElementById('horizontal-chart-doughnut');
+        if (doughCtx) {
+          new Chart(doughCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Organic', 'Direct', 'Referral', 'Social'],
+              datasets: [
+                {
+                  data: [44, 26, 18, 12],
+                  backgroundColor: ['#ff0055', '#198754', '#0dcaf0', '#ffc107'],
+                  borderWidth: 0,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '68%',
+              plugins: {
+                legend: { position: 'bottom' },
+              },
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

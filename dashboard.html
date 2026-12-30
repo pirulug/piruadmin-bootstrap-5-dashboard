@@ -1,319 +1,1320 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
-    <meta name="author" content="Pirulug">
-    <meta name="robots" content="index, follow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="author" content="Pirulug" />
+    <meta name="robots" content="index, follow" />
     <!-- Theme Color-->
-    <meta name="theme-color" content="#e83283">
+    <meta name="theme-color" content="#e83283" />
     <!-- Primary Meta Tags-->
     <title>Dashboard - Free Bootstrap 5 Admin Template | PiruAdmin</title>
-    <meta name="title" content="Dashboard - Free Bootstrap 5 Admin Template | PiruAdmin">
-    <meta name="description" content="PiruAdmin is a modern, open-source Bootstrap 5 Admin Dashboard. Features flat UI, dark mode, 800+ components, and vanilla JS. Perfect for your next SaaS.">
-    <meta name="keywords" content="bootstrap 5, admin dashboard, admin template, flat ui, dark mode, vanilla js, open source, dashboard template, scss">
-    <link rel="canonical" href="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard.html">
+    <meta name="title" content="Dashboard - Free Bootstrap 5 Admin Template | PiruAdmin" />
+    <meta
+      name="description"
+      content="PiruAdmin is a modern, open-source Bootstrap 5 Admin Dashboard. Features flat UI, dark mode, 800+ components, and vanilla JS. Perfect for your next SaaS."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 5, admin dashboard, admin template, flat ui, dark mode, vanilla js, open source, dashboard template, scss"
+    />
+    <link
+      rel="canonical"
+      href="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard.html"
+    />
     <!-- Open Graph / Facebook-->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard.html">
-    <meta property="og:title" content="Dashboard | PiruAdmin">
-    <meta property="og:description" content="Download the best free Bootstrap 5 Admin Dashboard with a clean, flat design and dark mode support.">
-    <meta property="og:image" content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png">
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard.html"
+    />
+    <meta property="og:title" content="Dashboard | PiruAdmin" />
+    <meta
+      property="og:description"
+      content="Download the best free Bootstrap 5 Admin Dashboard with a clean, flat design and dark mode support."
+    />
+    <meta
+      property="og:image"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png"
+    />
     <!-- Twitter-->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard.html">
-    <meta property="twitter:title" content="Dashboard | PiruAdmin">
-    <meta property="twitter:description" content="Modern Bootstrap 5 Admin Dashboard. Flat design, no jQuery, ready for production.">
-    <meta property="twitter:image" content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png">
-    <meta property="twitter:creator" content="@pirulug">
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:url"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/dashboard.html"
+    />
+    <meta property="twitter:title" content="Dashboard | PiruAdmin" />
+    <meta
+      property="twitter:description"
+      content="Modern Bootstrap 5 Admin Dashboard. Flat design, no jQuery, ready for production."
+    />
+    <meta
+      property="twitter:image"
+      content="https://pirulug.github.io/piruadmin-bootstrap-5-dashboard/assets/img/background.png"
+    />
+    <meta property="twitter:creator" content="@pirulug" />
     <!-- Favicon-->
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="./assets/img/favicon/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/img/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/img/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="./assets/img/favicon/site.webmanifest" />
     <!-- Icons-->
-    <link rel="stylesheet" href="./assets/plugins/bootstrapicons/bootstrapicons.css">
+    <link rel="stylesheet" href="./assets/plugins/bootstrapicons/bootstrapicons.css" />
     <!-- Css-->
-    <link rel="stylesheet" href="./assets/css/piruadmin-fonts.css">
-    <link rel="stylesheet" href="./assets/css/piruadmin.css">
+    <link rel="stylesheet" href="./assets/css/piruadmin-fonts.css" />
+    <link rel="stylesheet" href="./assets/css/piruadmin.css" />
     <!-- Theme-->
     <script>
       (function () {
-        const storedTheme = localStorage.getItem("theme");
-        const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const theme = (!storedTheme || storedTheme === "auto") ? (prefersDarkScheme ? "dark" : "light") : storedTheme;
-        document.documentElement.setAttribute("data-bs-theme", theme);
+        const storedTheme = localStorage.getItem('theme');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme =
+          !storedTheme || storedTheme === 'auto'
+            ? prefersDarkScheme
+              ? 'dark'
+              : 'light'
+            : storedTheme;
+        document.documentElement.setAttribute('data-bs-theme', theme);
       })();
-      
     </script>
+    <style>
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
   </head>
   <body>
-    <!-- Loader-->
-    <div class="show position-fixed translate-middle w-100 vh-100 top-50 start-50" id="spinner">
-      <div class="loader-container">
-        <div class="loader-circle"></div>
-        <div class="loader-logo"><img src="./assets/img/logo.png" alt="Logo" width="40" height="40"></div>
+    <div class="show" id="spinner" role="status" aria-live="polite" aria-label="Loading">
+      <div class="loader-wrapper">
+        <div class="loader-container">
+          <div class="loader-ring"></div>
+          <div class="loader-ring-inner"></div>
+          <div class="loader-logo">
+            <img src="./assets/img/logo.png" alt="PiruAdmin" width="38" height="38" />
+          </div>
+        </div>
+        <div class="loader-bar"><span class="loader-bar-fill"></span></div>
+        <span class="visually-hidden">Loading...</span>
       </div>
     </div>
     <div class="wrapper">
       <nav class="sidebar js-sidebar" id="sidebar">
-        <div class="sidebar-content js-simplebar"><a class="sidebar-brand" href="./index.html"><span class="sidebar-brand-text align-middle">PiruAdmin</span></a><a class="sidebar-close js-sidebar-close" href="#"><i class="bi bi-x-lg"></i></a>
+        <div class="sidebar-content js-simplebar">
+          <a class="sidebar-brand" href="./index.html">
+            <span class="sidebar-brand-text align-middle">PiruAdmin</span>
+          </a>
+          <a class="sidebar-close js-sidebar-close" href="#"><i class="bi bi-x-lg"></i></a>
           <ul class="sidebar-nav">
-                  <li class="sidebar-item active"><a class="sidebar-link" href="./dashboard.html"><i class="align-middle bi bi-sliders"></i><span class="align-middle">Dashboard</span></a></li>
-                  <li class="sidebar-item"><a class="sidebar-link" href="./dashboard-ecomerse.html"><i class="align-middle bi bi-cart3"></i><span class="align-middle">E-Commerce</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                  <li class="sidebar-item"><a class="sidebar-link" href="./dashboard-crm.html"><i class="align-middle bi bi-person-workspace"></i><span class="align-middle">CRM</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                  <li class="sidebar-item"><a class="sidebar-link" href="./dashboard-crypto.html"><i class="align-middle bi bi-currency-bitcoin"></i><span class="align-middle">Crypto</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                  <li class="sidebar-item"><a class="sidebar-link" href="./dashboard-ia.html"><i class="align-middle bi bi-cpu"></i><span class="align-middle">AI Analytics</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                  <li class="sidebar-header">Pages</li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#pages" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-file-earmark-fill"></i><span class="align-middle">Pages</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="pages" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/blank.html"><span class="align-middle">Blank Page</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/timeline.html"><span class="align-middle">Timeline</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/search.html"><span class="align-middle">Search</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/prompts.html"><span class="align-middle">Prompt Library</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/chat-ai.html"><span class="align-middle">AI Chat</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/chat.html"><span class="align-middle">Chat</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/pricing.html"><span class="align-middle">Pricing</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/colors.html"><span class="align-middle">Colors</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./pages/typography.html"><span class="align-middle">Typography</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#pages-users" data-bs-toggle="collapse" aria-expanded="false"><span class="align-middle">Users</span></a>
-                              <ul class="sidebar-dropdown list-unstyled collapse" id="pages-users" data-bs-parent="#pages">
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/user-add.html"><span class="align-middle">Add User</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/user-list.html"><span class="align-middle">List User</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/user-view.html"><span class="align-middle">View User</span></a></li>
-                              </ul>
-                            </li>
-                            <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#pages-projects" data-bs-toggle="collapse" aria-expanded="false"><span class="align-middle">Projects</span></a>
-                              <ul class="sidebar-dropdown list-unstyled collapse" id="pages-projects" data-bs-parent="#pages">
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/project-list.html"><span class="align-middle">Project List</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/project-details.html"><span class="align-middle">Project Details</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/project-create.html"><span class="align-middle">Create Project</span></a></li>
-                              </ul>
-                            </li>
-                            <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#pages-mail" data-bs-toggle="collapse" aria-expanded="false"><span class="align-middle">Mail</span></a>
-                              <ul class="sidebar-dropdown list-unstyled collapse" id="pages-mail" data-bs-parent="#pages">
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/mail-inbox.html"><span class="align-middle">Inbox</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/mail-compose.html"><span class="align-middle">Compose</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/mail-read.html"><span class="align-middle">Read Email</span></a></li>
-                              </ul>
-                            </li>
-                            <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#pages-file-manager" data-bs-toggle="collapse" aria-expanded="false"><span class="align-middle">File Manager</span></a>
-                              <ul class="sidebar-dropdown list-unstyled collapse" id="pages-file-manager" data-bs-parent="#pages">
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/file-manager.html"><span class="align-middle">All Files</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="./pages/file-media.html"><span class="align-middle">Media Files</span></a></li>
-                              </ul>
-                            </li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#auth" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-people"></i><span class="align-middle">Auth</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="auth" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/sign-in.html"><span class="align-middle">Sign In</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/sign-up.html"><span class="align-middle">Sign Up</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/reset-password.html"><span class="align-middle">Reset Password</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/recover-password.html"><span class="align-middle">Recover Password</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/auth-lock.html"><span class="align-middle">Lock Screen</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/2-step-verification.html"><span class="align-middle">2-Step Verification</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/2-step-verification-code.html"><span class="align-middle">2-Step Code</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./auth/2-step-verification-backup-codes.html"><span class="align-middle">2-Step Backup Codes</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#account" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-person"></i><span class="align-middle">Account</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="account" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./account/profile.html"><span class="align-middle">Profile</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./account/settings.html"><span class="align-middle">Settings</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#errors" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-bug"></i><span class="align-middle">Errors</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="errors" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./error/404.html"><span class="align-middle">404</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./error/500.html"><span class="align-middle">500</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./error/maintenance.html"><span class="align-middle">Maintenance</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-header">Tools &amp; Components</li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#ui-elements" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-box"></i><span class="align-middle">UI Elements</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="ui-elements" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/accordion.html"><span class="align-middle">Accordion</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/scrollspy.html"><span class="align-middle">Scrollspy</span><span class="sidebar-badge badge rounded-pill bg-success">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/alerts.html"><span class="align-middle">Alerts</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/badges.html"><span class="align-middle">Badges</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/buttons.html"><span class="align-middle">Buttons</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/cards.html"><span class="align-middle">Cards</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/general.html"><span class="align-middle">General UI</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/images.html"><span class="align-middle">Images</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/tabs.html"><span class="align-middle">Tabs</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./ui/avatar.html"><span class="align-middle">Avatar</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#tables" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-grid"></i><span class="align-middle">Tables</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="tables" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./tables/bootstrap.html"><span class="align-middle">Table Bootstrap</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#forms" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-file"></i><span class="align-middle">Forms</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="forms" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./forms/basic-inputs.html"><span class="align-middle">Basic Inputs</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./forms/tagify.html"><span class="align-middle">Tagify</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./forms/flatpickr.html"><span class="align-middle">Flatpickr</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#editors" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-pencil-square"></i><span class="align-middle">Editors</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="editors" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./editors/simplemde.html"><span class="align-middle">SimpleMDE</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./editors/editor.html"><span class="align-middle">Wysi Editor</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#icons" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-cup-hot"></i><span class="align-middle">Icons</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="icons" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./icons/feather.html"><span class="align-middle">Feather</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./icons/awesome.html"><span class="align-middle">Font Awesome</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./icons/bootstrap.html"><span class="align-middle">Bootstrap Icons</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./icons/flag-icons.html"><span class="align-middle">Flag Icons</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#plugins" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-lightning"></i><span class="align-middle">Plugins</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="plugins" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/sweetalert.html"><span class="align-middle">SweetAlert 2</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/toastify.html"><span class="align-middle">Toastify JS</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/charts.html"><span class="align-middle">Charts</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/maps-google.html"><span class="align-middle">Maps</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/lite-youtube.html"><span class="align-middle">Lite YouTube</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/fullcalendar.html"><span class="align-middle">FullCalendar</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/sortable.html"><span class="align-middle">SortableJS</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/glightbox.html"><span class="align-middle">GLightbox</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/imask.html"><span class="align-middle">IMask.js</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/apexcharts.html"><span class="align-middle">ApexCharts</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="./plugins/swiper.html"><span class="align-middle">Swiper</span><span class="sidebar-badge badge rounded-pill bg-primary">New</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-header">MULTI LEVEL EXAMPLE</li>
-                  <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle bi bi-circle-fill"></i><span class="align-middle">Level 1</span></a></li>
-                  <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#multilevel" data-bs-toggle="collapse" aria-expanded="false"><i class="align-middle bi bi-circle-fill"></i><span class="align-middle">Level 1</span></a>
-                    <ul class="sidebar-dropdown list-unstyled collapse" id="multilevel" data-bs-parent="#sidebar">
-                            <li class="sidebar-item"><a class="sidebar-link" href="#"><span class="align-middle">Level 2</span></a></li>
-                            <li class="sidebar-item"><a class="sidebar-link collapsed" data-bs-target="#multilevel-sub" data-bs-toggle="collapse" aria-expanded="false"><span class="align-middle">Level 2</span></a>
-                              <ul class="sidebar-dropdown list-unstyled collapse" id="multilevel-sub" data-bs-parent="#multilevel">
-                                      <li class="sidebar-item"><a class="sidebar-link" href="#"><span class="align-middle">Level 3</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="#"><span class="align-middle">Level 3</span></a></li>
-                                      <li class="sidebar-item"><a class="sidebar-link" href="#"><span class="align-middle">Level 3</span></a></li>
-                              </ul>
-                            </li>
-                            <li class="sidebar-item"><a class="sidebar-link" href="#"><span class="align-middle">Level 2</span></a></li>
-                    </ul>
-                  </li>
-                  <li class="sidebar-item"><a class="sidebar-link" href="#"><i class="align-middle bi bi-circle-fill"></i><span class="align-middle">Level 1</span></a></li>
+            <li class="sidebar-item active">
+              <a class="sidebar-link" href="./dashboard.html">
+                <i class="align-middle bi bi-sliders"></i>
+                <span class="align-middle">Dashboard</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./dashboard-horizontal.html">
+                <i class="align-middle bi bi-layout-three-columns"></i>
+                <span class="align-middle">Horizontal</span>
+                <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./dashboard-ecomerse.html">
+                <i class="align-middle bi bi-cart3"></i>
+                <span class="align-middle">E-Commerce</span>
+                <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./dashboard-crm.html">
+                <i class="align-middle bi bi-person-workspace"></i>
+                <span class="align-middle">CRM</span>
+                <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./dashboard-crypto.html">
+                <i class="align-middle bi bi-currency-bitcoin"></i>
+                <span class="align-middle">Crypto</span>
+                <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./dashboard-ia.html">
+                <i class="align-middle bi bi-cpu"></i>
+                <span class="align-middle">AI Analytics</span>
+                <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+              </a>
+            </li>
+            <li class="sidebar-header">Pages</li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#pages"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-file-earmark-fill"></i>
+                <span class="align-middle">Pages</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="pages"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/blank.html">
+                    <span class="align-middle">Blank Page</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/timeline.html">
+                    <span class="align-middle">Timeline</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/search.html">
+                    <span class="align-middle">Search</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/prompts.html">
+                    <span class="align-middle">Prompt Library</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/chat-ai.html">
+                    <span class="align-middle">AI Chat</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/chat.html">
+                    <span class="align-middle">Chat</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/pricing.html">
+                    <span class="align-middle">Pricing</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/colors.html">
+                    <span class="align-middle">Colors</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./pages/typography.html">
+                    <span class="align-middle">Typography</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a
+                    class="sidebar-link collapsed"
+                    data-bs-target="#pages-users"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                  >
+                    <span class="align-middle">Users</span>
+                  </a>
+                  <ul
+                    class="sidebar-dropdown list-unstyled collapse"
+                    id="pages-users"
+                    data-bs-parent="#pages"
+                  >
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/user-add.html">
+                        <span class="align-middle">Add User</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/user-list.html">
+                        <span class="align-middle">List User</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/user-view.html">
+                        <span class="align-middle">View User</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="sidebar-item">
+                  <a
+                    class="sidebar-link collapsed"
+                    data-bs-target="#pages-projects"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                  >
+                    <span class="align-middle">Projects</span>
+                  </a>
+                  <ul
+                    class="sidebar-dropdown list-unstyled collapse"
+                    id="pages-projects"
+                    data-bs-parent="#pages"
+                  >
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/project-list.html">
+                        <span class="align-middle">Project List</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/project-details.html">
+                        <span class="align-middle">Project Details</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/project-create.html">
+                        <span class="align-middle">Create Project</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="sidebar-item">
+                  <a
+                    class="sidebar-link collapsed"
+                    data-bs-target="#pages-mail"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                  >
+                    <span class="align-middle">Mail</span>
+                  </a>
+                  <ul
+                    class="sidebar-dropdown list-unstyled collapse"
+                    id="pages-mail"
+                    data-bs-parent="#pages"
+                  >
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/mail-inbox.html">
+                        <span class="align-middle">Inbox</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/mail-compose.html">
+                        <span class="align-middle">Compose</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/mail-read.html">
+                        <span class="align-middle">Read Email</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="sidebar-item">
+                  <a
+                    class="sidebar-link collapsed"
+                    data-bs-target="#pages-file-manager"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                  >
+                    <span class="align-middle">File Manager</span>
+                  </a>
+                  <ul
+                    class="sidebar-dropdown list-unstyled collapse"
+                    id="pages-file-manager"
+                    data-bs-parent="#pages"
+                  >
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/file-manager.html">
+                        <span class="align-middle">All Files</span>
+                      </a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="./pages/file-media.html">
+                        <span class="align-middle">Media Files</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#auth"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-people"></i>
+                <span class="align-middle">Auth</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="auth"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/sign-in.html">
+                    <span class="align-middle">Sign In</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/sign-up.html">
+                    <span class="align-middle">Sign Up</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/reset-password.html">
+                    <span class="align-middle">Reset Password</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/recover-password.html">
+                    <span class="align-middle">Recover Password</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/auth-lock.html">
+                    <span class="align-middle">Lock Screen</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/2-step-verification.html">
+                    <span class="align-middle">2-Step Verification</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/2-step-verification-code.html">
+                    <span class="align-middle">2-Step Code</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./auth/2-step-verification-backup-codes.html">
+                    <span class="align-middle">2-Step Backup Codes</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#account"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-person"></i>
+                <span class="align-middle">Account</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="account"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./account/profile.html">
+                    <span class="align-middle">Profile</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./account/settings.html">
+                    <span class="align-middle">Settings</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#errors"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-bug"></i>
+                <span class="align-middle">Errors</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="errors"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./error/404.html">
+                    <span class="align-middle">404</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./error/500.html">
+                    <span class="align-middle">500</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./error/maintenance.html">
+                    <span class="align-middle">Maintenance</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-header">Tools &amp; Components</li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#ui-elements"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-box"></i>
+                <span class="align-middle">UI Elements</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="ui-elements"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/accordion.html">
+                    <span class="align-middle">Accordion</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/scrollspy.html">
+                    <span class="align-middle">Scrollspy</span>
+                    <span class="sidebar-badge badge rounded-pill bg-success">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/alerts.html">
+                    <span class="align-middle">Alerts</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/badges.html">
+                    <span class="align-middle">Badges</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/buttons.html">
+                    <span class="align-middle">Buttons</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/cards.html">
+                    <span class="align-middle">Cards</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/general.html">
+                    <span class="align-middle">General UI</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/images.html">
+                    <span class="align-middle">Images</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/tabs.html">
+                    <span class="align-middle">Tabs</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./ui/avatar.html">
+                    <span class="align-middle">Avatar</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#tables"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-grid"></i>
+                <span class="align-middle">Tables</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="tables"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./tables/bootstrap.html">
+                    <span class="align-middle">Table Bootstrap</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#forms"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-file"></i>
+                <span class="align-middle">Forms</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="forms"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./forms/basic-inputs.html">
+                    <span class="align-middle">Basic Inputs</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./forms/tagify.html">
+                    <span class="align-middle">Tagify</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./forms/flatpickr.html">
+                    <span class="align-middle">Flatpickr</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#editors"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-pencil-square"></i>
+                <span class="align-middle">Editors</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="editors"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./editors/simplemde.html">
+                    <span class="align-middle">SimpleMDE</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./editors/editor.html">
+                    <span class="align-middle">Wysi Editor</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#icons"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-cup-hot"></i>
+                <span class="align-middle">Icons</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="icons"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./icons/feather.html">
+                    <span class="align-middle">Feather</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./icons/awesome.html">
+                    <span class="align-middle">Font Awesome</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./icons/bootstrap.html">
+                    <span class="align-middle">Bootstrap Icons</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./icons/flag-icons.html">
+                    <span class="align-middle">Flag Icons</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#plugins"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-lightning"></i>
+                <span class="align-middle">Plugins</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="plugins"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/sweetalert.html">
+                    <span class="align-middle">SweetAlert 2</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/toastify.html">
+                    <span class="align-middle">Toastify JS</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/charts.html">
+                    <span class="align-middle">Charts</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/maps-google.html">
+                    <span class="align-middle">Maps</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/lite-youtube.html">
+                    <span class="align-middle">Lite YouTube</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/fullcalendar.html">
+                    <span class="align-middle">FullCalendar</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/sortable.html">
+                    <span class="align-middle">SortableJS</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/glightbox.html">
+                    <span class="align-middle">GLightbox</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/imask.html">
+                    <span class="align-middle">IMask.js</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/apexcharts.html">
+                    <span class="align-middle">ApexCharts</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./plugins/swiper.html">
+                    <span class="align-middle">Swiper</span>
+                    <span class="sidebar-badge badge rounded-pill bg-primary">New</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-header">MULTI LEVEL EXAMPLE</li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#">
+                <i class="align-middle bi bi-circle-fill"></i>
+                <span class="align-middle">Level 1</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a
+                class="sidebar-link collapsed"
+                data-bs-target="#multilevel"
+                data-bs-toggle="collapse"
+                aria-expanded="false"
+              >
+                <i class="align-middle bi bi-circle-fill"></i>
+                <span class="align-middle">Level 1</span>
+              </a>
+              <ul
+                class="sidebar-dropdown list-unstyled collapse"
+                id="multilevel"
+                data-bs-parent="#sidebar"
+              >
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="#"><span class="align-middle">Level 2</span></a>
+                </li>
+                <li class="sidebar-item">
+                  <a
+                    class="sidebar-link collapsed"
+                    data-bs-target="#multilevel-sub"
+                    data-bs-toggle="collapse"
+                    aria-expanded="false"
+                  >
+                    <span class="align-middle">Level 2</span>
+                  </a>
+                  <ul
+                    class="sidebar-dropdown list-unstyled collapse"
+                    id="multilevel-sub"
+                    data-bs-parent="#multilevel"
+                  >
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="#"><span class="align-middle">Level 3</span></a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="#"><span class="align-middle">Level 3</span></a>
+                    </li>
+                    <li class="sidebar-item">
+                      <a class="sidebar-link" href="#"><span class="align-middle">Level 3</span></a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="#"><span class="align-middle">Level 2</span></a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#">
+                <i class="align-middle bi bi-circle-fill"></i>
+                <span class="align-middle">Level 1</span>
+              </a>
+            </li>
           </ul>
         </div>
       </nav>
       <div class="sidebar-backdrop"></div>
       <div class="main">
         <!-- NavBar-->
-        <nav class="navtop"><a class="sidebar-toggle js-sidebar-toggle"><i class="hamburger align-self-center"></i></a>
-          <form class="d-none d-sm-inline-block ms-3">
-            <div class="input-group input-group-navbar">
-              <input class="form-control" type="text" placeholder="Search..." aria-label="Search">
-              <button class="btn" type="button"><i class="bi bi-search"></i></button>
+        <nav class="navtop">
+          <button
+            class="sidebar-toggle js-sidebar-toggle"
+            type="button"
+            aria-label="Toggle sidebar"
+            aria-expanded="true"
+            title="Toggle sidebar"
+          >
+            <i class="bi bi-layout-sidebar-inset sidebar-toggle-icon-open"></i>
+            <i class="bi bi-layout-sidebar sidebar-toggle-icon-closed"></i>
+          </button>
+          <div class="navtop-search d-none d-sm-block ms-2">
+            <form role="search" action="./pages/search.html" method="GET" autocomplete="off">
+              <div class="input-group input-group-navbar">
+                <span class="input-group-text navtop-search-icon">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input
+                  class="form-control navtop-search-input"
+                  type="search"
+                  name="q"
+                  placeholder="Search pages..."
+                  aria-label="Search pages"
+                />
+                <button
+                  class="btn navtop-search-clear d-none"
+                  type="button"
+                  aria-label="Clear search"
+                >
+                  <i class="bi bi-x-lg"></i>
+                </button>
+                <kbd class="navtop-search-kbd">Ctrl K</kbd>
+              </div>
+            </form>
+            <div class="navtop-search-results">
+              <div class="navtop-search-list"></div>
+              <div class="navtop-search-footer">
+                <a
+                  class="small text-decoration-none text-body-secondary"
+                  href="./pages/search.html"
+                >
+                  Open full search
+                </a>
+              </div>
             </div>
-          </form>
+          </div>
+          <div class="navtop-megamenu dropdown d-none d-lg-block ms-2">
+            <button
+              class="btn navtop-megamenu-toggle dropdown-toggle"
+              id="megaMenuDropdown"
+              type="button"
+              data-bs-toggle="dropdown"
+              data-bs-auto-close="outside"
+              aria-expanded="false"
+            >
+              <i class="bi bi-grid me-1"></i>
+              <span>Mega Menu</span>
+            </button>
+            <div class="dropdown-menu navtop-megamenu-panel p-0" aria-labelledby="megaMenuDropdown">
+              <div class="p-3">
+                <div class="row g-3">
+                  <div class="col-4">
+                    <div class="navtop-megamenu-heading">Dashboards</div>
+                    <a class="dropdown-item" href="./dashboard.html">
+                      <i class="bi bi-speedometer2 me-2"></i>
+                      Analytics
+                    </a>
+                    <a class="dropdown-item" href="./dashboard-ecomerse.html">
+                      <i class="bi bi-bag me-2"></i>
+                      E-Commerce
+                    </a>
+                    <a class="dropdown-item" href="./dashboard-crm.html">
+                      <i class="bi bi-people me-2"></i>
+                      CRM
+                    </a>
+                    <a class="dropdown-item" href="./dashboard-crypto.html">
+                      <i class="bi bi-currency-bitcoin me-2"></i>
+                      Crypto
+                    </a>
+                    <a class="dropdown-item" href="./dashboard-ia.html">
+                      <i class="bi bi-cpu me-2"></i>
+                      AI Analytics
+                    </a>
+                    <a class="dropdown-item" href="./dashboard-horizontal.html">
+                      <i class="bi bi-layout-split me-2"></i>
+                      Horizontal Layout
+                    </a>
+                  </div>
+                  <div class="col-4">
+                    <div class="navtop-megamenu-heading">UI &amp; Icons</div>
+                    <a class="dropdown-item" href="./ui/buttons.html">
+                      <i class="bi bi-hand-index me-2"></i>
+                      Buttons
+                    </a>
+                    <a class="dropdown-item" href="./ui/cards.html">
+                      <i class="bi bi-card-heading me-2"></i>
+                      Cards
+                    </a>
+                    <a class="dropdown-item" href="./ui/alerts.html">
+                      <i class="bi bi-exclamation-triangle me-2"></i>
+                      Alerts
+                    </a>
+                    <a class="dropdown-item" href="./tables/bootstrap.html">
+                      <i class="bi bi-table me-2"></i>
+                      Tables
+                    </a>
+                    <a class="dropdown-item" href="./icons/bootstrap.html">
+                      <i class="bi bi-bootstrap me-2"></i>
+                      Bootstrap Icons
+                    </a>
+                    <a class="dropdown-item" href="./icons/feather.html">
+                      <i class="bi bi-feather me-2"></i>
+                      Feather Icons
+                    </a>
+                  </div>
+                  <div class="col-4">
+                    <div class="navtop-megamenu-heading">Apps &amp; Plugins</div>
+                    <a class="dropdown-item" href="./plugins/fullcalendar.html">
+                      <i class="bi bi-calendar3 me-2"></i>
+                      FullCalendar
+                    </a>
+                    <a class="dropdown-item" href="./plugins/apexcharts.html">
+                      <i class="bi bi-graph-up me-2"></i>
+                      ApexCharts
+                    </a>
+                    <a class="dropdown-item" href="./plugins/swiper.html">
+                      <i class="bi bi-collection-play me-2"></i>
+                      Swiper
+                    </a>
+                    <a class="dropdown-item" href="./plugins/lite-youtube.html">
+                      <i class="bi bi-youtube me-2"></i>
+                      Lite YouTube
+                    </a>
+                    <a class="dropdown-item" href="./pages/chat-ai.html">
+                      <i class="bi bi-chat-dots me-2"></i>
+                      AI Chat
+                    </a>
+                    <a class="dropdown-item" href="./pages/prompts.html">
+                      <i class="bi bi-terminal me-2"></i>
+                      Prompt Library
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="navtop-megamenu-footer border-top bg-body-tertiary px-3 py-2 d-flex align-items-center justify-content-between"
+              >
+                <div class="d-flex align-items-center gap-3">
+                  <a
+                    class="small text-decoration-none text-body-secondary"
+                    href="./pages/file-manager.html"
+                  >
+                    <i class="bi bi-folder2 me-1"></i>
+                    File Manager
+                  </a>
+                  <a
+                    class="small text-decoration-none text-body-secondary"
+                    href="./pages/user-list.html"
+                  >
+                    <i class="bi bi-person-lines-fill me-1"></i>
+                    Users
+                  </a>
+                  <a
+                    class="small text-decoration-none text-body-secondary"
+                    href="./account/settings.html"
+                  >
+                    <i class="bi bi-gear me-1"></i>
+                    Settings
+                  </a>
+                </div>
+                <a class="small fw-semibold text-decoration-none" href="./pages/pricing.html">
+                  Pricing Plans
+                </a>
+              </div>
+            </div>
+          </div>
           <div class="navbar-collapse collapse">
-            <ul class="navbar-nav navbar-align">
-              <li class="nav-item d-none d-md-block"><a class="nav-icon" id="fullscreen-btn" href="#" title="Full Screen"><i class="bi bi-fullscreen"></i></a></li>
-              <li class="nav-item dropdown"><a class="nav-icon dropdown-toggle dropdown-toggle-no-caret" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)"><span class="theme-icon-active" id="bd-theme-icon"></span><span class="visually-hidden" id="bd-theme-text">Toggle theme</span></a>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+            <ul class="navbar-nav navbar-align gap-1">
+              <li class="nav-item d-sm-none">
+                <a class="nav-icon" href="./pages/search.html" title="Search" aria-label="Search">
+                  <i class="bi bi-search"></i>
+                </a>
+              </li>
+              <li class="nav-item d-none d-md-block">
+                <a
+                  class="nav-icon"
+                  id="fullscreen-btn"
+                  href="#"
+                  role="button"
+                  title="Full Screen"
+                  aria-label="Toggle Full Screen"
+                >
+                  <i class="bi bi-fullscreen"></i>
+                </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-icon dropdown-toggle dropdown-toggle-no-caret"
+                  id="bd-theme"
+                  href="#"
+                  role="button"
+                  aria-expanded="false"
+                  data-bs-toggle="dropdown"
+                  aria-label="Toggle theme (auto)"
+                  title="Theme"
+                >
+                  <span class="theme-icon-active" id="bd-theme-icon"></span>
+                  <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end p-1" aria-labelledby="bd-theme-text">
                   <li>
-                    <button class="dropdown-item d-flex align-items-center" type="button" data-bs-theme-value="light" aria-pressed="false"><span class="theme-icon-active opacity-50 me-2" data-icon="sun"></span>Light<span class="pr-check ms-auto d-none"></span></button>
+                    <button
+                      class="dropdown-item d-flex align-items-center"
+                      type="button"
+                      data-bs-theme-value="light"
+                      aria-pressed="false"
+                    >
+                      <span class="theme-icon-active opacity-50 me-2" data-icon="sun"></span>
+                      Light
+                      <span class="pr-check ms-auto d-none"></span>
+                    </button>
                   </li>
                   <li>
-                    <button class="dropdown-item d-flex align-items-center" type="button" data-bs-theme-value="dark" aria-pressed="false"><span class="theme-icon-active opacity-50 me-2" data-icon="moon"></span>Dark<span class="pr-check ms-auto d-none"></span></button>
+                    <button
+                      class="dropdown-item d-flex align-items-center"
+                      type="button"
+                      data-bs-theme-value="dark"
+                      aria-pressed="false"
+                    >
+                      <span class="theme-icon-active opacity-50 me-2" data-icon="moon"></span>
+                      Dark
+                      <span class="pr-check ms-auto d-none"></span>
+                    </button>
                   </li>
                   <li>
-                    <button class="dropdown-item d-flex align-items-center" type="button" data-bs-theme-value="auto" aria-pressed="true"><span class="theme-icon-active opacity-50 me-2" data-icon="auto"></span>Auto<span class="pr-check ms-auto d-none"></span></button>
+                    <button
+                      class="dropdown-item d-flex align-items-center"
+                      type="button"
+                      data-bs-theme-value="auto"
+                      aria-pressed="true"
+                    >
+                      <span class="theme-icon-active opacity-50 me-2" data-icon="auto"></span>
+                      Auto
+                      <span class="pr-check ms-auto d-none"></span>
+                    </button>
                   </li>
                 </ul>
               </li>
-              <li class="nav-item dropdown"><a class="nav-icon dropdown-toggle dropdown-toggle-no-caret" id="alertsDropdown" href="#" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="indicator">4</span></a>
-                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0" aria-labelledby="alertsDropdown">
-                  <div class="dropdown-menu-header">4 New Notifications</div>
-                  <div class="list-group"><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><i class="bi bi-exclamation-circle text-danger"></i></div>
-                        <div class="col-10">
-                          <div>Update completed</div>
-                          <div class="text-muted small mt-1">Restart server 12 to complete the update.</div>
-                          <div class="text-muted small mt-1">30m ago</div>
-                        </div>
-                      </div></a><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><i class="bi bi-bell text-warning"></i></div>
-                        <div class="col-10">
-                          <div>Lorem ipsum</div>
-                          <div class="text-muted small mt-1">Aliquam ex eros, imperdiet vulputate hendrerit et.</div>
-                          <div class="text-muted small mt-1">2h ago</div>
-                        </div>
-                      </div></a><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><i class="bi bi-house text-primary"></i></div>
-                        <div class="col-10">
-                          <div>Login from 192.186.1.8</div>
-                          <div class="text-muted small mt-1">5h ago</div>
-                        </div>
-                      </div></a><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><i class="bi bi-person-plus text-success"></i></div>
-                        <div class="col-10">
-                          <div>New connection</div>
-                          <div class="text-muted small mt-1">Christina accepted your request.</div>
-                          <div class="text-muted small mt-1">14h ago</div>
-                        </div>
-                      </div></a></div>
-                  <div class="dropdown-menu-footer"><a class="text-muted" href="#">Show all notifications</a></div>
-                </div>
-              </li>
-              <li class="nav-item dropdown"><a class="nav-icon dropdown-toggle dropdown-toggle-no-caret" id="messagesDropdown" href="#" data-bs-toggle="dropdown"><i class="bi bi-chat-left-text"></i></a>
-                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end py-0" aria-labelledby="messagesDropdown">
-                  <div class="dropdown-menu-header">
-                    <div class="position-relative">4 New Messages</div>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-icon dropdown-toggle dropdown-toggle-no-caret"
+                  id="alertsDropdown"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                  title="Notifications"
+                >
+                  <i class="bi bi-bell"></i>
+                  <span class="indicator">4</span>
+                </a>
+                <div
+                  class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
+                  aria-labelledby="alertsDropdown"
+                >
+                  <div
+                    class="dropdown-menu-header d-flex align-items-center justify-content-between"
+                  >
+                    <span class="fw-semibold">Notifications</span>
+                    <span class="small text-body-secondary">4 new</span>
                   </div>
-                  <div class="list-group"><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><img class="avatar img-fluid rounded-circle" src="https://dummyimage.com/50x50/d63384/fff.jpg" alt="Vanessa Tucker"></div>
-                        <div class="col-10 ps-2">
-                          <div>Vanessa Tucker</div>
-                          <div class="text-muted small mt-1">Nam pretium turpis et arcu. Duis arcu tortor.</div>
-                          <div class="text-muted small mt-1">15m ago</div>
+                  <div class="list-group list-group-flush">
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/timeline.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <span class="navtop-notif-icon bg-danger-subtle text-danger">
+                          <i class="bi bi-exclamation-circle"></i>
+                        </span>
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">Server restart required</span>
+                            <span class="small text-body-secondary text-nowrap">30m</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Update completed on node-12.
+                          </div>
                         </div>
-                      </div></a><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><img class="avatar img-fluid rounded-circle" src="https://dummyimage.com/50x50/d63384/fff.jpg" alt="William Harris"></div>
-                        <div class="col-10 ps-2">
-                          <div>William Harris</div>
-                          <div class="text-muted small mt-1">Curabitur ligula sapien euismod vitae.</div>
-                          <div class="text-muted small mt-1">2h ago</div>
+                      </div>
+                    </a>
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/timeline.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <span class="navtop-notif-icon bg-warning-subtle text-warning">
+                          <i class="bi bi-hdd"></i>
+                        </span>
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">Storage at 85%</span>
+                            <span class="small text-body-secondary text-nowrap">2h</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Clean old backups to free space.
+                          </div>
                         </div>
-                      </div></a><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><img class="avatar img-fluid rounded-circle" src="https://dummyimage.com/50x50/d63384/fff.jpg" alt="Christina Mason"></div>
-                        <div class="col-10 ps-2">
-                          <div>Christina Mason</div>
-                          <div class="text-muted small mt-1">Pellentesque auctor neque nec urna.</div>
-                          <div class="text-muted small mt-1">4h ago</div>
+                      </div>
+                    </a>
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./account/settings.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <span class="navtop-notif-icon bg-body-tertiary text-body-secondary">
+                          <i class="bi bi-shield-check"></i>
+                        </span>
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">New sign-in detected</span>
+                            <span class="small text-body-secondary text-nowrap">5h</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Chrome on Windows (192.168.1.8).
+                          </div>
                         </div>
-                      </div></a><a class="list-group-item" href="#">
-                      <div class="row g-0 align-items-center">
-                        <div class="col-2"><img class="avatar img-fluid rounded-circle" src="https://dummyimage.com/50x50/d63384/fff.jpg" alt="Sharon Lessman"></div>
-                        <div class="col-10 ps-2">
-                          <div>Sharon Lessman</div>
-                          <div class="text-muted small mt-1">Aenean tellus metus, bibendum sed, posuere ac, mattis non.</div>
-                          <div class="text-muted small mt-1">5h ago</div>
+                      </div>
+                    </a>
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/user-list.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <span class="navtop-notif-icon bg-body-tertiary text-body-secondary">
+                          <i class="bi bi-person-plus"></i>
+                        </span>
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">New team member</span>
+                            <span class="small text-body-secondary text-nowrap">14h</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Christina accepted your invite.
+                          </div>
                         </div>
-                      </div></a></div>
-                  <div class="dropdown-menu-footer"><a class="text-muted" href="#">Show all messages</a></div>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="dropdown-menu-footer">
+                    <a class="small fw-semibold text-decoration-none" href="./pages/timeline.html">
+                      View all notifications
+                    </a>
+                  </div>
                 </div>
               </li>
-              <li class="nav-item nav-item-user dropdown"><a class="nav-link dropdown-toggle" id="user-profile" href="#" data-bs-toggle="dropdown"><img class="avatar" src="https://dummyimage.com/50x50/ececec/000.jpg" alt=""><span class="d-none d-md-inline-block">Pirulug</span></a>
-                <div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" href="./account/profile.html"><i class="bi bi-person me-1"></i> Profile</a><a class="dropdown-item" href="#"><i class="bi bi-pie-chart me-1"></i> Analytics</a>
-                  <div class="dropdown-divider"></div><a class="dropdown-item" href="./account/settings.html"><i class="bi bi-gear me-1"></i> Settings &amp; Privacy</a><a class="dropdown-item" href="#"><i class="bi bi-question-circle me-1"></i> Help Center</a>
-                  <div class="dropdown-divider"></div><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-1"></i>Log out</a>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-icon dropdown-toggle dropdown-toggle-no-caret"
+                  id="messagesDropdown"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Messages"
+                  title="Messages"
+                >
+                  <i class="bi bi-chat-left-text"></i>
+                </a>
+                <div
+                  class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
+                  aria-labelledby="messagesDropdown"
+                >
+                  <div
+                    class="dropdown-menu-header d-flex align-items-center justify-content-between"
+                  >
+                    <span class="fw-semibold">Messages</span>
+                    <span class="small text-body-secondary">4 unread</span>
+                  </div>
+                  <div class="list-group list-group-flush">
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/chat.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <img
+                          class="navtop-msg-avatar rounded-circle flex-shrink-0"
+                          src="./assets/img/demos/avatar-2.jpg"
+                          alt="Vanessa Tucker"
+                        />
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">Vanessa Tucker</span>
+                            <span class="small text-body-secondary text-nowrap">15m</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Can you review the Q4 dashboard layout?
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/chat.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <img
+                          class="navtop-msg-avatar rounded-circle flex-shrink-0"
+                          src="./assets/img/demos/avatar-3.jpg"
+                          alt="William Harris"
+                        />
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">William Harris</span>
+                            <span class="small text-body-secondary text-nowrap">2h</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            The Rspack production build is ready.
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/chat.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <img
+                          class="navtop-msg-avatar rounded-circle flex-shrink-0"
+                          src="./assets/img/demos/avatar-4.jpg"
+                          alt="Christina Mason"
+                        />
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">Christina Mason</span>
+                            <span class="small text-body-secondary text-nowrap">4h</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Uploaded the updated icon assets.
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      class="list-group-item list-group-item-action navtop-feed-item"
+                      href="./pages/chat.html"
+                    >
+                      <div class="d-flex align-items-start gap-2">
+                        <img
+                          class="navtop-msg-avatar rounded-circle flex-shrink-0"
+                          src="./assets/img/demos/avatar-2.jpg"
+                          alt="Sharon Lessman"
+                        />
+                        <div class="flex-grow-1 min-w-0">
+                          <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="fw-semibold text-truncate">Sharon Lessman</span>
+                            <span class="small text-body-secondary text-nowrap">5h</span>
+                          </div>
+                          <div class="small text-body-secondary text-truncate">
+                            Thanks! Everything looks aligned now.
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="dropdown-menu-footer">
+                    <a class="small fw-semibold text-decoration-none" href="./pages/chat.html">
+                      Open messages
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="nav-item nav-item-user dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  id="user-profile"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="User menu"
+                >
+                  <img class="avatar" src="./assets/img/demos/avatar-1.jpg" alt="Pirulug" />
+                  <span class="d-none d-md-inline-block fw-medium">Pirulug</span>
+                </a>
+                <div
+                  class="dropdown-menu dropdown-menu-end navtop-user-menu p-1"
+                  aria-labelledby="user-profile"
+                >
+                  <div class="navtop-user-header px-2 py-2 mb-1 border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                      <img
+                        class="navtop-msg-avatar rounded-circle flex-shrink-0"
+                        src="./assets/img/demos/avatar-1.jpg"
+                        alt="Pirulug"
+                      />
+                      <div class="min-w-0">
+                        <div class="fw-semibold text-truncate">Pirulug</div>
+                        <div class="small text-body-secondary text-truncate">
+                          pirulug@example.com
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="dropdown-item d-flex align-items-center" href="./account/profile.html">
+                    <i class="bi bi-person me-2 text-body-secondary"></i>
+                    Profile
+                  </a>
+                  <a class="dropdown-item d-flex align-items-center" href="./dashboard.html">
+                    <i class="bi bi-speedometer2 me-2 text-body-secondary"></i>
+                    Analytics
+                  </a>
+                  <a class="dropdown-item d-flex align-items-center" href="./account/settings.html">
+                    <i class="bi bi-gear me-2 text-body-secondary"></i>
+                    Settings &amp; Privacy
+                  </a>
+                  <div class="dropdown-divider my-1"></div>
+                  <a
+                    class="dropdown-item d-flex align-items-center text-danger"
+                    href="./auth/sign-in.html"
+                  >
+                    <i class="bi bi-box-arrow-right me-2"></i>
+                    Log out
+                  </a>
                 </div>
               </li>
             </ul>
@@ -322,7 +1323,9 @@
         <!-- Content-->
         <main class="content">
           <div class="mb-3">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
+            <div
+              class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center"
+            >
               <h1 class="h3 mb-2 mb-sm-0">Dashboard</h1>
               <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
@@ -332,75 +1335,75 @@
             </div>
           </div>
           <div class="row g-3 mb-3">
-                        <div class="col-sm-6 col-xl-3">
-                          <div class="card h-100">
-                            <div class="card-body">
-                              <div class="row align-items-center">
-                                <div class="col-auto">
-                                  <div class="stat stat-primary"><i class="bi bi-truck"></i></div>
-                                </div>
-                                <div class="col text-end">
-                                  <h6 class="card-title text-body-secondary mb-1">Sales</h6>
-                                  <h2 class="h3 fw-bold mb-0">2.382</h2>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-sm-6 col-xl-3">
-                          <div class="card h-100">
-                            <div class="card-body">
-                              <div class="row align-items-center">
-                                <div class="col-auto">
-                                  <div class="stat stat-success"><i class="bi bi-people"></i></div>
-                                </div>
-                                <div class="col text-end">
-                                  <h6 class="card-title text-body-secondary mb-1">Visitors</h6>
-                                  <h2 class="h3 fw-bold mb-0">14.212</h2>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-sm-6 col-xl-3">
-                          <div class="card h-100">
-                            <div class="card-body">
-                              <div class="row align-items-center">
-                                <div class="col-auto">
-                                  <div class="stat stat-info"><i class="bi bi-currency-dollar"></i></div>
-                                </div>
-                                <div class="col text-end">
-                                  <h6 class="card-title text-body-secondary mb-1">Earnings</h6>
-                                  <h2 class="h3 fw-bold mb-0">$21.300</h2>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-sm-6 col-xl-3">
-                          <div class="card h-100">
-                            <div class="card-body">
-                              <div class="row align-items-center">
-                                <div class="col-auto">
-                                  <div class="stat stat-danger"><i class="bi bi-cart"></i></div>
-                                </div>
-                                <div class="col text-end">
-                                  <h6 class="card-title text-body-secondary mb-1">Orders</h6>
-                                  <h2 class="h3 fw-bold mb-0">64</h2>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card h-100">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="stat bg-body-tertiary text-body-secondary">
+                      <i class="bi bi-truck"></i>
+                    </div>
+                    <div class="text-end">
+                      <span class="small text-body-secondary d-block mb-1">Sales</span>
+                      <div class="h3 fw-bold mb-0 tabular-nums">2,382</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card h-100">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="stat bg-body-tertiary text-body-secondary">
+                      <i class="bi bi-people"></i>
+                    </div>
+                    <div class="text-end">
+                      <span class="small text-body-secondary d-block mb-1">Visitors</span>
+                      <div class="h3 fw-bold mb-0 tabular-nums">14,212</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card h-100">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="stat bg-body-tertiary text-body-secondary">
+                      <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div class="text-end">
+                      <span class="small text-body-secondary d-block mb-1">Earnings</span>
+                      <div class="h3 fw-bold mb-0 tabular-nums">$21,300</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card h-100">
+                <div class="card-body">
+                  <div class="d-flex align-items-center justify-content-between gap-3">
+                    <div class="stat bg-body-tertiary text-body-secondary">
+                      <i class="bi bi-cart"></i>
+                    </div>
+                    <div class="text-end">
+                      <span class="small text-body-secondary d-block mb-1">Orders</span>
+                      <div class="h3 fw-bold mb-0 tabular-nums">64</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="row g-3 mb-3">
             <div class="col-12 col-lg-7 d-flex">
               <div class="card flex-fill w-100">
                 <div class="card-header">
-                  <h5 class="card-title mb-0">Recent Movement</h5>
+                  <h5 class="card-title mb-0">Revenue Trend</h5>
                 </div>
-                <div class="card-body py-4">
-                  <div style="position: relative; height: 300px;">
+                <div class="card-body">
+                  <div style="position: relative; height: 300px">
                     <canvas id="chartjs-dashboard-line"></canvas>
                   </div>
                 </div>
@@ -409,10 +1412,10 @@
             <div class="col-12 col-lg-5 d-flex">
               <div class="card flex-fill w-100">
                 <div class="card-header">
-                  <h5 class="card-title mb-0">Real-Time</h5>
+                  <h5 class="card-title mb-0">Monthly Orders</h5>
                 </div>
-                <div class="card-body p-4">
-                  <div style="position: relative; height: 300px;">
+                <div class="card-body">
+                  <div style="position: relative; height: 300px">
                     <canvas id="chartjs-dashboard-bar"></canvas>
                   </div>
                 </div>
@@ -426,14 +1429,24 @@
                   <h5 class="card-title mb-0">Daily Feed</h5>
                 </div>
                 <div class="card-body">
-                  <div class="timeline-item"><strong class="d-block">New update available</strong><span class="text-body-secondary small">Just now</span>
-                    <p class="mb-0 mt-1 small">Release v1.2.0 includes better dark mode support.</p>
+                  <div class="timeline-item">
+                    <strong class="d-block">PiruAdmin v2.7.0 released</strong>
+                    <span class="text-body-secondary small">Just now</span>
+                    <p class="mb-0 mt-1 small text-body-secondary">
+                      Added horizontal layout and interactive icon controls.
+                    </p>
                   </div>
-                  <div class="timeline-item timeline-warning"><strong class="d-block">New user registered</strong><span class="text-body-secondary small">30m ago</span>
-                    <p class="mb-0 mt-1 small">User "Pirulug" created an account.</p>
+                  <div class="timeline-item">
+                    <strong class="d-block">New account registered</strong>
+                    <span class="text-body-secondary small">30m ago</span>
+                    <p class="mb-0 mt-1 small text-body-secondary">Pirulug joined the workspace.</p>
                   </div>
-                  <div class="timeline-item timeline-success"><strong class="d-block">Big Sale!</strong><span class="text-body-secondary small">2h ago</span>
-                    <p class="mb-0 mt-1 small">Order #3422 from USA completed.</p>
+                  <div class="timeline-item mb-0">
+                    <strong class="d-block">Order #3422 completed</strong>
+                    <span class="text-body-secondary small">2h ago</span>
+                    <p class="mb-0 mt-1 small text-body-secondary">
+                      Payment confirmed and invoice sent.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -445,27 +1458,71 @@
                 </div>
                 <div class="card-body">
                   <div class="mb-3">
-                    <div class="d-flex justify-content-between mb-1"><span class="fw-bold">Sales Goal</span><span class="text-primary">75%</span></div>
-                    <div class="progress" style="height: 6px;">
-                      <div class="progress-bar bg-primary" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Sales Goal</span>
+                      <span class="text-body-secondary tabular-nums">75%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-primary"
+                        role="progressbar"
+                        style="width: 75%"
+                        aria-label="Sales Goal"
+                        aria-valuenow="75"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
                     </div>
                   </div>
                   <div class="mb-3">
-                    <div class="d-flex justify-content-between mb-1"><span class="fw-bold">Visitors</span><span class="text-success">50%</span></div>
-                    <div class="progress" style="height: 6px;">
-                      <div class="progress-bar bg-success" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Visitors</span>
+                      <span class="text-body-secondary tabular-nums">50%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-primary"
+                        role="progressbar"
+                        style="width: 50%"
+                        aria-label="Visitors"
+                        aria-valuenow="50"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
                     </div>
                   </div>
                   <div class="mb-3">
-                    <div class="d-flex justify-content-between mb-1"><span class="fw-bold">Profit Margin</span><span class="text-warning">25%</span></div>
-                    <div class="progress" style="height: 6px;">
-                      <div class="progress-bar bg-warning" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Profit Margin</span>
+                      <span class="text-body-secondary tabular-nums">25%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-warning"
+                        role="progressbar"
+                        style="width: 25%"
+                        aria-label="Profit Margin"
+                        aria-valuenow="25"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
                     </div>
                   </div>
                   <div class="mb-0">
-                    <div class="d-flex justify-content-between mb-1"><span class="fw-bold">Churn Rate</span><span class="text-danger">10%</span></div>
-                    <div class="progress" style="height: 6px;">
-                      <div class="progress-bar bg-danger" role="progressbar" style="width: 10%" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Churn Rate</span>
+                      <span class="text-body-secondary tabular-nums">10%</span>
+                    </div>
+                    <div class="progress" style="height: 6px">
+                      <div
+                        class="progress-bar bg-secondary"
+                        role="progressbar"
+                        style="width: 10%"
+                        aria-label="Churn Rate"
+                        aria-valuenow="10"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
                     </div>
                   </div>
                 </div>
@@ -477,27 +1534,42 @@
                   <h5 class="card-title mb-0">Browser Usage</h5>
                 </div>
                 <div class="table-responsive">
-                  <table class="table table-hover my-0 border-top">
+                  <table class="table table-hover align-middle table-sm m-0">
                     <tbody>
                       <tr>
-                        <td> <i class="bi bi-browser-chrome me-2"> </i>Chrome</td>
-                        <td class="text-end fw-bold">45%</td>
+                        <td class="ps-3">
+                          <i class="bi bi-browser-chrome text-body-secondary me-2"></i>
+                          Chrome
+                        </td>
+                        <td class="text-end pe-3 fw-semibold tabular-nums">45%</td>
                       </tr>
                       <tr>
-                        <td> <i class="bi bi-compass me-2"> </i>Safari</td>
-                        <td class="text-end fw-bold">22%</td>
+                        <td class="ps-3">
+                          <i class="bi bi-browser-safari text-body-secondary me-2"></i>
+                          Safari
+                        </td>
+                        <td class="text-end pe-3 fw-semibold tabular-nums">22%</td>
                       </tr>
                       <tr>
-                        <td> <i class="bi bi-globe me-2"> </i>Edge</td>
-                        <td class="text-end fw-bold">15%</td>
+                        <td class="ps-3">
+                          <i class="bi bi-browser-edge text-body-secondary me-2"></i>
+                          Edge
+                        </td>
+                        <td class="text-end pe-3 fw-semibold tabular-nums">15%</td>
                       </tr>
                       <tr>
-                        <td> <i class="bi bi-browser-firefox me-2"> </i>Firefox</td>
-                        <td class="text-end fw-bold">10%</td>
+                        <td class="ps-3">
+                          <i class="bi bi-browser-firefox text-body-secondary me-2"></i>
+                          Firefox
+                        </td>
+                        <td class="text-end pe-3 fw-semibold tabular-nums">10%</td>
                       </tr>
                       <tr>
-                        <td> <i class="bi bi-question-circle me-2"> </i>Other</td>
-                        <td class="text-end fw-bold">8%</td>
+                        <td class="ps-3">
+                          <i class="bi bi-globe2 text-body-secondary me-2"></i>
+                          Other
+                        </td>
+                        <td class="text-end pe-3 fw-semibold tabular-nums">8%</td>
                       </tr>
                     </tbody>
                   </table>
@@ -505,37 +1577,88 @@
               </div>
             </div>
           </div>
-          <div class="row">
+          <div class="row g-3">
             <div class="col-12 d-flex">
-              <div class="card flex-fill">
+              <div class="card flex-fill w-100">
                 <div class="card-header">
                   <h5 class="card-title mb-0">Latest Projects</h5>
                 </div>
                 <div class="table-responsive">
-                  <table class="table table-hover my-0 border-top">
+                  <table class="table table-hover align-middle table-sm m-0">
                     <thead>
                       <tr>
-                        <th>Name</th>
-                        <th class="d-none d-xl-table-cell">Start Date</th>
-                        <th class="d-none d-xl-table-cell">End Date</th>
-                        <th>Status</th>
-                        <th class="d-none d-md-table-cell">Assignee</th>
+                        <th class="ps-3 text-uppercase fw-bold text-nowrap">Name</th>
+                        <th class="d-none d-xl-table-cell text-uppercase fw-bold text-nowrap">
+                          Start Date
+                        </th>
+                        <th class="d-none d-xl-table-cell text-uppercase fw-bold text-nowrap">
+                          End Date
+                        </th>
+                        <th class="text-uppercase fw-bold text-nowrap">Status</th>
+                        <th class="d-none d-md-table-cell pe-3 text-uppercase fw-bold text-nowrap">
+                          Assignee
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td>Project Apollo</td>
-                        <td class="d-none d-xl-table-cell">01/01/2021</td>
-                        <td class="d-none d-xl-table-cell">31/06/2021</td>
-                        <td><span class="badge bg-success">Done</span></td>
-                        <td class="d-none d-md-table-cell">Vanessa Tucker</td>
+                        <td class="ps-3 fw-semibold">Project Apollo</td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Jan 12, 2026
+                        </td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Jun 30, 2026
+                        </td>
+                        <td><span class="badge bg-success-subtle text-success">Done</span></td>
+                        <td class="d-none d-md-table-cell pe-3">Vanessa Tucker</td>
                       </tr>
                       <tr>
-                        <td>Project Phoenix</td>
-                        <td class="d-none d-xl-table-cell">01/01/2021</td>
-                        <td class="d-none d-xl-table-cell">31/06/2021</td>
-                        <td><span class="badge bg-warning">In progress</span></td>
-                        <td class="d-none d-md-table-cell">William Harris</td>
+                        <td class="ps-3 fw-semibold">Project Phoenix</td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Feb 04, 2026
+                        </td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Aug 15, 2026
+                        </td>
+                        <td>
+                          <span class="badge bg-warning-subtle text-warning">In progress</span>
+                        </td>
+                        <td class="d-none d-md-table-cell pe-3">William Harris</td>
+                      </tr>
+                      <tr>
+                        <td class="ps-3 fw-semibold">Project Helios</td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Mar 18, 2026
+                        </td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Sep 20, 2026
+                        </td>
+                        <td>
+                          <span class="badge bg-warning-subtle text-warning">In progress</span>
+                        </td>
+                        <td class="d-none d-md-table-cell pe-3">Sharon Lessman</td>
+                      </tr>
+                      <tr>
+                        <td class="ps-3 fw-semibold">Project Orion</td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Apr 02, 2026
+                        </td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Jul 10, 2026
+                        </td>
+                        <td><span class="badge bg-danger-subtle text-danger">Delayed</span></td>
+                        <td class="d-none d-md-table-cell pe-3">Christina Mason</td>
+                      </tr>
+                      <tr>
+                        <td class="ps-3 fw-semibold">Project Vega</td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          May 09, 2026
+                        </td>
+                        <td class="d-none d-xl-table-cell text-body-secondary tabular-nums">
+                          Nov 30, 2026
+                        </td>
+                        <td><span class="badge bg-success-subtle text-success">Done</span></td>
+                        <td class="d-none d-md-table-cell pe-3">Carlos Mendoza</td>
                       </tr>
                     </tbody>
                   </table>
@@ -549,93 +1672,155 @@
           <div class="container-fluid">
             <div class="row text-muted g-2">
               <div class="col-12 col-sm-6 text-center text-sm-start">
-                <p class="mb-0"><a class="text-muted" href="./index.html"> &copy;&nbsp;<strong>PiruAdmin&nbsp;</strong></a>All Right Reserved.</p>
+                <p class="mb-0">
+                  <a class="text-muted" href="./index.html">
+                    &copy;&nbsp;
+                    <strong>PiruAdmin&nbsp;</strong>
+                  </a>
+                  All Right Reserved.
+                </p>
               </div>
               <div class="col-12 col-sm-6 text-center text-sm-end">
                 <p class="mb-0">
-                   Designed By&nbsp;<a class="text-muted" href="http://github.com/pirulug" target="_blank">Pirulug</a></p>
+                  Designed By&nbsp;
+                  <a class="text-muted" href="http://github.com/pirulug" target="_blank">Pirulug</a>
+                </p>
               </div>
             </div>
           </div>
         </footer>
       </div>
       <!-- Back to top-->
-      <!-- Back to top--><a class="back-to-top" href="#">
+      <!-- Back to top-->
+      <a class="back-to-top" href="#">
         <svg class="back-to-top-progress" width="50" height="50" viewBox="0 0 50 50">
           <circle class="back-to-top-circle" cx="25" cy="25" r="22"></circle>
           <circle class="back-to-top-progress-bar" cx="25" cy="25" r="22"></circle>
-        </svg><i class="bi bi-arrow-up-short"></i></a>
+        </svg>
+        <i class="bi bi-arrow-up-short"></i>
+      </a>
     </div>
     <!-- Dark & Ligth-->
     <!-- Js Bootstrap-->
     <script src="./assets/js/piruadmin.js"></script>
     <script src="./assets/plugins/chartjs/chartjs.js"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", function() {
-        
-        // FunciÃ³n helper para obtener variables CSS de Bootstrap
-        // Esto permite que los grÃ¡ficos cambien de color si cambias el tema en CSS
-        const getVar = (variable) => getComputedStyle(document.body).getPropertyValue(variable).trim();
-      
-        // ConfiguraciÃ³n comÃºn para rejillas (Grid)
-        const gridConfig = {
-          color: "rgba(120, 130, 140, 0.1)", // Color sutil para las lÃ­neas
-          borderColor: "transparent" // Sin bordes duros en el chart
+      document.addEventListener('DOMContentLoaded', function () {
+        const getVar = (name) =>
+          getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+        const getThemeTokens = () => {
+          const primary = getVar('--bs-primary') || '#ff0055';
+          const primaryRgb = getVar('--bs-primary-rgb') || '255, 0, 85';
+          return {
+            primary,
+            primaryFill: `rgba(${primaryRgb}, 0.1)`,
+            textMuted: getVar('--bs-secondary-color') || '#6c757d',
+            border: getVar('--bs-border-color-translucent') || 'rgba(120, 130, 140, 0.15)',
+          };
         };
-      
-        const ctxLine = document.getElementById("chartjs-dashboard-line").getContext("2d");
-        new Chart(ctxLine, {
-          type: "line",
+
+        const months = [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec',
+        ];
+        const tokens = getThemeTokens();
+
+        const lineChart = new Chart(document.getElementById('chartjs-dashboard-line'), {
+          type: 'line',
           data: {
-            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dic"],
-            datasets: [{
-              label: "Sales ($)",
-              fill: true,
-              backgroundColor: "rgba(255, 0, 85, 0.1)", // Primary con transparencia
-              borderColor: "#ff0055", // Bootstrap Primary color manual o getVar("--bs-primary")
-              data: [2115, 1562, 1584, 1892, 1587, 1923, 2566, 2448, 2805, 3438, 2917, 3327],
-              tension: 0.4, // Curvas suaves (Modern UI)
-              pointRadius: 0, // Sin puntos para un look mÃ¡s limpio
-              pointHoverRadius: 4
-            }]
+            labels: months,
+            datasets: [
+              {
+                label: 'Revenue ($)',
+                fill: true,
+                backgroundColor: tokens.primaryFill,
+                borderColor: tokens.primary,
+                data: [2115, 1562, 1584, 1892, 1587, 1923, 2566, 2448, 2805, 3438, 2917, 3327],
+                tension: 0.35,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+              },
+            ],
           },
           options: {
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: { intersect: false, mode: "index" }
+              tooltip: { intersect: false, mode: 'index' },
             },
             scales: {
-              x: { grid: { display: false } }, // Ocultar grid vertical para limpieza
-              y: { 
-                grid: { color: getVar("--bs-border-color-translucent") }, // Grid adaptable al tema
-                beginAtZero: true 
-              }
-            }
-          }
+              x: {
+                grid: { display: false },
+                ticks: { color: tokens.textMuted },
+              },
+              y: {
+                grid: { color: tokens.border },
+                ticks: { color: tokens.textMuted },
+                beginAtZero: true,
+              },
+            },
+          },
         });
-      
-        // Bar chart
-        new Chart(document.getElementById("chartjs-dashboard-bar"), {
-          type: "bar",
+
+        const barChart = new Chart(document.getElementById('chartjs-dashboard-bar'), {
+          type: 'bar',
           data: {
-            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dic"],
-            datasets: [{
-              label: "Total Orders",
-              backgroundColor: "#ff0055", // Usa variable CSS
-              borderRadius: 4, // Bordes redondeados en las barras (Moderno)
-              barPercentage: 0.6,
-              data: [54, 67, 41, 55, 62, 45, 55, 73, 60, 76, 48, 79],
-            }]
+            labels: months,
+            datasets: [
+              {
+                label: 'Orders',
+                backgroundColor: tokens.primary,
+                borderRadius: 4,
+                barPercentage: 0.6,
+                data: [54, 67, 41, 55, 62, 45, 55, 73, 60, 76, 48, 79],
+              },
+            ],
           },
           options: {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { display: false } },
-              y: { grid: { display: false }, display: false } // Ocultar eje Y para diseÃ±o minimalista
-            }
-          }
+              x: {
+                grid: { display: false },
+                ticks: { color: tokens.textMuted },
+              },
+              y: {
+                grid: { display: false },
+                display: false,
+              },
+            },
+          },
+        });
+
+        // Actualizar colores de gráficos al alternar Light / Dark mode
+        const themeObserver = new MutationObserver(() => {
+          const next = getThemeTokens();
+          lineChart.data.datasets[0].borderColor = next.primary;
+          lineChart.data.datasets[0].backgroundColor = next.primaryFill;
+          lineChart.options.scales.x.ticks.color = next.textMuted;
+          lineChart.options.scales.y.ticks.color = next.textMuted;
+          lineChart.options.scales.y.grid.color = next.border;
+          lineChart.update('none');
+
+          barChart.data.datasets[0].backgroundColor = next.primary;
+          barChart.options.scales.x.ticks.color = next.textMuted;
+          barChart.update('none');
+        });
+
+        themeObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-bs-theme'],
         });
       });
     </script>
