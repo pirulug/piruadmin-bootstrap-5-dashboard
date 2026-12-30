@@ -1,25 +1,125 @@
 nav.navtop
-  a.sidebar-toggle.js-sidebar-toggle
+  a.sidebar-toggle.js-sidebar-toggle(role="button" tabindex="0" aria-label="Toggle sidebar")
     i.hamburger.align-self-center
 
-  form.d-none.d-sm-inline-block.ms-3
-    .input-group.input-group-navbar
-      input.form-control(type="text" placeholder="Search..." aria-label="Search")
-      button.btn(type="button")
-        i.bi.bi-search
+  .navtop-search.d-none.d-sm-block.ms-2
+    form(role="search" action=baseUrl + "pages/search.html" method="GET" autocomplete="off")
+      .input-group.input-group-navbar
+        span.input-group-text.navtop-search-icon
+          i.bi.bi-search
+        input.form-control.navtop-search-input(type="search" name="q" placeholder="Search pages..." aria-label="Search pages")
+        button.btn.navtop-search-clear.d-none(type="button" aria-label="Clear search")
+          i.bi.bi-x-lg
+        kbd.navtop-search-kbd Ctrl K
+    .navtop-search-results
+      .navtop-search-list
+      .navtop-search-footer
+        a.small.text-decoration-none.text-body-secondary(href=baseUrl + "pages/search.html")
+          | Open full search
+
+  .navtop-megamenu.dropdown.d-none.d-lg-block.ms-2
+    button#megaMenuDropdown.btn.navtop-megamenu-toggle.dropdown-toggle(type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false")
+      i.bi.bi-grid.me-1
+      span Mega Menu
+    .dropdown-menu.navtop-megamenu-panel.p-0(aria-labelledby="megaMenuDropdown")
+      .p-3
+        .row.g-3
+          .col-4
+            .navtop-megamenu-heading Dashboards
+            a.dropdown-item(href=baseUrl + "dashboard.html")
+              i.bi.bi-speedometer2.me-2
+              | Analytics
+            a.dropdown-item(href=baseUrl + "dashboard-ecomerse.html")
+              i.bi.bi-bag.me-2
+              | E-Commerce
+            a.dropdown-item(href=baseUrl + "dashboard-crm.html")
+              i.bi.bi-people.me-2
+              | CRM
+            a.dropdown-item(href=baseUrl + "dashboard-crypto.html")
+              i.bi.bi-currency-bitcoin.me-2
+              | Crypto
+            a.dropdown-item(href=baseUrl + "dashboard-ia.html")
+              i.bi.bi-cpu.me-2
+              | AI Analytics
+            a.dropdown-item(href=baseUrl + "dashboard-horizontal.html")
+              i.bi.bi-layout-split.me-2
+              | Horizontal Layout
+
+          .col-4
+            .navtop-megamenu-heading UI &amp; Icons
+            a.dropdown-item(href=baseUrl + "ui/buttons.html")
+              i.bi.bi-hand-index.me-2
+              | Buttons
+            a.dropdown-item(href=baseUrl + "ui/cards.html")
+              i.bi.bi-card-heading.me-2
+              | Cards
+            a.dropdown-item(href=baseUrl + "ui/alerts.html")
+              i.bi.bi-exclamation-triangle.me-2
+              | Alerts
+            a.dropdown-item(href=baseUrl + "tables/bootstrap.html")
+              i.bi.bi-table.me-2
+              | Tables
+            a.dropdown-item(href=baseUrl + "icons/bootstrap.html")
+              i.bi.bi-bootstrap.me-2
+              | Bootstrap Icons
+            a.dropdown-item(href=baseUrl + "icons/feather.html")
+              i.bi.bi-feather.me-2
+              | Feather Icons
+
+          .col-4
+            .navtop-megamenu-heading Apps &amp; Plugins
+            a.dropdown-item(href=baseUrl + "plugins/fullcalendar.html")
+              i.bi.bi-calendar3.me-2
+              | FullCalendar
+            a.dropdown-item(href=baseUrl + "plugins/apexcharts.html")
+              i.bi.bi-graph-up.me-2
+              | ApexCharts
+            a.dropdown-item(href=baseUrl + "plugins/swiper.html")
+              i.bi.bi-collection-play.me-2
+              | Swiper
+            a.dropdown-item(href=baseUrl + "plugins/lite-youtube.html")
+              i.bi.bi-youtube.me-2
+              | Lite YouTube
+            a.dropdown-item(href=baseUrl + "pages/chat-ai.html")
+              i.bi.bi-chat-dots.me-2
+              | AI Chat
+            a.dropdown-item(href=baseUrl + "pages/prompts.html")
+              i.bi.bi-terminal.me-2
+              | Prompt Library
+
+      .navtop-megamenu-footer.border-top.bg-body-tertiary.px-3.py-2.d-flex.align-items-center.justify-content-between
+        .d-flex.align-items-center.gap-3
+          a.small.text-decoration-none.text-body-secondary(href=baseUrl + "pages/file-manager.html")
+            i.bi.bi-folder2.me-1
+            | File Manager
+          a.small.text-decoration-none.text-body-secondary(href=baseUrl + "pages/user-list.html")
+            i.bi.bi-person-lines-fill.me-1
+            | Users
+          a.small.text-decoration-none.text-body-secondary(href=baseUrl + "account/settings.html")
+            i.bi.bi-gear.me-1
+            | Settings
+        a.small.fw-semibold.text-decoration-none(href=baseUrl + "pages/pricing.html")
+          | Pricing Plans
 
   .navbar-collapse.collapse
-    ul.navbar-nav.navbar-align
-      
+    ul.navbar-nav.navbar-align.gap-1
+
+      //- Mobile Search Link
+      li.nav-item.d-sm-none
+        a.nav-icon(href=baseUrl + "pages/search.html" title="Search" aria-label="Search")
+          i.bi.bi-search
+
+      //- Full Screen
       li.nav-item.d-none.d-md-block
-        a#fullscreen-btn.nav-icon(href="#" title="Full Screen")
+        a#fullscreen-btn.nav-icon(href="#" role="button" title="Full Screen" aria-label="Toggle Full Screen")
           i.bi.bi-fullscreen
 
+      //- Toggle Theme
       li.nav-item.dropdown
-        a#bd-theme.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)")
+        a#bd-theme.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" role="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)" title="Theme")
           span#bd-theme-icon.theme-icon-active
           span#bd-theme-text.visually-hidden Toggle theme
-        ul.dropdown-menu.dropdown-menu-end(aria-labelledby="bd-theme-text")
+        ul.dropdown-menu.dropdown-menu-end.p-1(aria-labelledby="bd-theme-text")
           li
             button.dropdown-item.d-flex.align-items-center(type="button" data-bs-theme-value="light" aria-pressed="false")
               span.theme-icon-active.opacity-50.me-2(data-icon="sun")
@@ -36,113 +136,124 @@ nav.navtop
               | Auto
               span.pr-check.ms-auto.d-none
 
+      //- Notifications
       li.nav-item.dropdown
-        a#alertsDropdown.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" data-bs-toggle="dropdown")
+        a#alertsDropdown.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications" title="Notifications")
           i.bi.bi-bell
           span.indicator 4
-        .dropdown-menu.dropdown-menu-lg.dropdown-menu-end.py-0(aria-labelledby="alertsDropdown")
-          .dropdown-menu-header
-            | 4 New Notifications
-          .list-group
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  i.bi.bi-exclamation-circle.text-danger
-                .col-10
-                  div Update completed
-                  .text-muted.small.mt-1 Restart server 12 to complete the update.
-                  .text-muted.small.mt-1 30m ago
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  i.bi.bi-bell.text-warning
-                .col-10
-                  div Lorem ipsum
-                  .text-muted.small.mt-1 Aliquam ex eros, imperdiet vulputate hendrerit et.
-                  .text-muted.small.mt-1 2h ago
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  i.bi.bi-house.text-primary
-                .col-10
-                  div Login from 192.186.1.8
-                  .text-muted.small.mt-1 5h ago
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  i.bi.bi-person-plus.text-success
-                .col-10
-                  div New connection
-                  .text-muted.small.mt-1 Christina accepted your request.
-                  .text-muted.small.mt-1 14h ago
+        .dropdown-menu.dropdown-menu-lg.dropdown-menu-end.p-0(aria-labelledby="alertsDropdown")
+          .dropdown-menu-header.d-flex.align-items-center.justify-content-between
+            span.fw-semibold Notifications
+            span.small.text-body-secondary 4 new
+          .list-group.list-group-flush
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/timeline.html")
+              .d-flex.align-items-start.gap-2
+                span.navtop-notif-icon.bg-danger-subtle.text-danger
+                  i.bi.bi-exclamation-circle
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate Server restart required
+                    span.small.text-body-secondary.text-nowrap 30m
+                  .small.text-body-secondary.text-truncate Update completed on node-12.
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/timeline.html")
+              .d-flex.align-items-start.gap-2
+                span.navtop-notif-icon.bg-warning-subtle.text-warning
+                  i.bi.bi-hdd
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate Storage at 85%
+                    span.small.text-body-secondary.text-nowrap 2h
+                  .small.text-body-secondary.text-truncate Clean old backups to free space.
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "account/settings.html")
+              .d-flex.align-items-start.gap-2
+                span.navtop-notif-icon.bg-body-tertiary.text-body-secondary
+                  i.bi.bi-shield-check
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate New sign-in detected
+                    span.small.text-body-secondary.text-nowrap 5h
+                  .small.text-body-secondary.text-truncate Chrome on Windows (192.168.1.8).
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/user-list.html")
+              .d-flex.align-items-start.gap-2
+                span.navtop-notif-icon.bg-body-tertiary.text-body-secondary
+                  i.bi.bi-person-plus
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate New team member
+                    span.small.text-body-secondary.text-nowrap 14h
+                  .small.text-body-secondary.text-truncate Christina accepted your invite.
           .dropdown-menu-footer
-            a.text-muted(href="#") Show all notifications
+            a.small.fw-semibold.text-decoration-none(href=baseUrl + "pages/timeline.html")
+              | View all notifications
 
+      //- Messages
       li.nav-item.dropdown
-        a#messagesDropdown.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" data-bs-toggle="dropdown")
+        a#messagesDropdown.nav-icon.dropdown-toggle.dropdown-toggle-no-caret(href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Messages" title="Messages")
           i.bi.bi-chat-left-text
-        .dropdown-menu.dropdown-menu-lg.dropdown-menu-end.py-0(aria-labelledby="messagesDropdown")
-          .dropdown-menu-header
-            .position-relative
-              | 4 New Messages
-          .list-group
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  img.avatar.img-fluid.rounded-circle(src=assets + "img/demos/avatar-2.jpg" alt="Vanessa Tucker")
-                .col-10.ps-2
-                  div Vanessa Tucker
-                  .text-muted.small.mt-1 Nam pretium turpis et arcu. Duis arcu tortor.
-                  .text-muted.small.mt-1 15m ago
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  img.avatar.img-fluid.rounded-circle(src=assets + "img/demos/avatar-3.jpg" alt="William Harris")
-                .col-10.ps-2
-                  div William Harris
-                  .text-muted.small.mt-1 Curabitur ligula sapien euismod vitae.
-                  .text-muted.small.mt-1 2h ago
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  img.avatar.img-fluid.rounded-circle(src=assets + "img/demos/avatar-4.jpg" alt="Christina Mason")
-                .col-10.ps-2
-                  div Christina Mason
-                  .text-muted.small.mt-1 Pellentesque auctor neque nec urna.
-                  .text-muted.small.mt-1 4h ago
-            a.list-group-item(href="#")
-              .row.g-0.align-items-center
-                .col-2
-                  img.avatar.img-fluid.rounded-circle(src=assets + "img/demos/avatar-2.jpg" alt="Sharon Lessman")
-                .col-10.ps-2
-                  div Sharon Lessman
-                  .text-muted.small.mt-1 Aenean tellus metus, bibendum sed, posuere ac, mattis non.
-                  .text-muted.small.mt-1 5h ago
+        .dropdown-menu.dropdown-menu-lg.dropdown-menu-end.p-0(aria-labelledby="messagesDropdown")
+          .dropdown-menu-header.d-flex.align-items-center.justify-content-between
+            span.fw-semibold Messages
+            span.small.text-body-secondary 4 unread
+          .list-group.list-group-flush
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/chat.html")
+              .d-flex.align-items-start.gap-2
+                img.navtop-msg-avatar.rounded-circle.flex-shrink-0(src=assets + "img/demos/avatar-2.jpg" alt="Vanessa Tucker")
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate Vanessa Tucker
+                    span.small.text-body-secondary.text-nowrap 15m
+                  .small.text-body-secondary.text-truncate Can you review the Q4 dashboard layout?
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/chat.html")
+              .d-flex.align-items-start.gap-2
+                img.navtop-msg-avatar.rounded-circle.flex-shrink-0(src=assets + "img/demos/avatar-3.jpg" alt="William Harris")
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate William Harris
+                    span.small.text-body-secondary.text-nowrap 2h
+                  .small.text-body-secondary.text-truncate The Rspack production build is ready.
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/chat.html")
+              .d-flex.align-items-start.gap-2
+                img.navtop-msg-avatar.rounded-circle.flex-shrink-0(src=assets + "img/demos/avatar-4.jpg" alt="Christina Mason")
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate Christina Mason
+                    span.small.text-body-secondary.text-nowrap 4h
+                  .small.text-body-secondary.text-truncate Uploaded the updated icon assets.
+            a.list-group-item.list-group-item-action.navtop-feed-item(href=baseUrl + "pages/chat.html")
+              .d-flex.align-items-start.gap-2
+                img.navtop-msg-avatar.rounded-circle.flex-shrink-0(src=assets + "img/demos/avatar-2.jpg" alt="Sharon Lessman")
+                .flex-grow-1.min-w-0
+                  .d-flex.align-items-center.justify-content-between.gap-2
+                    span.fw-semibold.text-truncate Sharon Lessman
+                    span.small.text-body-secondary.text-nowrap 5h
+                  .small.text-body-secondary.text-truncate Thanks! Everything looks aligned now.
           .dropdown-menu-footer
-            a.text-muted(href="#") Show all messages
-      
+            a.small.fw-semibold.text-decoration-none(href=baseUrl + "pages/chat.html")
+              | Open messages
+
+      //- User
       li.nav-item.nav-item-user.dropdown
-        a#user-profile.nav-link.dropdown-toggle(href="#" data-bs-toggle="dropdown")
+        a#user-profile.nav-link.dropdown-toggle(href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu")
           img.avatar(src=assets + "img/demos/avatar-1.jpg" alt="Pirulug")
-          span.d-none.d-md-inline-block Pirulug
-        .dropdown-menu.dropdown-menu-end
-          a.dropdown-item(href=baseUrl + "account/profile.html")
-            i.bi.bi-person.me-1
-            |  Profile
-
-          a.dropdown-item(href="#")
-            i.bi.bi-pie-chart.me-1
-            |  Analytics
-          .dropdown-divider
-          a.dropdown-item(href=baseUrl + "account/settings.html")
-            i.bi.bi-gear.me-1
-            |  Settings &amp; Privacy
-
-          a.dropdown-item(href="#")
-            i.bi.bi-question-circle.me-1
-            |  Help Center
-          .dropdown-divider
-          a.dropdown-item(href="#")
-            i.bi.bi-box-arrow-right.me-1
+          span.d-none.d-md-inline-block.fw-medium Pirulug
+        .dropdown-menu.dropdown-menu-end.navtop-user-menu.p-1(aria-labelledby="user-profile")
+          .navtop-user-header.px-2.py-2.mb-1.border-bottom
+            .d-flex.align-items-center.gap-2
+              img.navtop-msg-avatar.rounded-circle.flex-shrink-0(src=assets + "img/demos/avatar-1.jpg" alt="Pirulug")
+              .min-w-0
+                .fw-semibold.text-truncate Pirulug
+                .small.text-body-secondary.text-truncate pirulug@example.com
+          a.dropdown-item.d-flex.align-items-center(href=baseUrl + "account/profile.html")
+            i.bi.bi-person.me-2.text-body-secondary
+            | Profile
+          a.dropdown-item.d-flex.align-items-center(href=baseUrl + "dashboard.html")
+            i.bi.bi-speedometer2.me-2.text-body-secondary
+            | Analytics
+          a.dropdown-item.d-flex.align-items-center(href=baseUrl + "account/settings.html")
+            i.bi.bi-gear.me-2.text-body-secondary
+            | Settings &amp; Privacy
+          .dropdown-divider.my-1
+          a.dropdown-item.d-flex.align-items-center.text-danger(href=baseUrl + "auth/sign-in.html")
+            i.bi.bi-box-arrow-right.me-2
             | Log out
 
