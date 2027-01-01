@@ -1,0 +1,243 @@
+extends ../../layouts/dashboard
+
+append config
+  - pageName = 'Form Validation'
+  - pageUrl = 'forms/validation'
+
+block styles
+  link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
+
+block content
+  //- Custom Bootstrap Validation
+  .card.mb-3
+    .card-header
+      h5.card-title.mb-0 Custom Bootstrap Validation
+    .card-body
+      p.text-body-secondary.mb-3 Add <code>novalidate</code> and <code>.needs-validation</code> to disable browser popups and use Bootstrap <code>.valid-feedback</code> / <code>.invalid-feedback</code> styles.
+      form.row.g-3.needs-validation(novalidate)
+        .col-md-4
+          label.form-label(for='valFirstName') First name
+          input#valFirstName.form-control(type='text' value='Pirulug' required)
+          .valid-feedback Looks good.
+          .invalid-feedback Enter your first name.
+
+        .col-md-4
+          label.form-label(for='valLastName') Last name
+          input#valLastName.form-control(type='text' value='Dev' required)
+          .valid-feedback Looks good.
+          .invalid-feedback Enter your last name.
+
+        .col-md-4
+          label.form-label(for='valUsername') Username
+          .input-group.has-validation
+            span#inputGroupPrepend.input-group-text @
+            input#valUsername.form-control(type='text' aria-describedby='inputGroupPrepend' placeholder='pirulug' required)
+            .invalid-feedback Choose a unique username.
+
+        .col-md-6
+          label.form-label(for='valCity') City
+          input#valCity.form-control(type='text' placeholder='Lima' required)
+          .invalid-feedback Enter a valid city name.
+
+        .col-md-3
+          label.form-label(for='valCountry') Country
+          select#valCountry.form-select(required)
+            option(selected disabled value='') Choose...
+            option(value='PE') Peru
+            option(value='MX') Mexico
+            option(value='CO') Colombia
+            option(value='ES') Spain
+            option(value='US') United States
+          .invalid-feedback Select a country.
+
+        .col-md-3
+          label.form-label(for='valZip') Postal code
+          input#valZip.form-control(type='text' placeholder='15001' pattern='[0-9]{5}' required)
+          .invalid-feedback Enter a 5-digit postal code.
+
+        .col-12
+          .form-check
+            input#valTerms.form-check-input(type='checkbox' value='' required)
+            label.form-check-label(for='valTerms') Agree to workspace terms and privacy policy
+            .invalid-feedback You must agree before submitting.
+
+        .col-12.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
+          button.btn.btn-primary.text-uppercase.fw-bold(type='submit')
+            i.bi.bi-check-lg.me-1
+            | Submit Form
+          button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseValCustom' aria-expanded='false')
+            i.bi.bi-code-slash.me-1
+            | View Code
+
+      .collapse#collapseValCustom.mt-3
+        .demo-code-preview(data-label='JS EXAMPLE')
+          button.copy-btn(type='button') Copy
+          pre.language-js
+            code.language-js.
+              document.querySelectorAll('.needs-validation').forEach((form) => {
+                form.addEventListener('submit', (event) => {
+                  if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const firstInvalid = form.querySelector(':invalid');
+                    if (firstInvalid) {
+                      firstInvalid.focus({ preventScroll: true });
+                      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                  }
+                  form.classList.add('was-validated');
+                });
+              });
+
+  .row.g-3.mb-3
+    //- Server-side Validation States
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Server-Side States
+        .card-body
+          p.text-body-secondary.mb-3 Apply <code>.is-valid</code> and <code>.is-invalid</code> directly when rendering validation errors returned from your backend.
+          .row.g-3
+            .col-md-6
+              label.form-label(for='serverEmail') Email
+              input#serverEmail.form-control.is-valid(type='email' value='admin@piruadmin.dev')
+              .valid-feedback Email is available.
+            .col-md-6
+              label.form-label(for='serverSlug') Workspace Slug
+              input#serverSlug.form-control.is-invalid(type='text' value='piruadmin')
+              .invalid-feedback This slug is already taken. Try another name.
+            .col-md-6
+              label.form-label(for='serverPlan') Plan
+              select#serverPlan.form-select.is-invalid
+                option(selected value='') Select a plan...
+                option(value='starter') Starter
+                option(value='pro') Pro
+              .invalid-feedback Choose a billing plan to continue.
+            .col-md-6
+              label.form-label(for='serverToken') API Key
+              .input-group.has-validation
+                span.input-group-text
+                  i.bi.bi-key
+                input#serverToken.form-control.is-valid(type='text' value='pk_live_98a7f2')
+                .valid-feedback Valid key format.
+            .col-12
+              .form-check
+                input#serverCheck.form-check-input.is-invalid(type='checkbox')
+                label.form-check-label(for='serverCheck') Confirm billing authorization
+                .invalid-feedback Authorization is required to activate the plan.
+
+    //- Live Password Match & Supported Elements
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Supported Elements &amp; Custom Match
+        .card-body
+          p.text-body-secondary.mb-3 Live password matching with <code>setCustomValidity()</code> alongside textarea, radio buttons, and file input validation.
+          form#passwordValidationForm.needs-validation(novalidate)
+            .row.g-3
+              .col-md-6
+                label.form-label(for='valPass') Password
+                input#valPass.form-control(type='password' minlength='8' placeholder='Min. 8 characters' required)
+                .invalid-feedback Password must be at least 8 characters.
+              .col-md-6
+                label.form-label(for='valPassConfirm') Confirm Password
+                input#valPassConfirm.form-control(type='password' placeholder='Repeat password' required)
+                .invalid-feedback Passwords do not match.
+              .col-12
+                label.form-label(for='valBio') Short Note
+                textarea#valBio.form-control(rows='2' placeholder='Enter at least 10 characters...' minlength='10' required)
+                .invalid-feedback Enter at least 10 characters.
+              .col-12
+                label.form-label(for='valFile') Attachment (PDF or PNG)
+                input#valFile.form-control(type='file' accept='.pdf,.png,.jpg' required)
+                .invalid-feedback Select a file to upload.
+              .col-12
+                .d-flex.flex-wrap.gap-3
+                  .form-check
+                    input#valRadio1.form-check-input(type='radio' name='valRole' required)
+                    label.form-check-label(for='valRadio1') Developer
+                  .form-check
+                    input#valRadio2.form-check-input(type='radio' name='valRole' required)
+                    label.form-check-label(for='valRadio2') Designer
+                    .invalid-feedback Select a role.
+              .col-12
+                button.btn.btn-primary.text-uppercase.fw-bold(type='submit')
+                  i.bi.bi-shield-check.me-1
+                  | Validate Account
+
+  //- Tooltip Feedback
+  .card
+    .card-header
+      h5.card-title.mb-0 Validation Tooltips
+    .card-body
+      p.text-body-secondary.mb-3 Replace <code>.valid-feedback</code> / <code>.invalid-feedback</code> with <code>.valid-tooltip</code> / <code>.invalid-tooltip</code> inside <code>.position-relative</code> columns.
+      form.row.g-3.needs-validation(novalidate)
+        .col-md-4.position-relative
+          label.form-label(for='tipName') Project Name
+          input#tipName.form-control(type='text' value='PiruAdmin' required)
+          .valid-tooltip Looks good.
+          .invalid-tooltip Project name is required.
+        .col-md-4.position-relative
+          label.form-label(for='tipDomain') Subdomain
+          .input-group.has-validation
+            input#tipDomain.form-control(type='text' placeholder='app' required)
+            span.input-group-text .piruadmin.dev
+            .invalid-tooltip Enter a valid subdomain.
+        .col-md-4.position-relative
+          label.form-label(for='tipRegion') Region
+          select#tipRegion.form-select(required)
+            option(selected disabled value='') Choose...
+            option(value='us-east') US East
+            option(value='eu-west') EU West
+            option(value='sa-east') South America
+          .invalid-tooltip Select a deployment region.
+        .col-12.pt-2
+          button.btn.btn-primary.text-uppercase.fw-bold(type='submit')
+            i.bi.bi-cloud-upload.me-1
+            | Deploy Project
+
+block scripts
+  script(src=assets + "plugins/prismjs/prismjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", () => {
+      const passInput = document.getElementById("valPass");
+      const confirmInput = document.getElementById("valPassConfirm");
+
+      const syncPasswordMatch = () => {
+        if (!passInput || !confirmInput) return;
+        if (confirmInput.value && confirmInput.value !== passInput.value) {
+          confirmInput.setCustomValidity("Passwords do not match.");
+        } else {
+          confirmInput.setCustomValidity("");
+        }
+      };
+
+      passInput?.addEventListener("input", syncPasswordMatch);
+      confirmInput?.addEventListener("input", syncPasswordMatch);
+
+      document.querySelectorAll(".needs-validation").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          syncPasswordMatch();
+
+          if (!form.checkValidity()) {
+            event.stopPropagation();
+            const firstInvalid = form.querySelector(":invalid");
+            if (firstInvalid) {
+              firstInvalid.focus({ preventScroll: true });
+              firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          } else if (typeof window.showToast === "function") {
+            window.showToast({
+              message: "Form validated successfully.",
+              type: "success",
+              duration: 3000,
+              positionX: "right",
+              positionY: "bottom",
+            });
+          }
+
+          form.classList.add("was-validated");
+        });
+      });
+    });

@@ -1,0 +1,231 @@
+extends ../../layouts/dashboard
+
+append config
+  - pageName = 'Placeholders'
+  - pageUrl = 'ui/placeholders'
+
+block styles
+  link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
+
+block content
+  .row.g-3.mb-3
+    //- Interactive Card Skeleton vs Loaded State
+    .col-12
+      .card
+        .card-header.d-flex.align-items-center.justify-content-between.gap-2
+          h5.card-title.mb-0 Card Skeleton &amp; Live Toggle
+          button#togglePlaceholderDemo.btn.btn-sm.btn-outline-primary.text-uppercase.fw-bold.text-nowrap(type='button')
+            i.bi.bi-arrow-repeat.me-1
+            | Toggle Loading
+        .card-body
+          p.text-body-secondary.mb-3 Match the placeholder shape to the final content to avoid layout shifts while loading.
+          .row.g-3
+            .col-12.col-md-6
+              .bg-body-tertiary.rounded.p-3.h-100
+                .ratio.ratio-16x9.rounded.overflow-hidden.mb-3
+                  img.object-fit-cover(src=assets + "img/demos/gallery-2.jpg" alt="Loaded preview")
+                h5.fw-semibold.mb-2 Loaded Card Title
+                p.text-body-secondary.small.mb-3 Real content appears in the exact same footprint as its skeleton placeholder.
+                a.btn.btn-primary.btn-sm(href='#') Open Details
+
+            .col-12.col-md-6
+              #skeletonDemoWrapper.bg-body-tertiary.rounded.p-3.h-100
+                #skeletonState
+                  .ratio.ratio-16x9.rounded.overflow-hidden.mb-3.placeholder-glow
+                    span.placeholder.w-100.h-100
+                  h5.placeholder-glow.mb-2
+                    span.placeholder.col-6.rounded
+                  p.placeholder-glow.mb-3
+                    span.placeholder.col-7.me-1.rounded
+                    span.placeholder.col-4.rounded
+                    span.placeholder.col-4.me-1.rounded
+                    span.placeholder.col-6.rounded
+                  a.btn.btn-primary.btn-sm.disabled.placeholder.col-4(aria-disabled='true')
+                #loadedState.d-none
+                  .ratio.ratio-16x9.rounded.overflow-hidden.mb-3
+                    img.object-fit-cover(src=assets + "img/demos/gallery-4.jpg" alt="Loaded card")
+                  h5.fw-semibold.mb-2 Content Ready
+                  p.text-body-secondary.small.mb-3 The skeleton was replaced cleanly without shifting neighboring elements.
+                  a.btn.btn-primary.btn-sm(href='#') Open Details
+
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapsePlaceholderCard' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapsePlaceholderCard.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="placeholder-glow"&gt;
+                    &lt;h5&gt;&lt;span class="placeholder col-6"&gt;&lt;/span&gt;&lt;/h5&gt;
+                    &lt;p&gt;
+                      &lt;span class="placeholder col-7"&gt;&lt;/span&gt;
+                      &lt;span class="placeholder col-4"&gt;&lt;/span&gt;
+                    &lt;/p&gt;
+                    &lt;a class="btn btn-primary disabled placeholder col-4" aria-disabled="true"&gt;&lt;/a&gt;
+                  &lt;/div&gt;
+
+  .row.g-3.mb-3
+    //- Widths
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Width
+        .card-body
+          p.text-body-secondary.mb-3 Control placeholder width using grid column classes (<code>.col-*</code>), width utilities (<code>.w-*</code>), or inline styles.
+          .d-flex.flex-column.gap-2.placeholder-glow
+            span.placeholder.col-6.rounded
+            span.placeholder.w-75.rounded
+            span.placeholder.rounded(style='width: 25%;')
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapsePlaceholderWidth' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapsePlaceholderWidth.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;span class="placeholder col-6"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder w-75"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder" style="width: 25%;"&gt;&lt;/span&gt;
+
+    //- Sizing
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Sizing
+        .card-body
+          p.text-body-secondary.mb-3 Adjust height with <code>.placeholder-lg</code>, default, <code>.placeholder-sm</code>, and <code>.placeholder-xs</code>.
+          .d-flex.flex-column.gap-2.placeholder-glow
+            span.placeholder.col-12.placeholder-lg.rounded
+            span.placeholder.col-12.rounded
+            span.placeholder.col-12.placeholder-sm.rounded
+            span.placeholder.col-12.placeholder-xs.rounded
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapsePlaceholderSize' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapsePlaceholderSize.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;span class="placeholder col-12 placeholder-lg"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder col-12"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder col-12 placeholder-sm"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder col-12 placeholder-xs"&gt;&lt;/span&gt;
+
+  .row.g-3.mb-3
+    //- Colors
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Colors
+        .card-body
+          p.text-body-secondary.mb-3 Default placeholders use <code>currentColor</code>; override with Bootstrap <code>.bg-*</code> utilities.
+          .d-flex.flex-column.gap-2
+            span.placeholder.col-12.rounded
+            span.placeholder.col-12.bg-primary.rounded
+            span.placeholder.col-12.bg-secondary.rounded
+            span.placeholder.col-12.bg-success.rounded
+            span.placeholder.col-12.bg-warning.rounded
+            span.placeholder.col-12.bg-danger.rounded
+            span.placeholder.col-12.bg-info.rounded
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapsePlaceholderColors' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapsePlaceholderColors.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;span class="placeholder col-12"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder col-12 bg-primary"&gt;&lt;/span&gt;
+                  &lt;span class="placeholder col-12 bg-success"&gt;&lt;/span&gt;
+
+    //- Animations
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Animations
+        .card-body
+          p.text-body-secondary.mb-3 Animate placeholders using <code>.placeholder-glow</code> or <code>.placeholder-wave</code> on the parent container.
+          .mb-3
+            .small.fw-semibold.text-body-secondary.mb-2 Glow (<code>.placeholder-glow</code>)
+            p.placeholder-glow.mb-0
+              span.placeholder.col-12.rounded
+              span.placeholder.col-8.rounded
+          .mb-0
+            .small.fw-semibold.text-body-secondary.mb-2 Wave (<code>.placeholder-wave</code>)
+            p.placeholder-wave.mb-0
+              span.placeholder.col-12.rounded
+              span.placeholder.col-8.rounded
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapsePlaceholderAnim' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapsePlaceholderAnim.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;p class="placeholder-glow"&gt;
+                    &lt;span class="placeholder col-12"&gt;&lt;/span&gt;
+                  &lt;/p&gt;
+                  &lt;p class="placeholder-wave"&gt;
+                    &lt;span class="placeholder col-12"&gt;&lt;/span&gt;
+                  &lt;/p&gt;
+
+  //- Dashboard Skeleton Patterns
+  .row.g-3
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 User List Skeleton
+        .card-body
+          .d-flex.flex-column.gap-3.placeholder-glow
+            each n in [1, 2, 3]
+              .d-flex.align-items-center.gap-3
+                span.placeholder.rounded-circle.flex-shrink-0(style='width: 40px; height: 40px;')
+                .flex-grow-1
+                  span.placeholder.col-5.d-block.mb-1.rounded
+                  span.placeholder.col-8.placeholder-sm.d-block.rounded
+                span.placeholder.col-2.placeholder-sm.rounded
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Table Rows Skeleton
+        .card-body
+          .table-responsive
+            table.table.table-sm.align-middle.m-0
+              thead
+                tr
+                  th.text-uppercase.fw-bold.text-nowrap Item
+                  th.text-uppercase.fw-bold.text-nowrap Category
+                  th.text-end.text-uppercase.fw-bold.text-nowrap Amount
+              tbody.placeholder-wave
+                each n in [1, 2, 3, 4]
+                  tr
+                    td: span.placeholder.col-8.rounded
+                    td: span.placeholder.col-6.rounded
+                    td.text-end: span.placeholder.col-5.rounded
+
+block scripts
+  script(src=assets + "plugins/prismjs/prismjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("togglePlaceholderDemo");
+      const skeleton = document.getElementById("skeletonState");
+      const loaded = document.getElementById("loadedState");
+      if (!btn || !skeleton || !loaded) return;
+
+      btn.addEventListener("click", () => {
+        const isShowingSkeleton = !skeleton.classList.contains("d-none");
+        skeleton.classList.toggle("d-none", isShowingSkeleton);
+        loaded.classList.toggle("d-none", !isShowingSkeleton);
+      });
+    });

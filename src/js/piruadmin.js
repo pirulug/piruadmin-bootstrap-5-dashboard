@@ -2,6 +2,7 @@ import "../scss/piruadmin.scss";
 
 // Bootstrap
 import "./modules/bootstrap";
+import "./modules/toasts";
 
 import "./modules/theme";
 import "./modules/darkLightMode";

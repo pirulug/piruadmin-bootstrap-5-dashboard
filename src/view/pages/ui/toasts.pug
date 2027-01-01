@@ -1,0 +1,196 @@
+extends ../../layouts/dashboard
+
+append config
+  - pageName = 'Toasts'
+  - pageUrl = 'ui/toasts'
+
+block styles
+  link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
+
+block content
+  //- Interactive Toast Notification Builder (powered by showToast helper)
+  .card.mb-3
+    .card-header
+      h5.card-title.mb-1 Toast Notifications
+      p.text-body-secondary.small.mb-0
+        | Bootstrap Toast notifications triggered via the 
+        code showToast()
+        |  helper in 
+        code src/js/modules/toasts.js
+        | . View Bootstrap docs 
+        a(href="https://getbootstrap.com/docs/5.3/components/toasts/" target="_blank" rel="noopener noreferrer") here
+        | .
+    .card-body
+      form#toastBuilderForm
+        .row.g-3
+          .col-12.col-lg-8
+            .mb-3
+              label.form-label(for='toastMessage') Message
+              input#toastMessage.form-control(type='text' value='Changes saved successfully.' placeholder='Write a notification message...')
+
+            .mb-3
+              label.form-label(for='toastType') Type
+              select#toastType.form-select
+                option(value='primary') Primary
+                option(value='secondary') Secondary
+                option(value='success') Success
+                option(value='info') Info
+                option(value='warning') Warning
+                option(value='danger' selected) Danger
+                option(value='default') Default (Body)
+
+            .mb-3
+              label.form-label(for='toastDuration') Duration
+              select#toastDuration.form-select
+                option(value='2500' selected) 2.5 s
+                option(value='5000') 5 s
+                option(value='7500') 7.5 s
+                option(value='10000') 10 s
+                option(value='0') Sticky (manual close)
+
+            .form-check.mb-0
+              input#toastDismissible.form-check-input(type='checkbox' checked)
+              label.form-check-label(for='toastDismissible') Dismissible
+
+          .col-12.col-lg-4
+            .mb-3
+              label.form-label.d-block Position X
+              .form-check
+                input#posXLeft.form-check-input(type='radio' name='toastPosX' value='left')
+                label.form-check-label(for='posXLeft') Left
+              .form-check
+                input#posXCenter.form-check-input(type='radio' name='toastPosX' value='center')
+                label.form-check-label(for='posXCenter') Center
+              .form-check
+                input#posXRight.form-check-input(type='radio' name='toastPosX' value='right' checked)
+                label.form-check-label(for='posXRight') Right
+
+            .mb-0
+              label.form-label.d-block Position Y
+              .form-check
+                input#posYTop.form-check-input(type='radio' name='toastPosY' value='top')
+                label.form-check-label(for='posYTop') Top
+              .form-check
+                input#posYBottom.form-check-input(type='radio' name='toastPosY' value='bottom' checked)
+                label.form-check-label(for='posYBottom') Bottom
+
+        hr.my-3
+
+        .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
+          button.btn.btn-primary(type='submit')
+            i.bi.bi-bell.me-1
+            | Show Notification
+          button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseToastHelperCode' aria-expanded='false')
+            i.bi.bi-code-slash.me-1
+            | View Code
+
+      .collapse#collapseToastHelperCode.mt-3
+        .demo-code-preview(data-label='JS EXAMPLE')
+          button.copy-btn(type='button') Copy
+          pre.language-js
+            code#toastLiveSnippet.language-js.
+              showToast({
+                message: "Changes saved successfully.",
+                type: "danger",
+                duration: 2500,
+                dismissible: true,
+                positionX: "right",
+                positionY: "bottom"
+              });
+
+  //- Static Visual Reference
+  .row.g-3
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Color Schemes
+        .card-body
+          p.text-body-secondary.mb-3 Solid contextual toasts using <code>.text-bg-*</code> without shadows (<code>.shadow-none</code>).
+          .d-flex.flex-column.gap-2
+            .toast.show.align-items-center.text-bg-primary.border-0.shadow-none.w-100(role='alert' aria-live='assertive' aria-atomic='true')
+              .d-flex
+                .toast-body Primary notification message.
+                button.btn-close.btn-close-white.me-2.m-auto(type='button' data-bs-dismiss='toast' aria-label='Close')
+            .toast.show.align-items-center.text-bg-success.border-0.shadow-none.w-100(role='alert' aria-live='assertive' aria-atomic='true')
+              .d-flex
+                .toast-body Settings saved successfully.
+                button.btn-close.btn-close-white.me-2.m-auto(type='button' data-bs-dismiss='toast' aria-label='Close')
+            .toast.show.align-items-center.text-bg-warning.border-0.shadow-none.w-100(role='alert' aria-live='assertive' aria-atomic='true')
+              .d-flex
+                .toast-body Storage capacity reached 85%.
+                button.btn-close.me-2.m-auto(type='button' data-bs-dismiss='toast' aria-label='Close')
+            .toast.show.align-items-center.text-bg-danger.border-0.shadow-none.w-100(role='alert' aria-live='assertive' aria-atomic='true')
+              .d-flex
+                .toast-body Connection lost. Retrying automatically.
+                button.btn-close.btn-close-white.me-2.m-auto(type='button' data-bs-dismiss='toast' aria-label='Close')
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Header &amp; Action Content
+        .card-body
+          p.text-body-secondary.mb-3 Standard Bootstrap toast with header timestamp and inline action buttons.
+          .d-flex.flex-column.gap-3
+            .toast.show.shadow-none.w-100(role='alert' aria-live='assertive' aria-atomic='true')
+              .toast-header
+                i.bi.bi-bell.text-primary.me-2
+                strong.me-auto PiruAdmin
+                small.text-body-secondary Just now
+                button.btn-close(type='button' data-bs-dismiss='toast' aria-label='Close')
+              .toast-body Build completed successfully with zero warnings.
+
+            .toast.show.shadow-none.w-100(role='alert' aria-live='assertive' aria-atomic='true')
+              .toast-body
+                | Item moved to archive.
+                .mt-2.pt-2.border-top.d-flex.gap-2
+                  button.btn.btn-primary.btn-sm(type='button') Undo
+                  button.btn.btn-outline-secondary.btn-sm(type='button' data-bs-dismiss='toast') Dismiss
+
+block scripts
+  script(src=assets + "plugins/prismjs/prismjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("toastBuilderForm");
+      const messageInput = document.getElementById("toastMessage");
+      const typeSelect = document.getElementById("toastType");
+      const durationSelect = document.getElementById("toastDuration");
+      const dismissibleInput = document.getElementById("toastDismissible");
+      const codeSnippet = document.getElementById("toastLiveSnippet");
+      if (!form) return;
+
+      const getOptions = () => {
+        const positionX = form.querySelector('input[name="toastPosX"]:checked')?.value || "right";
+        const positionY = form.querySelector('input[name="toastPosY"]:checked')?.value || "bottom";
+        return {
+          message: messageInput.value.trim() || "Notification message",
+          type: typeSelect.value,
+          duration: Number(durationSelect.value),
+          dismissible: dismissibleInput.checked,
+          positionX,
+          positionY,
+        };
+      };
+
+      const updateSnippet = () => {
+        if (!codeSnippet) return;
+        const opts = getOptions();
+        codeSnippet.textContent = `showToast(${JSON.stringify(opts, null, 2)});`;
+        if (window.Prism) {
+          Prism.highlightElement(codeSnippet);
+        }
+      };
+
+      form.addEventListener("input", updateSnippet);
+      form.addEventListener("change", updateSnippet);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const opts = getOptions();
+        updateSnippet();
+        if (typeof window.showToast === "function") {
+          window.showToast(opts);
+        }
+      });
+
+      updateSnippet();
+    });

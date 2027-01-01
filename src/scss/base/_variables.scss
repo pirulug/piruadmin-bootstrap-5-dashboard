@@ -902,7 +902,10 @@ $simplebar-scrollbar-bg: $primary !default;
 // Footer
 $footer-bg: $white !default;
 
-// Forms (disabled state aligned to theme palette)
+// Forms (disabled & validation aligned to theme palette)
+$input-focus-box-shadow: none !default;
+$form-select-focus-box-shadow: none !default;
+
 $input-disabled-color: var(--#{$prefix}tertiary-color) !default;
 $input-disabled-bg: var(--#{$prefix}secondary-bg) !default;
 $input-disabled-border-color: var(--#{$prefix}border-color) !default;
@@ -910,3 +913,10 @@ $input-disabled-border-color: var(--#{$prefix}border-color) !default;
 $form-select-disabled-color: var(--#{$prefix}tertiary-color) !default;
 $form-select-disabled-bg: var(--#{$prefix}secondary-bg) !default;
 $form-select-disabled-border-color: var(--#{$prefix}border-color) !default;
+
+$form-feedback-valid-color: $success !default;
+$form-feedback-invalid-color: $danger !default;
+$form-valid-color: $success !default;
+$form-valid-border-color: $success !default;
+$form-invalid-color: $danger !default;
+$form-invalid-border-color: $danger !default;

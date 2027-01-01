@@ -1,0 +1,366 @@
+extends ../../layouts/dashboard
+
+append config
+  - pageName = 'Modals'
+  - pageUrl = 'ui/modals'
+
+block styles
+  link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
+
+block content
+  .row.g-3.mb-3
+    //- Basic, Centered & Scrollable
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Basic &amp; Positioning
+        .card-body
+          p.text-body-secondary.mb-3 Standard modal dialog, vertically centered (<code>.modal-dialog-centered</code>), and scrollable body (<code>.modal-dialog-scrollable</code>).
+          .d-flex.flex-wrap.gap-2
+            button.btn.btn-primary(type='button' data-bs-toggle='modal' data-bs-target='#modalBasic')
+              i.bi.bi-window.me-1
+              | Basic Modal
+            button.btn.btn-outline-secondary(type='button' data-bs-toggle='modal' data-bs-target='#modalCentered')
+              i.bi.bi-align-middle.me-1
+              | Vertically Centered
+            button.btn.btn-outline-secondary(type='button' data-bs-toggle='modal' data-bs-target='#modalScrollable')
+              i.bi.bi-arrows-vertical.me-1
+              | Scrollable Body
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseModalBasic' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseModalBasic.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#modalBasic"&gt;
+                    Basic Modal
+                  &lt;/button&gt;
+
+                  &lt;div class="modal fade" id="modalBasic" tabindex="-1" aria-hidden="true"&gt;
+                    &lt;div class="modal-dialog modal-dialog-centered"&gt;
+                      &lt;div class="modal-content"&gt;
+                        &lt;div class="modal-header"&gt;
+                          &lt;h5 class="modal-title"&gt;Modal title&lt;/h5&gt;
+                          &lt;button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"&gt;&lt;/button&gt;
+                        &lt;/div&gt;
+                        &lt;div class="modal-body"&gt;...&lt;/div&gt;
+                        &lt;div class="modal-footer"&gt;
+                          &lt;button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"&gt;Close&lt;/button&gt;
+                          &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+                        &lt;/div&gt;
+                      &lt;/div&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+    //- Sizes
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Optional Sizes
+        .card-body
+          p.text-body-secondary.mb-3 Control dialog width using <code>.modal-sm</code>, <code>.modal-lg</code>, <code>.modal-xl</code>, or <code>.modal-fullscreen</code>.
+          .d-flex.flex-wrap.gap-2
+            button.btn.btn-outline-secondary(type='button' data-bs-toggle='modal' data-bs-target='#modalSm') Small
+            button.btn.btn-outline-secondary(type='button' data-bs-toggle='modal' data-bs-target='#modalLg') Large
+            button.btn.btn-outline-secondary(type='button' data-bs-toggle='modal' data-bs-target='#modalXl') Extra Large
+            button.btn.btn-outline-primary(type='button' data-bs-toggle='modal' data-bs-target='#modalFullscreen')
+              i.bi.bi-fullscreen.me-1
+              | Fullscreen
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseModalSizes' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseModalSizes.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="modal-dialog modal-sm"&gt;...&lt;/div&gt;
+                  &lt;div class="modal-dialog modal-lg"&gt;...&lt;/div&gt;
+                  &lt;div class="modal-dialog modal-xl"&gt;...&lt;/div&gt;
+                  &lt;div class="modal-dialog modal-fullscreen"&gt;...&lt;/div&gt;
+
+  .row.g-3.mb-3
+    //- Static Backdrop & Destructive Action
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Static Backdrop &amp; Confirmation
+        .card-body
+          p.text-body-secondary.mb-3 Prevent accidental dismissal with <code>data-bs-backdrop="static"</code> and <code>data-bs-keyboard="false"</code>.
+          .d-flex.flex-wrap.gap-2
+            button.btn.btn-outline-secondary(type='button' data-bs-toggle='modal' data-bs-target='#modalStatic')
+              i.bi.bi-lock.me-1
+              | Static Backdrop
+            button.btn.btn-danger(type='button' data-bs-toggle='modal' data-bs-target='#modalDelete')
+              i.bi.bi-trash.me-1
+              | Delete Confirmation
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseModalStatic' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseModalStatic.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="modal fade" id="modalStatic" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"&gt;
+                    ...
+                  &lt;/div&gt;
+
+    //- Form Modal
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Form Inside Modal
+        .card-body
+          p.text-body-secondary.mb-3 Embed a form cleanly inside <code>.modal-content</code> so the submit button sits in <code>.modal-footer</code>.
+          button.btn.btn-primary(type='button' data-bs-toggle='modal' data-bs-target='#modalForm')
+            i.bi.bi-plus-lg.me-1
+            | New Project
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseModalForm' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseModalForm.mt-3
+            .demo-code-preview(data-label='HTML EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;div class="modal-content"&gt;
+                    &lt;form&gt;
+                      &lt;div class="modal-header"&gt;...&lt;/div&gt;
+                      &lt;div class="modal-body"&gt;...&lt;/div&gt;
+                      &lt;div class="modal-footer"&gt;
+                        &lt;button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"&gt;Cancel&lt;/button&gt;
+                        &lt;button type="submit" class="btn btn-primary"&gt;Create Project&lt;/button&gt;
+                      &lt;/div&gt;
+                    &lt;/form&gt;
+                  &lt;/div&gt;
+
+  //- Dynamic Content Modal
+  .row.g-3
+    .col-12
+      .card
+        .card-header
+          h5.card-title.mb-0 Varying Modal Content
+        .card-body
+          p.text-body-secondary.mb-3 Reuse a single modal instance and populate its title and fields dynamically via <code>show.bs.modal</code> and <code>data-bs-*</code> attributes.
+          .d-flex.flex-wrap.gap-2
+            button.btn.btn-outline-primary(type='button' data-bs-toggle='modal' data-bs-target='#modalDynamic' data-bs-recipient='Vanessa Tucker')
+              i.bi.bi-chat-dots.me-1
+              | Message Vanessa
+            button.btn.btn-outline-primary(type='button' data-bs-toggle='modal' data-bs-target='#modalDynamic' data-bs-recipient='William Harris')
+              i.bi.bi-chat-dots.me-1
+              | Message William
+            button.btn.btn-outline-primary(type='button' data-bs-toggle='modal' data-bs-target='#modalDynamic' data-bs-recipient='Christina Mason')
+              i.bi.bi-chat-dots.me-1
+              | Message Christina
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseModalDynamic' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseModalDynamic.mt-3
+            .demo-code-preview(data-label='JS EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  const dynamicModal = document.getElementById('modalDynamic');
+                  dynamicModal.addEventListener('show.bs.modal', (event) => {
+                    const recipient = event.relatedTarget.getAttribute('data-bs-recipient');
+                    dynamicModal.querySelector('.modal-title').textContent = `New message to ${recipient}`;
+                    dynamicModal.querySelector('#recipientInput').value = recipient;
+                  });
+
+  //- =====================
+  //- Modal Definitions
+  //- =====================
+
+  //- Basic
+  #modalBasic.modal.fade(tabindex='-1' aria-labelledby='modalBasicLabel' aria-hidden='true')
+    .modal-dialog
+      .modal-content
+        .modal-header
+          h5#modalBasicLabel.modal-title Basic Modal
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary.mb-0 Standard Bootstrap 5.3 modal adapted to PiruAdmin's flat Light and Dark themes.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Close
+          button.btn.btn-primary(type='button' data-bs-dismiss='modal') Save Changes
+
+  //- Vertically Centered
+  #modalCentered.modal.fade(tabindex='-1' aria-labelledby='modalCenteredLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalCenteredLabel.modal-title Vertically Centered
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary.mb-0 Centered vertically in the viewport using <code>.modal-dialog-centered</code>.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Close
+          button.btn.btn-primary(type='button' data-bs-dismiss='modal') Continue
+
+  //- Scrollable
+  #modalScrollable.modal.fade(tabindex='-1' aria-labelledby='modalScrollableLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-scrollable.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalScrollableLabel.modal-title Release Notes &amp; Terms
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          each section in [1, 2, 3, 4, 5, 6]
+            h6.fw-semibold Section #{section}: Workspace Policy
+            p.text-body-secondary.small The header and footer remain pinned while long content scrolls cleanly inside <code>.modal-body</code>.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Close
+          button.btn.btn-primary(type='button' data-bs-dismiss='modal') Accept
+
+  //- Sizes
+  #modalSm.modal.fade(tabindex='-1' aria-labelledby='modalSmLabel' aria-hidden='true')
+    .modal-dialog.modal-sm.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalSmLabel.modal-title Small Modal
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary.small.mb-0 Compact <code>300px</code> modal for short confirmations.
+        .modal-footer
+          button.btn.btn-sm.btn-primary(type='button' data-bs-dismiss='modal') Done
+
+  #modalLg.modal.fade(tabindex='-1' aria-labelledby='modalLgLabel' aria-hidden='true')
+    .modal-dialog.modal-lg.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalLgLabel.modal-title Large Modal
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary.mb-0 Wide <code>800px</code> dialog suited for multi-column forms and detailed previews.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Close
+
+  #modalXl.modal.fade(tabindex='-1' aria-labelledby='modalXlLabel' aria-hidden='true')
+    .modal-dialog.modal-xl.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalXlLabel.modal-title Extra Large Modal
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary.mb-0 Extra-wide <code>1140px</code> dialog for complex tables, previews, or builders.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Close
+
+  #modalFullscreen.modal.fade(tabindex='-1' aria-labelledby='modalFullscreenLabel' aria-hidden='true')
+    .modal-dialog.modal-fullscreen
+      .modal-content
+        .modal-header
+          h5#modalFullscreenLabel.modal-title Fullscreen Modal
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary Uses the entire viewport for distraction-free editing or media inspection.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Close
+
+  //- Static Backdrop
+  #modalStatic.modal.fade(data-bs-backdrop='static' data-bs-keyboard='false' tabindex='-1' aria-labelledby='modalStaticLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalStaticLabel.modal-title Static Backdrop
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.text-body-secondary.mb-0 Clicking outside this dialog or pressing Escape will not dismiss it. Use the buttons below to proceed.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Cancel
+          button.btn.btn-primary(type='button' data-bs-dismiss='modal') Understood
+
+  //- Delete Confirmation
+  #modalDelete.modal.fade(tabindex='-1' aria-labelledby='modalDeleteLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalDeleteLabel.modal-title.text-danger
+            i.bi.bi-exclamation-triangle.me-2
+            | Delete Project
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          p.mb-0 Are you sure you want to delete <strong>Project Apollo</strong>? This removes all associated files and cannot be undone.
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Cancel
+          button.btn.btn-danger(type='button' data-bs-dismiss='modal')
+            i.bi.bi-trash.me-1
+            | Delete Project
+
+  //- Form Modal
+  #modalForm.modal.fade(tabindex='-1' aria-labelledby='modalFormLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-centered
+      .modal-content
+        form#demoProjectForm
+          .modal-header
+            h5#modalFormLabel.modal-title Create New Project
+            button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+          .modal-body
+            .mb-3
+              label.form-label(for='modalProjectName') Project Name
+              input#modalProjectName.form-control(type='text' placeholder='e.g. PiruAdmin v3' required)
+            .mb-3
+              label.form-label(for='modalProjectCategory') Category
+              select#modalProjectCategory.form-select
+                option(value='Dashboard') Dashboard
+                option(value='Design System') Design System
+                option(value='API') API
+            .mb-0
+              label.form-label(for='modalProjectDesc') Summary
+              textarea#modalProjectDesc.form-control(rows='3' placeholder='Short project description...')
+          .modal-footer
+            button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Cancel
+            button.btn.btn-primary(type='submit')
+              i.bi.bi-floppy.me-1
+              | Create Project
+
+  //- Dynamic Modal
+  #modalDynamic.modal.fade(tabindex='-1' aria-labelledby='modalDynamicLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h5#modalDynamicLabel.modal-title New Message
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          .mb-3
+            label.form-label(for='recipientInput') Recipient
+            input#recipientInput.form-control(type='text' readonly)
+          .mb-0
+            label.form-label(for='recipientMessage') Message
+            textarea#recipientMessage.form-control(rows='3' placeholder='Write your message...')
+        .modal-footer
+          button.btn.btn-outline-secondary(type='button' data-bs-dismiss='modal') Cancel
+          button.btn.btn-primary(type='button' data-bs-dismiss='modal') Send Message
+
+block scripts
+  script(src=assets + "plugins/prismjs/prismjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", () => {
+      const dynamicModal = document.getElementById("modalDynamic");
+      if (dynamicModal) {
+        dynamicModal.addEventListener("show.bs.modal", (event) => {
+          const trigger = event.relatedTarget;
+          const recipient = trigger?.getAttribute("data-bs-recipient") || "";
+          dynamicModal.querySelector(".modal-title").textContent = `New message to ${recipient}`;
+          dynamicModal.querySelector("#recipientInput").value = recipient;
+        });
+      }
+
+      const demoForm = document.getElementById("demoProjectForm");
+      if (demoForm) {
+        demoForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const modalInstance = bootstrap.Modal.getInstance(document.getElementById("modalForm"));
+          modalInstance?.hide();
+          demoForm.reset();
+        });
+      }
+    });

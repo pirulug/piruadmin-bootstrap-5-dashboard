@@ -359,6 +359,24 @@
         "title": "Avatar",
         "path": "ui/avatar",
         "link": "ui/avatar"
+      },
+      {
+        "title": "Placeholders",
+        "path": "ui/placeholders",
+        "link": "ui/placeholders",
+        "badge": "New"
+      },
+      {
+        "title": "Modals",
+        "path": "ui/modals",
+        "link": "ui/modals",
+        "badge": "New"
+      },
+      {
+        "title": "Toasts",
+        "path": "ui/toasts",
+        "link": "ui/toasts",
+        "badge": "New"
       }
     ]
   },
@@ -397,6 +415,12 @@
         "link": "forms/flatpickr",
         "badge": "New",
         "badgeColor": "primary"
+      },
+      {
+        "title": "Validation",
+        "path": "forms/validation",
+        "link": "forms/validation",
+        "badge": "New"
       }
     ]
   },
