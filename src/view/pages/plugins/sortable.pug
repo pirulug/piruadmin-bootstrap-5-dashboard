@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'SortableJS'
@@ -8,6 +9,12 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/sortablejs/sortablejs.css")
 
 block content
+  +pluginHeader(
+    'SortableJS',
+    'Reorderable drag-and-drop lists, Kanban boards, grids, and cloneable palettes for modern browsers.',
+    'https://github.com/SortableJS/Sortable',
+    'https://sortablejs.github.io/Sortable/'
+  )
   .row.g-3.mb-3
     .col-lg-6
       .card.h-100
@@ -122,7 +129,7 @@ block content
                 .fw-semibold.mb-1 Migrate bundler to Rspack
                 .small.text-body-secondary Faster dev &amp; production builds.
 
-  .card
+  .card.mb-3
     .card-header
       h5.card-title.mb-0
         i.bi.bi-grid-3x2-gap.me-2
@@ -135,6 +142,33 @@ block content
               i.bi.bi-grid-fill.text-primary.fs-4.d-block.mb-2
               .fw-semibold.small= item
               .text-body-secondary.small Widget ##{idx + 1}
+
+  .card
+    .card-header
+      h5.card-title.mb-0
+        i.bi.bi-copy.me-2
+        | Clone Palette (Drag to Copy)
+    .card-body
+      p.text-body-secondary.small.mb-3 Drag components from the left palette to clone them into the target layout without removing the original.
+      .row.g-3
+        .col-md-6
+          .small.fw-semibold.text-body-secondary.mb-2 Source Palette
+          #sortable-clone-source.list-group
+            .list-group-item(style="cursor: grab;")
+              i.bi.bi-card-heading.me-2.text-primary
+              | KPI Stat Card
+            .list-group-item(style="cursor: grab;")
+              i.bi.bi-bar-chart.me-2.text-success
+              | Revenue Chart
+            .list-group-item(style="cursor: grab;")
+              i.bi.bi-table.me-2.text-info
+              | Orders Table
+        .col-md-6
+          .small.fw-semibold.text-body-secondary.mb-2 Active Dashboard Layout
+          #sortable-clone-target.list-group(style="min-height: 120px;")
+            .list-group-item(style="cursor: grab;")
+              i.bi.bi-speedometer2.me-2.text-secondary
+              | Overview Header
 
 block scripts
   script(src=assets + "plugins/sortablejs/sortablejs.js")
@@ -169,6 +203,18 @@ block scripts
       });
 
       Sortable.create(document.getElementById('sortable-grid'), {
+        animation: 150,
+        ghostClass: 'sortable-ghost'
+      });
+
+      Sortable.create(document.getElementById('sortable-clone-source'), {
+        group: { name: 'clone-demo', pull: 'clone', put: false },
+        sort: false,
+        animation: 150
+      });
+
+      Sortable.create(document.getElementById('sortable-clone-target'), {
+        group: 'clone-demo',
         animation: 150,
         ghostClass: 'sortable-ghost'
       });

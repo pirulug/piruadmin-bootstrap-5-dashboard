@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'Datatable'
@@ -13,7 +14,13 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
-  .card
+  +pluginHeader(
+    'DataTables',
+    'Advanced interaction controls for HTML tables: search, sorting, pagination, and responsive columns.',
+    'https://github.com/DataTables/DataTablesSrc',
+    'https://datatables.net/manual/'
+  )
+  .card.mb-3
     .card-header
       h5.mb-0 Tabla de usuarios (100 registros)
     .card-body
@@ -53,6 +60,37 @@ block content
                 }
               });
 
+  .card
+    .card-header
+      h5.mb-0 Tabla compacta de pedidos (ordenamiento por monto)
+    .card-body
+      table#ordersTable.table.table-hover.table-sm.align-middle.w-100
+        thead
+          tr
+            th.text-uppercase.fw-bold.text-nowrap Pedido
+            th.text-uppercase.fw-bold.text-nowrap Cliente
+            th.text-uppercase.fw-bold.text-nowrap Fecha
+            th.text-uppercase.fw-bold.text-nowrap Estado
+            th.text-end.text-uppercase.fw-bold.text-nowrap Total
+        tbody
+          -
+            const demoOrders = [
+              { id: '#ORD-1041', client: 'Vanessa Tucker', date: '2026-12-01', status: 'Paid', cls: 'success', total: '$420.00' },
+              { id: '#ORD-1042', client: 'William Harris', date: '2026-12-03', status: 'Pending', cls: 'warning', total: '$185.50' },
+              { id: '#ORD-1043', client: 'Christina Mason', date: '2026-12-05', status: 'Paid', cls: 'success', total: '$960.00' },
+              { id: '#ORD-1044', client: 'Sharon Lessman', date: '2026-12-08', status: 'Cancelled', cls: 'danger', total: '$75.00' },
+              { id: '#ORD-1045', client: 'Carlos Mendoza', date: '2026-12-10', status: 'Paid', cls: 'success', total: '$1,240.00' },
+              { id: '#ORD-1046', client: 'Elena Torres', date: '2026-12-12', status: 'Pending', cls: 'warning', total: '$310.00' }
+            ]
+          each order in demoOrders
+            tr
+              td.fw-semibold= order.id
+              td= order.client
+              td.text-body-secondary= order.date
+              td
+                span.badge(class=`bg-${order.cls}-subtle text-${order.cls}`)= order.status
+              td.text-end.fw-semibold= order.total
+
 //- styles moved to top
 
 block scripts
@@ -82,4 +120,10 @@ block scripts
         },
           url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
         }
-    })
+    });
+
+    new DataTable('#ordersTable', {
+      pageLength: 5,
+      lengthChange: false,
+      order: [[2, 'desc']]
+    });

@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'Toastify JS'
@@ -9,6 +10,12 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
+  +pluginHeader(
+    'Toastify JS',
+    'Pure JavaScript lightweight toast notifications with custom positions, destinations, and styles.',
+    'https://github.com/apvarun/toastify-js',
+    'https://apvarun.github.io/toastify-js/'
+  )
   .row.g-3
     // Basic
     .col-md-6
@@ -124,6 +131,45 @@ block content
                     }
                   }).showToast();
 
+    // Positions
+    .col-md-6
+      .card
+        .card-body
+          h5.card-title Custom Positions
+          p.text-body-secondary Trigger toasts from any corner or center of the viewport using <code>gravity</code> and <code>position</code>.
+          .pt-4.pb-4.d-flex.flex-wrap.justify-content-center.gap-2
+            button.btn.btn-outline-secondary.toast-pos-btn(type='button' data-gravity='top' data-position='left') Top Left
+            button.btn.btn-outline-secondary.toast-pos-btn(type='button' data-gravity='top' data-position='center') Top Center
+            button.btn.btn-outline-secondary.toast-pos-btn(type='button' data-gravity='bottom' data-position='center') Bottom Center
+            button.btn.btn-outline-secondary.toast-pos-btn(type='button' data-gravity='bottom' data-position='right') Bottom Right
+
+    // Clickable Destination Toast
+    .col-md-6
+      .card
+        .card-body
+          h5.card-title Clickable Link Toast
+          p.text-body-secondary Open a URL when the user clicks the toast using <code>destination</code> and <code>newWindow</code>.
+          .pt-4.pb-4.text-center
+            button#toast-link.btn.btn-info(type='button')
+              i.bi.bi-box-arrow-up-right.me-1
+              | Open Docs Toast
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseToastLink' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseToastLink.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  Toastify({
+                    text: "Click to open Toastify JS docs",
+                    destination: "https://apvarun.github.io/toastify-js/",
+                    newWindow: true,
+                    close: true,
+                    duration: 4000
+                  }).showToast();
+
 block scripts
   script(src=assets + "plugins/toastifyjs/toastifyjs.js")
   script(src=assets + "plugins/prismjs/prismjs.js")
@@ -171,6 +217,36 @@ block scripts
         position: "left",
         style: {
           background: "linear-gradient(to right, #0072ff, #00c6ff)",
+        }
+      }).showToast();
+    });
+
+    document.querySelectorAll(".toast-pos-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const gravity = btn.dataset.gravity;
+        const position = btn.dataset.position;
+        Toastify({
+          text: `Toast (${gravity} - ${position})`,
+          gravity,
+          position,
+          duration: 2500,
+          close: true,
+          style: {
+            background: "var(--bs-primary)"
+          }
+        }).showToast();
+      });
+    });
+
+    document.getElementById("toast-link").addEventListener("click", () => {
+      Toastify({
+        text: "Click to open Toastify JS docs",
+        destination: "https://apvarun.github.io/toastify-js/",
+        newWindow: true,
+        close: true,
+        duration: 4000,
+        style: {
+          background: "var(--bs-info)"
         }
       }).showToast();
     });

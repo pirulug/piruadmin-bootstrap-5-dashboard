@@ -12,7 +12,7 @@
 @import "../../../node_modules/bootstrap/scss/_mixins";
 @import "../../../node_modules/bootstrap/scss/_utilities";
 
-// Override SweetAlert2 variables with our Bootstrap/Base variables
+// Override SweetAlert2 variables with PiruAdmin palette
 $swal2-confirm-button-background-color: $primary;
 $swal2-cancel-button-background-color: $secondary;
 $swal2-deny-button-background-color: $danger;
@@ -27,18 +27,75 @@ $swal2-question: $secondary;
 // 4. Import SweetAlert2 SASS
 @import "../../../node_modules/sweetalert2/src/sweetalert2";
 
-.swal2-modal {
-  background: $body-bg;
-  color: $body-color;
+// Theme-aware popup & backdrop (Light & Dark, flat without shadows)
+.swal2-container.swal2-backdrop-show,
+.swal2-container.swal2-noanimation {
+  background: rgba(0, 0, 0, 0.55);
 }
 
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .swal2-modal {
-      background: $body-bg-dark;
-      color: $body-color-dark;
-    }
+.swal2-popup {
+  background: var(--#{$prefix}body-bg) !important;
+  color: var(--#{$prefix}body-color) !important;
+  border: 0 !important;
+  border-radius: var(--#{$prefix}border-radius-lg) !important;
+  box-shadow: none !important;
+  font-family: var(--#{$prefix}body-font-family);
+}
+
+.swal2-title {
+  color: var(--#{$prefix}emphasis-color, var(--#{$prefix}body-color)) !important;
+}
+
+.swal2-html-container {
+  color: var(--#{$prefix}secondary-color) !important;
+}
+
+.swal2-footer {
+  border-top: 1px solid var(--#{$prefix}border-color) !important;
+  color: var(--#{$prefix}secondary-color) !important;
+}
+
+.swal2-close {
+  color: var(--#{$prefix}secondary-color) !important;
+
+  &:hover {
+    color: var(--#{$prefix}body-color) !important;
   }
+
+  &:focus {
+    box-shadow: none !important;
+  }
+}
+
+.swal2-input,
+.swal2-file,
+.swal2-textarea,
+.swal2-select,
+.swal2-radio,
+.swal2-checkbox {
+  background-color: var(--#{$prefix}body-bg) !important;
+  color: var(--#{$prefix}body-color) !important;
+  border-color: var(--#{$prefix}border-color) !important;
+  border-radius: var(--#{$prefix}border-radius) !important;
+  box-shadow: none !important;
+
+  &:focus {
+    border-color: var(--#{$prefix}primary) !important;
+    box-shadow: none !important;
+  }
+}
+
+.swal2-validation-message {
+  background: var(--#{$prefix}danger-bg-subtle) !important;
+  color: var(--#{$prefix}danger-text-emphasis) !important;
+}
+
+.swal2-timer-progress-bar {
+  background: var(--#{$prefix}primary) !important;
+}
+
+.swal2-loader {
+  border-color: var(--#{$prefix}primary) transparent var(--#{$prefix}primary) transparent !important;
 }
 
 // Custom SweetAlert2 Buttons with Bootstrap theme colors
@@ -68,13 +125,13 @@ $swal2-question: $secondary;
   }
 
   &.swal2-cancel {
-    background-color: $secondary !important;
-    border: 1px solid $secondary !important;
-    color: $white !important;
+    background-color: var(--#{$prefix}secondary-bg) !important;
+    border: 1px solid var(--#{$prefix}border-color) !important;
+    color: var(--#{$prefix}body-color) !important;
 
     &:hover {
-      background-color: shade-color($secondary, 10%) !important;
-      border-color: shade-color($secondary, 12.5%) !important;
+      background-color: var(--#{$prefix}tertiary-bg) !important;
+      border-color: var(--#{$prefix}secondary-color) !important;
     }
   }
 
@@ -102,6 +159,11 @@ $swal2-question: $secondary;
 
     [class^="swal2-success-line"] {
       background-color: $success !important;
+    }
+
+    [class^="swal2-success-circular-line"],
+    .swal2-success-fix {
+      background-color: transparent !important;
     }
 
     .swal2-icon-content {
@@ -141,11 +203,11 @@ $swal2-question: $secondary;
   }
 
   &.swal2-question {
-    border-color: $secondary !important;
-    color: $secondary !important;
+    border-color: var(--#{$prefix}secondary-color) !important;
+    color: var(--#{$prefix}secondary-color) !important;
 
     .swal2-icon-content {
-      color: $secondary !important;
+      color: var(--#{$prefix}secondary-color) !important;
     }
   }
 }

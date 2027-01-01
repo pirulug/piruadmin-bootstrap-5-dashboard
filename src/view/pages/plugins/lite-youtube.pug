@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'Lite YouTube'
@@ -12,20 +13,25 @@ block styles
     }
 
 block content
+  +pluginHeader(
+    '@pirulug/lite-youtube',
+    'Lightweight zero-dependency Shadow DOM Web Component that renders YouTube embeds faster.',
+    'https://github.com/pirulug/lite-youtube',
+    'https://github.com/pirulug/lite-youtube#readme'
+  )
   .row.g-3
     .col-12.col-lg-6
       .card.h-100
         .card-body
-          .d-flex.align-items-center.justify-content-between.gap-2.mb-2
-            h5.card-title.mb-0 Basic Usage
-            a.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap(href="https://github.com/pirulug/lite-youtube" target="_blank" rel="noopener noreferrer")
-              i.bi.bi-github.me-1
-              | GitHub
+          h5.card-title Basic Usage
           p.text-body-secondary.mb-3
-            | Powered by 
-            a.text-decoration-none(href="https://github.com/pirulug/lite-youtube" target="_blank" rel="noopener noreferrer")
-              code @pirulug/lite-youtube
-            | . A lightweight, zero-dependency Shadow DOM Web Component that renders YouTube embeds faster.
+            | Minimal embed using 
+            code videoid
+            | , 
+            code videotitle
+            |  and 
+            code videoplay
+            | .
           .mb-3
             lite-youtube(videoid="2wvRG12xP1c" videotitle="Demo Video" videoplay="Play")
 
@@ -130,6 +136,56 @@ block content
                     videoplay="Reproducir"
                     videotitle="Video con parámetros personalizados"
                     params="controls=1&amp;rel=0"
+                  &gt;&lt;/lite-youtube&gt;
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Custom Poster Image (Slot)
+          p.text-body-secondary.mb-3
+            | Override the YouTube thumbnail with your own local image using 
+            code slot="image"
+            | .
+          .mb-3
+            lite-youtube(videoid="2wvRG12xP1c" videotitle="Custom poster video")
+              img(slot="image" src=assets + "img/demos/gallery-5.jpg" alt="Custom poster")
+
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutubeSlot' aria-expanded='false' aria-controls='collapseLiteYoutubeSlot')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseLiteYoutubeSlot.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;lite-youtube videoid="2wvRG12xP1c" videotitle="Custom poster video"&gt;
+                    &lt;img slot="image" src="poster.jpg" alt="Custom poster"&gt;
+                  &lt;/lite-youtube&gt;
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-body
+          h5.card-title Custom Aspect Ratio (21:9)
+          p.text-body-secondary.mb-3
+            | Adjust the container ratio with 
+            code --lite-youtube-aspect-ratio
+            | .
+          .mb-3
+            lite-youtube(videoid="2wvRG12xP1c" videotitle="Ultrawide embed" style="--lite-youtube-aspect-ratio: 21 / 9;")
+
+          .text-center
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseLiteYoutubeRatio' aria-expanded='false' aria-controls='collapseLiteYoutubeRatio')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseLiteYoutubeRatio.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-html
+                code.language-html.
+                  &lt;lite-youtube
+                    videoid="2wvRG12xP1c"
+                    style="--lite-youtube-aspect-ratio: 21 / 9;"
                   &gt;&lt;/lite-youtube&gt;
 
 block scripts

@@ -1,15 +1,22 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
-  -pageName = 'Google Maps'
+  - pageName = 'Google Maps'
   - pageUrl = 'plugins/maps-google'
 
 block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
+  +pluginHeader(
+    'Google Maps JavaScript API',
+    'Interactive maps with roadmap, hybrid, satellite, terrain views, and custom markers.',
+    'https://github.com/googlemaps/js-api-loader',
+    'https://developers.google.com/maps/documentation/javascript'
+  )
 
-  .row
+  .row.g-3
     .col-12.col-lg-6
       .card.mb-3
         .card-header
@@ -55,6 +62,22 @@ block content
                   };
                   new google.maps.Map(document.getElementById("hybrid_map"), hybridMap);
 
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title Satellite Map with Marker
+          h6.card-subtitle.text-body-secondary Satellite imagery with a centered pin marker.
+        .card-body
+          #satellite_map.content(style='height: 300px;')
+
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title Terrain Map
+          h6.card-subtitle.text-body-secondary Physical terrain view showing elevation and contours.
+        .card-body
+          #terrain_map.content(style='height: 300px;')
+
 block scripts
   script(src='https://maps.googleapis.com/maps/api/js?key=AIzaSyBOF8EaSNZNu2J_0WIYGv_7Jbd7kuKcosQ&callback=initMaps' async defer)
   script(src=assets + "plugins/prismjs/prismjs.js")
@@ -79,4 +102,21 @@ block scripts
         mapTypeId: google.maps.MapTypeId.HYBRID
       };
       new google.maps.Map(document.getElementById("hybrid_map"), hybridMap);
-      }
+
+      var satMap = new google.maps.Map(document.getElementById("satellite_map"), {
+        zoom: 15,
+        center: { lat: 40.712784, lng: -74.005941 },
+        mapTypeId: google.maps.MapTypeId.SATELLITE
+      });
+      new google.maps.Marker({
+        position: { lat: 40.712784, lng: -74.005941 },
+        map: satMap,
+        title: "New York City"
+      });
+
+      new google.maps.Map(document.getElementById("terrain_map"), {
+        zoom: 12,
+        center: { lat: 46.5197, lng: 7.9821 },
+        mapTypeId: google.maps.MapTypeId.TERRAIN
+      });
+    }

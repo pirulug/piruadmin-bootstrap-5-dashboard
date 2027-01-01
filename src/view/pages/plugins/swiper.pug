@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'Swiper'
@@ -8,6 +9,12 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/swiper/swiper.css")
 
 block content
+  +pluginHeader(
+    'Swiper',
+    'Modern mobile touch slider with hardware-accelerated transitions and rich layout modes.',
+    'https://github.com/nolimits4web/swiper',
+    'https://swiperjs.com/swiper-api'
+  )
   .row.g-3.mb-3
     .col-lg-6
       .card.h-100
@@ -46,7 +53,7 @@ block content
                       span.badge.bg-primary Autoplay #{i + 1}/3
             .swiper-pagination
 
-  .card
+  .card.mb-3
     .card-header
       h5.card-title.mb-0
         i.bi.bi-columns-gap.me-2
@@ -63,6 +70,39 @@ block content
                 h6.fw-bold.mb-1= item.title
                 p.small.text-body-secondary.mb-0 Responsive card slide ##{i + 1} adapting across mobile, tablet and desktop.
         .swiper-pagination
+
+  .row.g-3
+    .col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0
+            i.bi.bi-arrows-vertical.me-2
+            | Vertical Slider
+        .card-body
+          .swiper#swiper-vertical(style="height: 240px;")
+            .swiper-wrapper
+              each slide, i in [assets + 'img/demos/gallery-2.jpg', assets + 'img/demos/gallery-5.jpg', assets + 'img/demos/gallery-6.jpg']
+                .swiper-slide
+                  .position-relative.overflow-hidden.rounded.h-100
+                    img.w-100.h-100(src=slide alt=`Vertical ${i + 1}` style="object-fit: cover;")
+                    .position-absolute.bottom-0.start-0.end-0.p-2.bg-body.bg-opacity-75.small.fw-semibold Vertical Slide ##{i + 1}
+            .swiper-pagination
+
+    .col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0
+            i.bi.bi-distribute-horizontal.me-2
+            | Centered Slides
+        .card-body
+          .swiper#swiper-centered.pb-4
+            .swiper-wrapper
+              each n in [1, 2, 3, 4, 5]
+                .swiper-slide
+                  .p-4.rounded.bg-body-tertiary.text-center
+                    .h4.fw-bold.mb-1 Slide #{n}
+                    .small.text-body-secondary Centered snap layout
+            .swiper-pagination
 
 block scripts
   script(src=assets + "plugins/swiper/swiper.js")
@@ -106,6 +146,25 @@ block scripts
           576: { slidesPerView: 2 },
           992: { slidesPerView: 3 },
           1200: { slidesPerView: 4 }
+        }
+      });
+
+      new Swiper('#swiper-vertical', {
+        direction: 'vertical',
+        loop: true,
+        pagination: {
+          el: '#swiper-vertical .swiper-pagination',
+          clickable: true
+        }
+      });
+
+      new Swiper('#swiper-centered', {
+        slidesPerView: 1.5,
+        centeredSlides: true,
+        spaceBetween: 16,
+        pagination: {
+          el: '#swiper-centered .swiper-pagination',
+          clickable: true
         }
       });
     });

@@ -1,11 +1,18 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'IMask.js'
   - pageUrl = 'plugins/imask'
 
 block content
-  .row.g-3
+  +pluginHeader(
+    'IMask.js',
+    'Vanilla JavaScript input mask library supporting patterns, numbers, dates, ranges, and regex.',
+    'https://github.com/uNmAnNeR/imaskjs',
+    'https://imask.js.org/guide.html'
+  )
+  .row.g-3.mb-3
     .col-lg-6
       .card.h-100
         .card-header
@@ -63,6 +70,23 @@ block content
           .mb-0
             label.form-label(for="imask-percent") Percentage (0 - 100%)
             input#imask-percent.form-control(type="text" placeholder="75%")
+
+  .card
+    .card-header
+      h5.card-title.mb-0
+        i.bi.bi-regex.me-2
+        | Technical &amp; Time Masks
+    .card-body
+      .row.g-3
+        .col-12.col-md-4
+          label.form-label(for="imask-time") Time (HH:MM)
+          input#imask-time.form-control(type="text" placeholder="14:30")
+        .col-12.col-md-4
+          label.form-label(for="imask-hex") Hex Color (#RRGGBB)
+          input#imask-hex.form-control(type="text" placeholder="#FF0055")
+        .col-12.col-md-4
+          label.form-label(for="imask-postal") Postal Code (00000-000)
+          input#imask-postal.form-control(type="text" placeholder="15001-000")
 
 block scripts
   script(src=assets + "plugins/imask/imask.js")
@@ -140,5 +164,23 @@ block scripts
             max: 100
           }
         }
+      });
+
+      IMask(document.getElementById('imask-time'), {
+        mask: 'HH:MM',
+        blocks: {
+          HH: { mask: IMask.MaskedRange, from: 0, to: 23, maxLength: 2 },
+          MM: { mask: IMask.MaskedRange, from: 0, to: 59, maxLength: 2 }
+        }
+      });
+
+      IMask(document.getElementById('imask-hex'), {
+        mask: '#HHHHHH',
+        definitions: { H: /[0-9a-fA-F]/ },
+        prepareChar: (str) => str.toUpperCase()
+      });
+
+      IMask(document.getElementById('imask-postal'), {
+        mask: '00000-000'
       });
     });

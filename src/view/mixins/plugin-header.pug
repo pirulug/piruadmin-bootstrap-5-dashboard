@@ -1,0 +1,15 @@
+mixin pluginHeader(title, description, githubUrl, docsUrl)
+  .card.mb-3
+    .card-body.d-flex.flex-column.flex-md-row.align-items-md-center.justify-content-between.gap-3
+      div
+        h5.card-title.mb-1= title
+        p.text-body-secondary.small.mb-0= description
+      .d-flex.flex-wrap.gap-2.flex-shrink-0
+        if githubUrl
+          a.btn.btn-sm.btn-outline-secondary.text-uppercase.fw-bold.text-nowrap(href=githubUrl target="_blank" rel="noopener noreferrer")
+            i.bi.bi-github.me-1
+            | GitHub
+        if docsUrl
+          a.btn.btn-sm.btn-outline-primary.text-uppercase.fw-bold.text-nowrap(href=docsUrl target="_blank" rel="noopener noreferrer")
+            i.bi.bi-book.me-1
+            | Docs

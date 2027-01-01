@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'GLightbox'
@@ -8,6 +9,12 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/glightbox/glightbox.css")
 
 block content
+  +pluginHeader(
+    'GLightbox',
+    'Pure JavaScript responsive lightbox for images, videos, inline HTML, and iframes.',
+    'https://github.com/biati-digital/glightbox',
+    'https://biati-digital.github.io/glightbox/'
+  )
   .card.mb-3
     .card-header
       h5.card-title.mb-0
@@ -21,10 +28,12 @@ block content
             { img: assets + 'img/demos/gallery-1.jpg', thumb: assets + 'img/demos/gallery-1.jpg', title: 'Mountain River', desc: 'High-resolution landscape preview with GLightbox.' },
             { img: assets + 'img/demos/gallery-2.jpg', thumb: assets + 'img/demos/gallery-2.jpg', title: 'Alpine Peaks', desc: 'Smooth zoom transitions and touch gestures.' },
             { img: assets + 'img/demos/gallery-3.jpg', thumb: assets + 'img/demos/gallery-3.jpg', title: 'Forest Waterfall', desc: 'Zero-dependency vanilla JavaScript lightbox.' },
-            { img: assets + 'img/demos/gallery-4.jpg', thumb: assets + 'img/demos/gallery-4.jpg', title: 'Minimalist Studio', desc: 'Supports Light and Dark theme caption styling.' }
+            { img: assets + 'img/demos/gallery-4.jpg', thumb: assets + 'img/demos/gallery-4.jpg', title: 'Minimalist Studio', desc: 'Supports Light and Dark theme caption styling.' },
+            { img: assets + 'img/demos/gallery-5.jpg', thumb: assets + 'img/demos/gallery-5.jpg', title: 'Workspace Desk', desc: 'Swipe gestures and keyboard navigation included.' },
+            { img: assets + 'img/demos/gallery-6.jpg', thumb: assets + 'img/demos/gallery-6.jpg', title: 'Architectural Lines', desc: 'Supports left, right, top, and bottom captions.' }
           ]
         each item in galleryItems
-          .col-sm-6.col-lg-3
+          .col-6.col-md-4.col-lg-2
             a.glightbox.d-block.overflow-hidden.rounded.border(
               href=item.img
               data-type="image"

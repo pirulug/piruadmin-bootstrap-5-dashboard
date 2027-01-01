@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = "Charts"
@@ -8,7 +9,13 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
-  .row
+  +pluginHeader(
+    'Chart.js',
+    'Simple yet flexible JavaScript charting library for responsive canvas charts.',
+    'https://github.com/chartjs/Chart.js',
+    'https://www.chartjs.org/docs/latest/'
+  )
+  .row.g-3
     // Line Chart
     .col-12.col-lg-6
       .card.mb-3.flex-fill.w-100

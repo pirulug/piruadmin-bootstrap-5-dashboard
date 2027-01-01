@@ -1,4 +1,5 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
   - pageName = 'ApexCharts'
@@ -8,6 +9,12 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/apexcharts/apexcharts.css")
 
 block content
+  +pluginHeader(
+    'ApexCharts',
+    'Modern & interactive open-source SVG charting library for dashboards.',
+    'https://github.com/apexcharts/apexcharts.js',
+    'https://apexcharts.com/docs/'
+  )
   .row.g-3.mb-3
     .col-lg-8
       .card.h-100
@@ -27,7 +34,7 @@ block content
         .card-body.d-flex.align-items-center.justify-content-center
           #apex-donut-chart.w-100
 
-  .row.g-3
+  .row.g-3.mb-3
     .col-lg-6
       .card.h-100
         .card-header
@@ -45,6 +52,25 @@ block content
             | System KPIs (Radial Bar)
         .card-body
           #apex-radial-chart
+
+  .row.g-3
+    .col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0
+            i.bi.bi-bar-chart-steps.me-2
+            | Top Channels (Horizontal Bar)
+        .card-body
+          #apex-hbar-chart
+
+    .col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0
+            i.bi.bi-hexagon.me-2
+            | Performance Comparison (Radar)
+        .card-body
+          #apex-radar-chart
 
 block scripts
   script(src=assets + "plugins/apexcharts/apexcharts.js")
@@ -134,4 +160,43 @@ block scripts
         }
       });
       radialChart.render();
+
+      const hbarChart = new ApexCharts(document.querySelector('#apex-hbar-chart'), {
+        chart: {
+          type: 'bar',
+          height: 280,
+          toolbar: { show: false },
+          background: 'transparent'
+        },
+        colors: ['#ff0055'],
+        plotOptions: {
+          bar: { horizontal: true, borderRadius: 4, barHeight: '55%' }
+        },
+        dataLabels: { enabled: false },
+        series: [{ name: 'Visitors', data: [1420, 1180, 960, 740, 520] }],
+        xaxis: {
+          categories: ['Organic Search', 'Direct', 'GitHub', 'Social', 'Email']
+        }
+      });
+      hbarChart.render();
+
+      const radarChart = new ApexCharts(document.querySelector('#apex-radar-chart'), {
+        chart: {
+          type: 'radar',
+          height: 280,
+          toolbar: { show: false },
+          background: 'transparent'
+        },
+        colors: ['#ff0055', '#0dcaf0'],
+        stroke: { width: 2 },
+        fill: { opacity: 0.2 },
+        series: [
+          { name: 'Current', data: [85, 78, 92, 74, 88, 80] },
+          { name: 'Target', data: [90, 85, 95, 85, 90, 90] }
+        ],
+        xaxis: {
+          categories: ['Speed', 'A11y', 'SEO', 'DX', 'UI', 'Security']
+        }
+      });
+      radarChart.render();
     });

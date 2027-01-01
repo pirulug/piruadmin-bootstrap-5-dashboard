@@ -1,7 +1,8 @@
 extends ../../layouts/dashboard
+include ../../mixins/plugin-header
 
 append config
-  -pageName = 'SweetAlert 2'
+  - pageName = 'SweetAlert 2'
   - pageUrl = 'plugins/sweetalert'
 
 block styles
@@ -9,6 +10,12 @@ block styles
   link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
 
 block content
+  +pluginHeader(
+    'SweetAlert2',
+    'Accessible, responsive, customizable replacement for JavaScript popup boxes and toasts.',
+    'https://github.com/sweetalert2/sweetalert2',
+    'https://sweetalert2.github.io/'
+  )
   .row.g-3
     // Basic
     .col-md-6
@@ -221,6 +228,62 @@ block content
                     }
                   });
 
+    // Toast Notification
+    .col-md-6
+      .card
+        .card-body
+          h5.card-title Toast with Timer Bar
+          p.text-body-secondary Compact top-end toast notification with auto-close timer progress bar.
+          .pt-4.pb-4.text-center
+            button#sweet-toast.btn.btn-success(type='button')
+              i.bi.bi-bell.me-1
+              | Show Toast
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseSweetToast' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseSweetToast.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  Swal.fire({
+                    toast: true,
+                    position: "top-end",
+                    icon: "success",
+                    title: "Saved successfully",
+                    showConfirmButton: false,
+                    timer: 2500,
+                    timerProgressBar: true
+                  });
+
+    // Three-Button Dialog
+    .col-md-6
+      .card
+        .card-body
+          h5.card-title Save / Don't Save / Cancel
+          p.text-body-secondary Dialog with Confirm, Deny, and Cancel actions for unsaved forms.
+          .pt-4.pb-4.text-center
+            button#sweet-three-btn.btn.btn-warning(type='button')
+              i.bi.bi-floppy.me-1
+              | Unsaved Changes
+          .text-center.mt-2
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseSweetThree' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseSweetThree.mt-3
+            .demo-code-preview(data-label='CODE EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  Swal.fire({
+                    title: "Do you want to save the changes?",
+                    showDenyButton: true,
+                    showCancelButton: true,
+                    confirmButtonText: "Save",
+                    denyButtonText: "Don't save"
+                  });
+
 block scripts
   script(src=assets + "plugins/sweetalert2/sweetalert2.js")
   script(src=assets + "plugins/prismjs/prismjs.js")
@@ -289,6 +352,36 @@ block scripts
           setTimeout(() => {
             Swal.fire("Done!", "Ajax request finished", "success");
           }, 2000);
+        }
+      });
+    });
+
+    // Toast
+    document.getElementById("sweet-toast").addEventListener("click", () => {
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Saved successfully",
+        showConfirmButton: false,
+        timer: 2500,
+        timerProgressBar: true
+      });
+    });
+
+    // 3 botones
+    document.getElementById("sweet-three-btn").addEventListener("click", () => {
+      Swal.fire({
+        title: "Do you want to save the changes?",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Save",
+        denyButtonText: "Don't save"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire("Saved!", "", "success");
+        } else if (result.isDenied) {
+          Swal.fire("Changes discarded", "", "info");
         }
       });
     });
