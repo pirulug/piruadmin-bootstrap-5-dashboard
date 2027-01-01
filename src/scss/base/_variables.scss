@@ -505,10 +505,10 @@ $body-bg-alt: shade-color($body-bg, 5%) !default;
 $body-emphasis-color: $black !default;
 
 $body-secondary-color: rgba($body-color, 0.75) !default;
-$body-secondary-bg: $gray-200 !default;
+$body-secondary-bg: #f0f0f0 !default;
 
 $body-tertiary-color: rgba($body-color, 0.5) !default;
-$body-tertiary-bg: $gray-100 !default;
+$body-tertiary-bg: #f5f5f5 !default;
 
 $emphasis-color: $black !default;
 
@@ -541,7 +541,7 @@ $border-widths: (
   5: 5px,
   ) !default;
 $border-style: solid !default;
-$border-color: $gray-300 !default;
+$border-color: #e0e0e0 !default;
 $border-color-translucent: rgba($black, 0.175) !default;
 // scss-docs-end border-variables
 
@@ -901,3 +901,12 @@ $simplebar-scrollbar-bg: $primary !default;
 
 // Footer
 $footer-bg: $white !default;
+
+// Forms (disabled state aligned to theme palette)
+$input-disabled-color: var(--#{$prefix}tertiary-color) !default;
+$input-disabled-bg: var(--#{$prefix}secondary-bg) !default;
+$input-disabled-border-color: var(--#{$prefix}border-color) !default;
+
+$form-select-disabled-color: var(--#{$prefix}tertiary-color) !default;
+$form-select-disabled-bg: var(--#{$prefix}secondary-bg) !default;
+$form-select-disabled-border-color: var(--#{$prefix}border-color) !default;

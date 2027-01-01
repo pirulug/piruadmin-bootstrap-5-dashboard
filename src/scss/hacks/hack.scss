@@ -78,3 +78,13 @@
 }
 
 // Back to top
+
+// Disabled form controls cursor
+.form-control:disabled,
+.form-select:disabled,
+.form-range:disabled,
+.form-check-input:disabled,
+.form-check-input:disabled ~ .form-check-label,
+.form-check-input[disabled] ~ .form-check-label {
+  cursor: not-allowed;
+}

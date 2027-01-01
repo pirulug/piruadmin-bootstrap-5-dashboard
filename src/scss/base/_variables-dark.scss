@@ -14,6 +14,12 @@ $primary-border-subtle-dark: $primary-700 !default;
 $body-color-dark: #e0e0e0 !default;
 $body-bg-dark: #1a1a1a !default;
 $body-bg-alt-dark: #2a2a2a !default;
+$body-secondary-color-dark: rgba($body-color-dark, 0.72) !default;
+$body-secondary-bg-dark: #242424 !default;
+$body-tertiary-color-dark: rgba($body-color-dark, 0.5) !default;
+$body-tertiary-bg-dark: #222222 !default;
+$border-color-dark: #333333 !default;
+$border-color-translucent-dark: rgba($white, 0.12) !default;
 
 $link-color-dark: $primary-300 !default;
 $link-hover-color-dark: $primary-200 !default;
