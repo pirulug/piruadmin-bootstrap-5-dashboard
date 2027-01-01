@@ -307,3 +307,32 @@
 ### Dependencies
 - Added `@pirulug/lite-youtube` (`^0.0.1`) and `@pirulug/feather-icons` (`^0.0.2`).
 - Updated `@rspack/cli`, `@rspack/core`, `@rspack/dev-server`, `postcss`, `sass-loader`, `@fontsource-variable/*`, `apexcharts`, `chart.js`, `flag-icons`, `fullcalendar`, `jsvectormap`, `sweetalert2`, and `swiper`.
+
+
+## [v2.8.0] - 01/01/2027
+
+### Added
+- **Navtop Quick Search & Mega Menu**:
+  - Added live sidebar route search (`src/js/modules/navtop-search.js`) with `Ctrl+K` / `Cmd+K` shortcut, keyboard navigation (`↑`/`↓`/`Enter`/`Esc`), clear button, and mobile search icon link.
+  - Added a 3-column responsive **Mega Menu** in `src/view/includes/navtop.pug` with quick access to Dashboards, UI & Icons, Apps & Plugins, and footer shortcuts.
+- **Plugin Header Mixin & Expanded Plugin Demos**:
+  - Created `src/view/mixins/plugin-header.pug` and added official **GitHub** and **Docs** links to all 12 pages in `src/view/pages/plugins/`.
+  - Added new interactive demos across `apexcharts.pug` (Horizontal Bar, Radar), `datatable.pug` (compact orders table), `glightbox.pug` (6-image gallery), `imask.pug` (Time, Hex color, Postal code), `lite-youtube.pug` (custom poster slot, 21:9 ratio), `maps-google.pug` (Satellite marker, Terrain), `sortable.pug` (Clone Palette), `sweetalert.pug` (Toast timer bar, Save/Don't Save/Cancel), `swiper.pug` (Vertical, Centered slides), and `toastify.pug` (4 positions, clickable link toast).
+- **UI Component Examples & Subtle Avatars**:
+  - Added `.avatar-*-subtle` theme-aware variants in `src/scss/components/_avatar.scss` and expanded `ui/images.pug` to 10 Bootstrap 5.3 examples (`object-fit`, `.ratio`, overlays, media object, responsive grid).
+
+### Improved
+- **Unified Neutral Light & Dark Palette**:
+  - Neutralized the `$gray-100`–`$gray-900` scale in `src/scss/base/_variables.scss` and dark surface tokens in `src/scss/base/_variables-dark.scss` so disabled form controls, borders, `.demo-code-preview`, and Bootstrap components match PiruAdmin's neutral carbon/light surfaces with `cursor: not-allowed` on disabled controls.
+- **Pure-CSS Loader & Modern Sidebar Toggle**:
+  - Redesigned `src/view/includes/loader.pug` and `src/scss/components/_loader.scss` with GPU-accelerated dual orbital rings, logo breathe, indeterminate bar, and `prefers-reduced-motion` support.
+  - Replaced the legacy CSS hamburger bars with a Bootstrap Icons sidebar toggle (`bi-layout-sidebar-inset` / `bi-layout-sidebar`) synced via `src/js/modules/sidebar.js`, and removed unused `_hamburger.scss` and variables.
+- **Navtop, Dashboard, Landing & UI Pages Polish**:
+  - Upgraded `navtop.pug` right-side dropdowns (Notifications, Messages, User Profile) with realistic copy, mobile-safe fixed panels, and borderless hover states.
+  - Audited and refined `dashboard.pug` (theme-reactive Chart.js via `MutationObserver`, `tabular-nums`, unified spacing), `index.pug`, `_github-ribbon.scss`, `ui/avatar.pug`, `ui/tabs.pug`, `ui/cards.pug`, `ui/buttons.pug`, and `ui/alerts.pug`.
+
+### Fixed
+- Fixed empty `.sidebar-brand-text` and missing `siteName` in `pages/colors.pug` and `pages/typography.pug` by changing `block config` to `append config`.
+- Fixed SweetAlert2 dark/light popup colors, input themes, and success icon masks (flat, borderless, shadow-free) in `src/plugins/sweetalert2/sweetalert2.scss`.
+- Removed `box-shadow` from Toastify JS notifications in `src/plugins/toastifyjs/toastifyjs.scss`.
+- Fixed `.avatar-badge` brand background colors, `.avatar-group` trailing negative margin, `.avatar > span` multi-character alignment, and `.tab` icon centering.
