@@ -48,7 +48,7 @@
       position: absolute;
       top: 50%;
       width: 9999px;
-      border-top: 1px solid #dfe3e7;
+      border-top: 1px solid var(--#{$prefix}border-color);
     }
 
     &:before {
