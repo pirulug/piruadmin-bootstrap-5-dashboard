@@ -1,6 +1,7 @@
 const { rspack } = require("@rspack/core");
 const Path = require("path");
 const DeleteEmptyFilesPlugin = require("pirulug-delete-empty-files-webpack-plugin");
+const BuildSummaryPlugin = require("./build-summary-plugin");
 const pkg = require("../package.json");
 
 const defaultRepoUrl = (
@@ -38,6 +39,7 @@ class PluginsManager {
     { name: "imask", entry: "./imask/imask.js" },
     { name: "apexcharts", entry: "./apexcharts/apexcharts.js" },
     { name: "swiper", entry: "./swiper/swiper.js" },
+    { name: "choicesjs", entry: "./choicesjs/choicesjs.js" },
   ];
 
   /**
@@ -117,13 +119,16 @@ class PluginsManager {
         }),
         !devBuild && new DeleteEmptyFilesPlugin(rootDir, `dist/assets/plugins/${plugin.name}`),
         banner &&
-          new rspack.BannerPlugin({
-            banner: banner,
-            raw: false,
-            entryOnly: false,
-            test: /\.(css|js)$/i,
-            stage: rspack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
-          }),
+        new rspack.BannerPlugin({
+          banner: banner,
+          raw: false,
+          entryOnly: false,
+          test: /\.(css|js)$/i,
+          stage: rspack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
+        }),
+        new BuildSummaryPlugin({
+          outDirLabel: `dist/assets/plugins/${plugin.name}`,
+        }),
       ].filter(Boolean),
       module: {
         rules: [
@@ -224,13 +229,7 @@ class PluginsManager {
         },
       },
       cache: true,
-      stats: {
-        assets: true,
-        builtAt: true,
-        colors: true,
-        modules: false,
-        children: false,
-      },
+      stats: "errors-warnings",
     };
   }
 

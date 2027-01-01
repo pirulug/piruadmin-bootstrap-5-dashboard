@@ -1,0 +1,189 @@
+extends ../../layouts/dashboard
+include ../../mixins/plugin-header
+
+append config
+  - pageName = 'Choices.js'
+  - pageUrl = 'plugins/choices'
+
+block styles
+  link(rel="stylesheet", href=assets + "plugins/choicesjs/choicesjs.css")
+  link(rel="stylesheet", href=assets + "plugins/prismjs/prismjs.css")
+
+block content
+  +pluginHeader(
+    'Choices.js',
+    'Lightweight, zero-dependency configurable select box and text input plugin for Vanilla JS.',
+    'https://github.com/Choices-js/Choices',
+    'https://choices-js.github.io/Choices/'
+  )
+
+  .row.g-3.mb-3
+    //- Single Select with Search
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Single Select with Search
+        .card-body
+          p.text-body-secondary.mb-3 Searchable single-option dropdown using default Choices.js configuration.
+          label.form-label(for='choices-single') Select Framework
+          select#choices-single.form-select
+            option(value='') Choose a framework...
+            option(value='bootstrap' selected) Bootstrap 5.3
+            option(value='rspack') Rspack
+            option(value='pug') Pug Templates
+            option(value='sass') Dart Sass
+            option(value='vanilla') Vanilla JavaScript
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseChoicesSingle' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseChoicesSingle.mt-3
+            .demo-code-preview(data-label='JS EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  new Choices('#choices-single', {
+                    searchEnabled: true,
+                    itemSelectText: ''
+                  });
+
+    //- Multiple Select with Remove Button
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Multiple Select (Remove Button)
+        .card-body
+          p.text-body-secondary.mb-3 Select multiple values with dismissible tag pills using <code>removeItemButton: true</code>.
+          label.form-label(for='choices-multiple') Assign Skills
+          select#choices-multiple.form-select(multiple)
+            option(value='ui' selected) UI Design
+            option(value='scss' selected) SCSS
+            option(value='js') JavaScript
+            option(value='ts') TypeScript
+            option(value='node') Node.js
+            option(value='docker') Docker
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseChoicesMultiple' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseChoicesMultiple.mt-3
+            .demo-code-preview(data-label='JS EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  new Choices('#choices-multiple', {
+                    removeItemButton: true,
+                    itemSelectText: ''
+                  });
+
+  .row.g-3.mb-3
+    //- Option Groups
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Option Groups
+        .card-body
+          p.text-body-secondary.mb-3 Organize choices into categorized groups using native <code>&lt;optgroup&gt;</code> elements.
+          label.form-label(for='choices-groups') Deployment Region
+          select#choices-groups.form-select
+            optgroup(label='Americas')
+              option(value='us-east' selected) US East (Virginia)
+              option(value='us-west') US West (Oregon)
+              option(value='sa-east') South America (Lima)
+            optgroup(label='Europe')
+              option(value='eu-west') Europe West (Ireland)
+              option(value='eu-central') Europe Central (Frankfurt)
+            optgroup(label='Asia Pacific')
+              option(value='ap-northeast') Tokyo
+              option(value='ap-southeast') Singapore
+
+    //- Max Item Limit
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Maximum Selection Limit
+        .card-body
+          p.text-body-secondary.mb-3 Restrict the number of selected options with <code>maxItemCount: 3</code>.
+          label.form-label(for='choices-max') Pick up to 3 Channels
+          select#choices-max.form-select(multiple)
+            option(value='email' selected) Email
+            option(value='slack' selected) Slack
+            option(value='discord') Discord
+            option(value='telegram') Telegram
+            option(value='webhook') Webhook
+
+  .row.g-3
+    //- Text / Tags Input
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Text &amp; Tag Input
+        .card-body
+          p.text-body-secondary.mb-3 Type custom tags and press Enter to add them; duplicates are automatically prevented.
+          label.form-label(for='choices-tags') Release Tags
+          input#choices-tags.form-control(type='text' value='v2.8.0, bootstrap-5, rspack')
+          .text-center.mt-3
+            button.btn.btn-sm.btn-outline-secondary(type='button' data-bs-toggle='collapse' data-bs-target='#collapseChoicesTags' aria-expanded='false')
+              i.bi.bi-code-slash.me-1
+              | View Code
+          .collapse#collapseChoicesTags.mt-3
+            .demo-code-preview(data-label='JS EXAMPLE')
+              button.copy-btn(type='button') Copy
+              pre.language-js
+                code.language-js.
+                  new Choices('#choices-tags', {
+                    removeItemButton: true,
+                    duplicateItemsAllowed: false
+                  });
+
+    //- Disabled State
+    .col-12.col-lg-6
+      .card.h-100
+        .card-header
+          h5.card-title.mb-0 Disabled Select
+        .card-body
+          p.text-body-secondary.mb-3 Disabled Choices.js controls inherit PiruAdmin's neutral disabled palette and <code>not-allowed</code> cursor.
+          label.form-label(for='choices-disabled') Locked Workspace Plan
+          select#choices-disabled.form-select(disabled)
+            option(value='enterprise' selected) Enterprise (Managed)
+            option(value='pro') Pro
+
+block scripts
+  script(src=assets + "plugins/choicesjs/choicesjs.js")
+  script(src=assets + "plugins/prismjs/prismjs.js")
+  script.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.Choices) return;
+
+      new Choices("#choices-single", {
+        searchEnabled: true,
+        itemSelectText: "",
+      });
+
+      new Choices("#choices-multiple", {
+        removeItemButton: true,
+        itemSelectText: "",
+      });
+
+      new Choices("#choices-groups", {
+        searchEnabled: true,
+        itemSelectText: "",
+      });
+
+      new Choices("#choices-max", {
+        removeItemButton: true,
+        maxItemCount: 3,
+        itemSelectText: "",
+      });
+
+      new Choices("#choices-tags", {
+        removeItemButton: true,
+        duplicateItemsAllowed: false,
+        editItems: true,
+      });
+
+      new Choices("#choices-disabled", {
+        searchEnabled: false,
+        itemSelectText: "",
+      });
+    });

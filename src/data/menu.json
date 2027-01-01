@@ -544,6 +544,13 @@
         "link": "plugins/swiper",
         "badge": "New",
         "badgeColor": "primary"
+      },
+      {
+        "title": "Choices.js",
+        "path": "plugins/choices",
+        "link": "plugins/choices",
+        "badge": "New",
+        "badgeColor": "primary"
       }
     ]
   },

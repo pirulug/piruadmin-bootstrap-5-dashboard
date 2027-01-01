@@ -30,8 +30,8 @@
     "url": "git+https://github.com/pirulug/piruadmin-bootstrap-5-dashboard.git"
   },
   "devDependencies": {
-    "@rspack/cli": "^2.3.7",
-    "@rspack/core": "^2.3.7",
+    "@rspack/cli": "^2.4.0",
+    "@rspack/core": "^2.4.0",
     "@rspack/dev-server": "^2.2.5",
     "cross-env": "10.1.0",
     "css-loader": "7.1.5",
@@ -40,14 +40,14 @@
     "pirulug-prettify-webpack-plugin": "^0.1.1",
     "postcss": "^8.5.35",
     "postcss-loader": "8.2.2",
-    "postcss-preset-env": "^11.6.3",
+    "postcss-preset-env": "^11.6.4",
     "pug": "^3.0.4",
     "sass": "^1.109.0",
     "sass-loader": "17.2.0"
   },
   "dependencies": {
-    "@fontsource-variable/google-sans-code": "^6.0.1",
-    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/google-sans-code": "^6.0.2",
+    "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/roboto": "^6.0.1",
     "@fontsource-variable/roboto-condensed": "^6.0.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
@@ -55,10 +55,11 @@
     "@pirulug/lite-youtube": "^0.0.1",
     "@popperjs/core": "2.11.8",
     "@yaireo/tagify": "^4.39.0",
-    "apexcharts": "^8.10.2",
+    "apexcharts": "^8.11.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "chart.js": "^4.6.4",
+    "choices.js": "^11.2.4",
     "flag-icons": "^7.10.0",
     "flatpickr": "4.6.13",
     "fullcalendar": "^7.2.0",
@@ -68,8 +69,8 @@
     "simplebar": "6.3.3",
     "simplemde": "^1.11.2",
     "sortablejs": "^1.15.7",
-    "sweetalert2": "^11.27.0",
-    "swiper": "^14.5.0",
+    "sweetalert2": "^11.27.2",
+    "swiper": "^14.6.0",
     "toastify-js": "^1.12.0"
   }
 }

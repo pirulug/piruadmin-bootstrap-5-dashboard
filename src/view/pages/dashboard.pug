@@ -198,13 +198,13 @@ block scripts
         getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
       const getThemeTokens = () => {
-        const primary = getVar("--bs-primary") || "#ff0055";
-        const primaryRgb = getVar("--bs-primary-rgb") || "255, 0, 85";
+        const primary = getVar("--pr-primary") || "#ff0055";
+        const primaryRgb = getVar("--pr-primary-rgb") || "255, 0, 85";
         return {
           primary,
           primaryFill: `rgba(${primaryRgb}, 0.1)`,
-          textMuted: getVar("--bs-secondary-color") || "#6c757d",
-          border: getVar("--bs-border-color-translucent") || "rgba(120, 130, 140, 0.15)",
+          textMuted: getVar("--pr-secondary-color") || "#6c757d",
+          border: getVar("--pr-border-color-translucent") || "rgba(120, 130, 140, 0.15)",
         };
       };
 

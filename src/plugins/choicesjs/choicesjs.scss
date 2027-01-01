@@ -1,0 +1,173 @@
+// Functions & PiruAdmin variables (provides $prefix = pr-)
+@import "../../../node_modules/bootstrap/scss/_functions";
+@import "../../scss/base/variables";
+@import "../../scss/base/variables-dark";
+@import "../../../node_modules/bootstrap/scss/_variables";
+@import "../../../node_modules/bootstrap/scss/_variables-dark";
+
+@import "choices.js/public/assets/styles/choices.css";
+
+// PiruAdmin Light & Dark theme overrides (flat, no shadows)
+.choices {
+  --choices-bg-color: var(--#{$prefix}body-bg);
+  --choices-bg-color-dropdown: var(--#{$prefix}body-bg);
+  --choices-bg-color-disabled: var(--#{$prefix}secondary-bg);
+  --choices-highlighted-color: var(--#{$prefix}tertiary-bg);
+  --choices-keyline-color: var(--#{$prefix}border-color);
+  --choices-primary-color: var(--#{$prefix}primary);
+  --choices-text-color: var(--#{$prefix}body-color);
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  color: var(--#{$prefix}body-color);
+
+  &:focus {
+    outline: none;
+  }
+
+  &.is-focused .choices__inner,
+  &.is-open .choices__inner {
+    border-color: var(--#{$prefix}primary);
+  }
+
+  &.is-disabled {
+    .choices__inner,
+    .choices__input {
+      background-color: var(--#{$prefix}secondary-bg);
+      color: var(--#{$prefix}tertiary-color);
+      cursor: not-allowed;
+    }
+
+    .choices__item {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.choices__inner {
+  min-height: 38px;
+  padding: 0.375rem 0.75rem;
+  background-color: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  border: 1px solid var(--#{$prefix}border-color);
+  border-radius: var(--#{$prefix}border-radius);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color 0.15s ease;
+}
+
+.choices[data-type*="select-one"] {
+  .choices__inner {
+    padding-bottom: 0.375rem;
+  }
+
+  &::after {
+    border-color: var(--#{$prefix}secondary-color) transparent transparent;
+    right: 12px;
+  }
+
+  &.is-open::after {
+    border-color: transparent transparent var(--#{$prefix}primary);
+  }
+
+  .choices__input {
+    background-color: var(--#{$prefix}tertiary-bg);
+    color: var(--#{$prefix}body-color);
+    border-bottom: 1px solid var(--#{$prefix}border-color);
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+.choices__input {
+  background-color: transparent;
+  color: var(--#{$prefix}body-color);
+  font-size: 0.875rem;
+  margin-bottom: 0;
+  padding: 0.125rem 0;
+
+  &::placeholder {
+    color: var(--#{$prefix}secondary-color);
+  }
+}
+
+.choices__placeholder {
+  color: var(--#{$prefix}secondary-color);
+  opacity: 1;
+}
+
+.choices__list--single {
+  padding: 0 1.25rem 0 0;
+}
+
+.choices__list--multiple {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  .choices__item {
+    margin: 0;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: var(--#{$prefix}border-radius-sm);
+    background-color: var(--#{$prefix}primary);
+    border: 1px solid var(--#{$prefix}primary);
+    color: #fff;
+
+    &.is-highlighted {
+      background-color: var(--#{$prefix}primary);
+      border-color: var(--#{$prefix}primary);
+    }
+
+    .choices__button {
+      border-left: 1px solid rgba(255, 255, 255, 0.35);
+      margin-left: 0.45rem;
+      padding-left: 0.45rem;
+      opacity: 0.85;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+  background-color: var(--#{$prefix}body-bg);
+  color: var(--#{$prefix}body-color);
+  border: 1px solid var(--#{$prefix}border-color);
+  border-radius: var(--#{$prefix}border-radius);
+  margin-top: 4px;
+  box-shadow: none;
+  z-index: 1030;
+
+  .choices__item {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--#{$prefix}body-color);
+  }
+
+  .choices__item--selectable.is-selected {
+    background-color: var(--#{$prefix}primary-bg-subtle);
+    color: var(--#{$prefix}primary);
+    font-weight: 600;
+  }
+
+  .choices__item--selectable.is-highlighted {
+    background-color: var(--#{$prefix}tertiary-bg);
+    color: var(--#{$prefix}primary);
+  }
+
+  .choices__item--disabled {
+    color: var(--#{$prefix}tertiary-color);
+  }
+}
+
+.choices__heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--#{$prefix}secondary-color);
+  border-bottom: 1px solid var(--#{$prefix}border-color);
+  padding: 0.5rem 0.75rem;
+}

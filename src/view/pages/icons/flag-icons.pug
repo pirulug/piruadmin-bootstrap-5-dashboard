@@ -11,7 +11,7 @@ block styles
     #flagGrid {
       --flag-size: 40px;
       --flag-border-width: 0px;
-      --flag-border-color: var(--bs-border-color);
+      --flag-border-color: var(--pr-border-color);
     }
     .flag-card {
       transition: transform 0.2s ease, border-color 0.2s ease;
@@ -36,9 +36,9 @@ block styles
       text-overflow: ellipsis;
     }
     .flag-code {
-      font-family: var(--bs-font-monospace);
+      font-family: var(--pr-font-monospace);
       font-size: 0.75rem;
-      color: var(--bs-secondary-color);
+      color: var(--pr-secondary-color);
     }
     .icon-color-input {
       width: 2.25rem;
@@ -154,7 +154,7 @@ block scripts
     function applyControls() {
       flagGrid.style.setProperty("--flag-size", `${state.size}px`);
       flagGrid.style.setProperty("--flag-border-width", `${state.border}px`);
-      flagGrid.style.setProperty("--flag-border-color", state.borderColor || "var(--bs-border-color)");
+      flagGrid.style.setProperty("--flag-border-color", state.borderColor || "var(--pr-border-color)");
 
       sizeValue.textContent = `${state.size}px`;
       borderValue.textContent = `${state.border}px`;
@@ -228,7 +228,7 @@ block scripts
       const previewSize = Math.max(state.size, 64);
       const borderStyle =
         state.border > 0
-          ? `outline: ${state.border}px solid ${state.borderColor || "var(--bs-border-color)"};`
+          ? `outline: ${state.border}px solid ${state.borderColor || "var(--pr-border-color)"};`
           : "";
       const ratioClass = state.ratio === "1x1" ? " fis" : "";
 

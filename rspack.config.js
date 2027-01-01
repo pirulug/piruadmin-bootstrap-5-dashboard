@@ -5,6 +5,7 @@ const DeleteEmptyFilesPlugin = require("pirulug-delete-empty-files-webpack-plugi
 const PluginsManager = require("./scripts/plugins-manager");
 const JsonManager = require("./scripts/json-manager");
 const PugPagesPlugin = require("./scripts/pug-plugin");
+const BuildSummaryPlugin = require("./scripts/build-summary-plugin");
 const pkg = require("./package.json");
 
 const repoUrl = (
@@ -112,6 +113,7 @@ module.exports = (env = {}, argv = {}) => {
         test: /\.(css|js)$/i,
         stage: rspack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
       }),
+      new BuildSummaryPlugin({ outDirLabel: "dist" }),
     ].filter(Boolean),
     module: {
       rules: [
@@ -232,13 +234,7 @@ module.exports = (env = {}, argv = {}) => {
       open: true,
       liveReload: true,
     },
-    stats: {
-      assets: true,
-      builtAt: true,
-      colors: true,
-      modules: false,
-      children: false,
-    },
+    stats: "errors-warnings",
   };
 
   const shouldBuildPlugins = PluginsManager.shouldBuildPlugins(env, argv);
